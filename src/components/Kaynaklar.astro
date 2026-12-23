@@ -8,7 +8,7 @@ const B = seviye;
   ol { margin-top: 1rem; counter-reset: k; }
   li { counter-increment: k; position: relative; padding-left: 2rem; font-size: 1rem; line-height: 1.55; color: var(--soluk); overflow-wrap: anywhere; }
   li + li { margin-top: .6rem; }
-  li::before { content: counter(k) '.'; position: absolute; left: 0; color: var(--altin); font-variant-numeric: tabular-nums; }
-  a { color: var(--orta); text-underline-offset: .2em; text-decoration-color: rgb(255 255 255 / .3); }
+  li::before { content: counter(k) '.'; position: absolute; left: 0; color: var(--vurgu); font-variant-numeric: tabular-nums; }
+  a { color: var(--orta); text-underline-offset: .2em; text-decoration-color: rgb(var(--isik) / .3); }
   a:hover { color: var(--murekkep); }
 </style>

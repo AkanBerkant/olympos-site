@@ -10,7 +10,7 @@ const iz = [{ ad: 'Kas grupları' }];
 <Taban baslik="Kas gruplarına göre egzersizler | Olympos" aciklama={`Göğüs, sırt, omuz, kol, karın, kalça ve bacak için egzersiz listeleri. ${TOPLAM} hareketlik Olympos arşivi, ekipman ve yapılış adımlarıyla.`} iz={iz}>
   <header class="kap ust"><Iz iz={iz} /><h1>Kas grupları</h1><p class="giris">Kırmızıyla işaretli bölge, sayfasını açacağınız kastır. Her sayfada o kası çalıştıran hareketler, ekipmanı ve yapılış adımları var.</p></header>
   <ul class="kap izgara">
-    {KASLAR.map((k, i) => <li><a href={`/kas-gruplari/${k.slug}/`}><Image src={art[`../../assets/anatomi/${k.gorsel}.webp`]} width={512} height={512} alt={`${k.ad} kasını kırmızıyla gösteren çizim`} loading={i < 4 ? 'eager' : 'lazy'} style={`view-transition-name: kas-${k.slug}`} /><span><h2>{k.ad}</h2><em>{egzersizler(k).length} hareket</em></span></a></li>)}
+    {KASLAR.map((k, i) => <li><a class="gece" href={`/kas-gruplari/${k.slug}/`}><Image src={art[`../../assets/anatomi/${k.gorsel}.webp`]} width={512} height={512} alt={`${k.ad} kasını kırmızıyla gösteren çizim`} loading={i < 4 ? 'eager' : 'lazy'} style={`view-transition-name: kas-${k.slug}`} /><span><h2>{k.ad}</h2><em>{egzersizler(k).length} hareket</em></span></a></li>)}
   </ul>
   <div class="kap son"><Bag baslik="Programa dönüştürün" l={[{ ad: 'Haftalık set hesaplama', yol: '/araclar/haftalik-set-hesaplama/', not: 'Hangi kasa kaç set düşüyor' }, { ad: 'Split mi, full body mi', yol: '/blog/split-mi-full-body-mi/', not: 'Kasları günlere nasıl bölmeli' }]} /></div>
 </Taban>

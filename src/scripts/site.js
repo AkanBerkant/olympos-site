@@ -13,6 +13,16 @@ const kafaTazele = () => {
 
 // Kaydırma ilerlemesi: [data-p] öğesine 0-1 arası --p yazar
 const izlenen = [...document.querySelectorAll('[data-p]')];
+// Görünürken geçiş ilerlemesi: ekrana girişte 0, çıkışta 1 (--v). Bütün tarayıcılarda aynı çalışır.
+const gecen = new Set();
+const kahraman = document.querySelector('.kahraman');
+const okuma = document.querySelector('.okuma');
+if (!az) {
+  const gor = new IntersectionObserver((k) => { for (const x of k) if (x.isIntersecting) { x.target.classList.add('gor'); gor.unobserve(x.target); } }, { rootMargin: '99999px 0px -9% 0px', threshold: .04 });
+  document.querySelectorAll('.ac, .perde, .cubukfig').forEach((e) => gor.observe(e));
+  const yakin = new IntersectionObserver((k) => { for (const x of k) x.isIntersecting ? gecen.add(x.target) : gecen.delete(x.target); iste(); }, { rootMargin: '12% 0px' });
+  document.querySelectorAll('.perde, .genis, [data-v]').forEach((e) => yakin.observe(e));
+}
 let bekle = false;
 const olc = () => {
   bekle = false; kafaTazele();
@@ -23,11 +33,41 @@ const olc = () => {
     el.style.setProperty('--p', p.toFixed(4));
     el.dispatchEvent(new CustomEvent('ilerleme', { detail: p }));
   }
+  for (const el of gecen) {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--v', Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))).toFixed(4));
+  }
+  if (kahraman && !az && scrollY < innerHeight * 1.2) kahraman.style.setProperty('--k', Math.min(1, Math.max(0, scrollY / innerHeight)).toFixed(4));
+  if (okuma) okuma.style.scale = `${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)} 1`;
 };
 const iste = () => { if (!bekle) { bekle = true; requestAnimationFrame(olc); } };
 addEventListener('scroll', iste, { passive: true });
 addEventListener('resize', iste, { passive: true });
 requestAnimationFrame(olc);
+document.documentElement.dataset.hazir = '1';
+
+// Açık/koyu tema
+const kok = document.documentElement, temaD = document.querySelector('[data-tema-dugme]');
+const temaYaz = (t) => {
+  kok.dataset.tema = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'acik' ? '#f4f3ef' : '#08090c';
+  temaD?.setAttribute('aria-label', t === 'acik' ? 'Koyu temaya geç' : 'Açık temaya geç');
+};
+temaYaz(kok.dataset.tema);
+temaD?.addEventListener('click', () => {
+  const t = kok.dataset.tema === 'acik' ? 'koyu' : 'acik';
+  try { localStorage.setItem('tema', t); } catch { /* gizli pencerede saklanmaz */ }
+  if (az || !document.startViewTransition) return temaYaz(t);
+  const r = temaD.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  kok.style.setProperty('--tx', x + 'px'); kok.style.setProperty('--ty', y + 'px');
+  kok.style.setProperty('--tr', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+  kok.classList.add('temagecis');
+  document.startViewTransition(() => temaYaz(t)).finished.finally(() => kok.classList.remove('temagecis'));
+});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+  try { if (localStorage.getItem('tema')) return; } catch { /* seçim yok sayılır */ }
+  temaYaz(e.matches ? 'acik' : 'koyu');
+});
 
 // Açılır menü
 const ac = document.querySelector('.acilir > button');

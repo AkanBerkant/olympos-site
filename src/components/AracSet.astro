@@ -27,8 +27,8 @@ const l = KASLAR.filter((k) => ilk[k.slug]);
   .ayar b { min-width: 1.6rem; text-align: center; color: var(--murekkep); font-variant-numeric: tabular-nums; }
   .ayar small { color: var(--soluk); font-size: .92rem; }
   .cubuk { position: relative; height: .6rem; border-radius: 99px; background: var(--kat3); }
-  .cubuk::after { content: ''; position: absolute; left: 50%; top: -.35rem; bottom: -.35rem; width: 2px; background: rgb(255 255 255 / .55); }
-  .cubuk i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 99px; background: #6d7485; transition: width .5s var(--yay), background-color .3s; }
+  .cubuk::after { content: ''; position: absolute; left: 50%; top: -.35rem; bottom: -.35rem; width: 2px; background: rgb(var(--isik) / .55); }
+  .cubuk i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 99px; background: var(--notr); transition: width .5s var(--yay), background-color .3s; }
   li.tamam .cubuk i { background: var(--altin); }
   .top { text-align: right; color: var(--murekkep); font-variant-numeric: tabular-nums; }
   @media (max-width: 720px) { li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .6rem; padding: .9rem 0; } .ayar { gap: .1rem; } .ayar button { width: 2.6rem; height: 2.6rem; flex: none; } .ayar b { min-width: 1.4rem; } .ayar small { font-size: .88rem; margin-left: .15rem; } .ad { grid-column: 1; } .top { grid-row: 1; grid-column: 2; } .top::after { content: ' set'; font-weight: 400; color: var(--soluk); } .cubuk { grid-column: 1 / -1; order: 5; } .ayar { justify-self: start; } .ayar small { display: inline; } }

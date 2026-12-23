@@ -5,7 +5,7 @@ const { sinif = '' } = Astro.props;
 <div class:list={['telefon', sinif]}><div class="cam"><div class="durum" aria-hidden="true"><span>9:41</span><i></i><svg width="58" height="13" viewBox="0 0 58 13" fill="currentColor"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><rect x="29.5" y="1" width="24" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="31.5" y="3" width="17" height="7" rx="1.8"/><rect x="55" y="4.5" width="1.8" height="4" rx=".9" opacity=".5"/></svg></div><div class="ekran"><slot /></div></div></div>
 <style>
   .telefon { --g: 21rem; width: var(--g); container-type: inline-size; position: relative; }
-  .cam { position: relative; border-radius: 13.5cqw; background: #08090c; padding: 0; overflow: hidden; box-shadow: 0 0 0 .55cqw #3a3d47, 0 0 0 2.6cqw #0c0d11, 0 0 0 3.1cqw #4a4e5a, 0 3rem 7rem rgb(0 0 0 / .65); }
+  .cam { position: relative; border-radius: 13.5cqw; background: #08090c; padding: 0; overflow: hidden; box-shadow: 0 0 0 .55cqw #3a3d47, 0 0 0 2.6cqw #0c0d11, 0 0 0 3.1cqw #4a4e5a, 0 3rem 7rem var(--golge); }
   .durum { position: relative; height: 13.2cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.5cqw 7.5cqw 0 9.5cqw; color: #fff; font-weight: 650; font-size: 4.1cqw; line-height: 1; }
   .durum i { position: absolute; left: 50%; top: 3cqw; width: 30cqw; height: 8.6cqw; translate: -50% 0; background: #000; border-radius: 99px; }
   .durum svg { width: 15.5cqw; height: auto; }

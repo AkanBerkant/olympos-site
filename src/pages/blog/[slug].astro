@@ -52,19 +52,18 @@ const sema = { '@type': 'BlogPosting', headline: y.baslik, description: y.acikla
   .yapis { position: sticky; top: 6.5rem; display: grid; gap: 2.2rem; }
   .yapis b, .yz b { display: block; color: var(--murekkep); font-weight: 680; margin-bottom: .7rem; font-size: 1.02rem; }
   .yapis nav a { display: block; text-decoration: none; padding: .4rem 0; font-size: 1rem; line-height: 1.4; color: var(--soluk); transition: color .25s; }
-  .yapis nav a:hover { color: var(--altin); }
+  .yapis nav a:hover { color: var(--vurgu); }
   .yz ul > li { padding: 0 !important; margin: 0 !important; } .yz ul > li::before { content: none !important; }
   .yz ul { display: flex; flex-wrap: wrap; gap: .5rem; }
   .yz .hap { text-decoration: none; min-height: 2.75rem; padding: .3rem .95rem; font-size: .97rem; color: var(--murekkep) !important; }
   .yz.alt { margin-top: 3rem; display: none; }
   .kisaca { background: var(--kat2); border-radius: var(--r); padding: 1.6rem 1.8rem; }
-  .kisaca b { color: var(--altin); font-size: 1.1rem; font-weight: 720; }
+  .kisaca b { color: var(--vurgu); font-size: 1.1rem; font-weight: 720; }
   .kisaca p { margin-top: .6rem; color: var(--murekkep); } .kisaca .bakilan { color: var(--soluk); font-size: 1rem; line-height: 1.55; }
   .metin :global(.kaynaklar) { margin-top: 3.8rem; }
   .guven { display: flex; gap: 1rem; margin-top: 2.8rem; padding-top: 1.8rem; border-top: 1px solid var(--cizgi); font-size: 1rem; line-height: 1.6; color: var(--soluk); }
-  .guven :global(svg) { flex: none; color: var(--altin); margin-top: .1rem; }
+  .guven :global(svg) { flex: none; color: var(--vurgu); margin-top: .1rem; }
   .diger { padding-bottom: var(--bolum); } .diger > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.8rem; margin-top: 2rem; }
   .okuma { position: fixed; inset: 0 0 auto; height: 3px; background: var(--altin); z-index: 60; transform-origin: 0 50%; scale: 0 1; }
-  @supports (animation-timeline: scroll()) { .okuma { animation: oku linear both; animation-timeline: scroll(root); } @keyframes oku { to { scale: 1 1; } } }
   @media (max-width: 1000px) { .govde { grid-template-columns: minmax(0, 1fr); } .govde > aside { display: none; } .yz.alt { display: block; } .foto :global(img) { aspect-ratio: 16 / 10; border-radius: 1.1rem; } .diger > div { grid-template-columns: 1fr; } }
 </style>

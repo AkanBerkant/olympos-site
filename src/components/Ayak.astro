@@ -38,14 +38,14 @@ const kunye = [SITE.unvan, SITE.adres, SITE.telefon, SITE.eposta, SITE.vergi].fi
   .sutunlar { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 2.5rem 2rem; padding-block: clamp(2.8rem, 5vw, 4.5rem); border-top: 1px solid var(--cizgi); }
   .sutunlar h2 { font-size: 1.02rem; font-weight: 700; font-stretch: 106%; margin-bottom: .9rem; letter-spacing: 0; }
   .sutunlar a { display: inline-block; padding: .34rem 0; text-decoration: none; font-size: 1rem; line-height: 1.45; color: var(--orta); transition: color .25s; }
-  .sutunlar a:hover { color: var(--altin); }
-  .devyazi { --x: 50%; --y: 30%; --g: 0; width: min(100% - 2 * var(--kenar), 110rem); margin: 1rem auto 0; position: relative; color: #171920; }
+  .sutunlar a:hover { color: var(--vurgu); }
+  .devyazi { --x: 50%; --y: 30%; --g: 0; width: min(100% - 2 * var(--kenar), 110rem); margin: 1rem auto 0; position: relative; color: var(--silik); }
   .devyazi :global(svg) { width: 100%; height: auto; }
   .devyazi::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle 24rem at var(--x) var(--y), var(--altin-acik), rgb(253 198 0 / .55) 35%, transparent 72%); mask: url(/doku/yazi.svg) 0 0 / 100% 100% no-repeat; -webkit-mask: url(/doku/yazi.svg) 0 0 / 100% 100% no-repeat; opacity: var(--g); transition: opacity .6s; pointer-events: none; }
   @media (hover: none) { .devyazi::after { background: radial-gradient(circle max(24rem, 82vw) at var(--x) var(--y), var(--altin-acik), rgb(253 198 0 / .55) 35%, transparent 100%); } }
   .alt { display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.8rem 2rem; font-size: .96rem; color: var(--soluk); }
   .alt a { display: inline-flex; gap: .5rem; align-items: center; text-decoration: none; min-height: 2.75rem; }
-  .alt a:hover { color: var(--altin); }
+  .alt a:hover { color: var(--vurgu); }
   .kunye { flex-basis: 100%; order: 3; }
   @media (max-width: 1000px) { .cagri { grid-template-columns: 1fr; } .sutunlar { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 641px) and (max-width: 1000px) { .sutunlar > div:last-child { grid-column: span 2; } .sutunlar > div:last-child ul { columns: 2; column-gap: 2rem; } }

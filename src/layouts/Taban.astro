@@ -42,7 +42,16 @@ const graf = { '@context': 'https://schema.org', '@graph': [kurum, site, ...kiri
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/archivo-tr.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="bas" />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      (function (k) {
+        var t; try { t = localStorage.getItem('tema'); } catch (e) {}
+        if (t !== 'acik' && t !== 'koyu') t = matchMedia('(prefers-color-scheme: light)').matches ? 'acik' : 'koyu';
+        k.dataset.tema = t; k.classList.add('js');
+        if (t === 'acik') document.querySelector('meta[name=theme-color]').content = '#f4f3ef';
+        // Ortak betik gelmezse gizli başlayan bölümler açılır
+        setTimeout(function () { if (!k.dataset.hazir) k.classList.remove('js'); }, 4000);
+      })(document.documentElement);
+    </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graf).replace(/</g, '\\u003c')} />
   </head>
   <body>

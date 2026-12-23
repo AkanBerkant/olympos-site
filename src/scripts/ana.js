@@ -21,10 +21,23 @@ if (hik) {
     const [t, l, w, h] = li.dataset.k.split(',');
     Object.assign(isik.style, { top: t + '%', left: l + '%', width: w + '%', height: h + '%' });
     if (!az) { const n = adim.indexOf(li); tel.style.setProperty('--dy', n % 2 ? 9 : -9); }
+    // Dar ekranda sahne telefonun yalnız bir bölümünü gösterir: anlatılan kutuyu ortaya getir
+    if (dar.matches) {
+      const S = sahne.clientHeight, T = tel.offsetHeight, orta = (Number(t) + Number(h) / 2) / 100;
+      tel.style.setProperty('--ty', Math.round(Math.max(S - T - 56, Math.min(20, S * .48 - T * orta))) + 'px');
+    }
+    simdi = li;
   };
-  sec(adim[0]);
-  const io = new IntersectionObserver((k) => { for (const x of k) if (x.isIntersecting) sec(x.target); }, { rootMargin: '-48% 0px -48% 0px' });
-  adim.forEach((a) => io.observe(a));
+  const dar = matchMedia('(max-width: 900px) and (min-height: 521px)'), sahne = hik.querySelector('.sahne');
+  let simdi = adim[0], io;
+  // Geniş ekranda ekranın ortasına, dar ekranda telefonun altındaki yazı alanına gelen adım seçilir
+  const kur = () => {
+    io?.disconnect();
+    io = new IntersectionObserver((k) => { for (const x of k) if (x.isIntersecting) sec(x.target); }, { rootMargin: dar.matches ? '-76% 0px -23% 0px' : '-48% 0px -48% 0px' });
+    adim.forEach((a) => io.observe(a)); sec(simdi);
+  };
+  kur(); dar.addEventListener('change', kur);
+  addEventListener('resize', () => { if (dar.matches) sec(simdi); }, { passive: true });
 }
 
 const kas = document.querySelector('[data-kas]');
@@ -35,6 +48,15 @@ if (kas) {
     kas.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('etkin', x.dataset.f === i));
     kas.querySelectorAll('[data-b]').forEach((x) => x.classList.toggle('etkin', x.dataset.b === i));
   };
+  // Dokunmatikte çizimi yana kaydırmak sıradaki kasa geçer
+  const figur = kas.querySelector('.figur'), serit = kas.querySelector('.kaslar'); let bx = 0;
+  figur.addEventListener('touchstart', (e) => { bx = e.changedTouches[0].clientX; }, { passive: true });
+  figur.addEventListener('touchend', (e) => {
+    const f = e.changedTouches[0].clientX - bx; if (Math.abs(f) < 40) return;
+    const n = (bag.findIndex((b) => b.classList.contains('etkin')) + (f < 0 ? 1 : -1) + bag.length) % bag.length;
+    sec(bag[n].dataset.i);
+    serit.scrollTo({ left: bag[n].offsetLeft - serit.clientWidth / 2 + bag[n].offsetWidth / 2, behavior: az ? 'auto' : 'smooth' });
+  }, { passive: true });
   for (const b of bag) {
     if (ince) b.addEventListener('pointerenter', () => sec(b.dataset.i));
     b.addEventListener('focus', () => sec(b.dataset.i));

@@ -12,7 +12,7 @@ const { baslik, seo, aciklama, giris, ekran, ekranAlt, gorsel, gorselAlt, gorsel
 const iz = [{ ad }];
 ---
 <Taban baslik={seo} aciklama={aciklama} iz={iz}>
-  <section class:list={['ozust', gorsel && 'resimli']}>
+  <section class:list={['ozust', gorsel && 'resimli gece-genis']}>
     {gorsel && <div class="zemin"><Picture src={gorsel} formats={['avif', 'webp']} widths={[900, 1500, 2000]} sizes="100vw" alt={gorselAlt} loading="eager" fetchpriority="high" style={`object-position:${gorselYer}`} /></div>}
     <div class="kap ic">
       <div><Iz iz={iz} /><h1>{baslik}</h1><p class="giris">{giris}</p><Indir /></div>
@@ -33,7 +33,7 @@ const iz = [{ ad }];
   {baglar.length > 0 && <div class="kap sonbag"><Bag baslik="Buradan devam edin" l={baglar} /></div>}
 </Taban>
 <style>
-  .ozust { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(60rem 40rem at 78% 40%, #1a1d26, transparent 70%); }
+  .ozust { position: relative; isolation: isolate; overflow-x: clip; background: radial-gradient(60rem 40rem at 78% 40%, var(--hale), transparent 70%); }
   .ozust .ic { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem 5vw; align-items: center; padding-block: 8.5rem clamp(3.5rem, 6vw, 6rem); min-height: min(100svh, 58rem); }
   h1 { font-size: clamp(2.6rem, 6.2vw, 5.8rem); }
   .giris { margin: 1.6rem 0 2.2rem; }
@@ -58,20 +58,23 @@ const iz = [{ ad }];
   .satir p :global(a) { color: var(--murekkep); text-decoration-color: var(--altin); text-underline-offset: .22em; }
   .onay { margin-top: 1.5rem; display: grid; gap: .75rem; }
   .onay li { display: flex; gap: .8rem; color: var(--murekkep); font-weight: 540; }
-  .onay :global(svg) { flex: none; color: var(--altin); }
-  .kirp { border-radius: 1.6rem; overflow: clip; border: 1px solid var(--cizgi); aspect-ratio: 1 / .92; background: var(--kat1); box-shadow: 0 2.5rem 6rem rgb(0 0 0 / .5); }
+  .onay :global(svg) { flex: none; color: var(--vurgu); }
+  .kirp { border-radius: 1.6rem; overflow: clip; border: 1px solid var(--cizgi); aspect-ratio: 1 / .92; background: var(--kat1); box-shadow: 0 2.5rem 6rem var(--golge); }
   .kirp :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .maddeler { padding-bottom: var(--bolum); }
   .maddeler ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 3.5rem; margin-top: 3rem; }
-  .maddeler li > :global(svg) { color: var(--altin); }
+  .maddeler li > :global(svg) { color: var(--vurgu); }
   .maddeler h3 { margin: 1rem 0 .5rem; }
   .sorubol { display: grid; grid-template-columns: .6fr 1.4fr; gap: 2rem 5vw; padding-bottom: var(--bolum); }
   .sonbag { padding-bottom: var(--bolum); }
   @media (max-width: 900px) {
     .ozust .ic { grid-template-columns: minmax(0, 1fr); padding-top: 7rem; min-height: 0; gap: 3.5rem; }
-    .resimli .ic { min-height: min(88svh, 52rem); grid-template-columns: minmax(0, 1fr); padding-top: min(44svh, 24rem); }
-    .zemin { inset: 0 0 auto; height: min(62svh, 34rem); }
-    .zemin::after { background: linear-gradient(rgb(8 9 12 / .35), transparent 22%, transparent 48%, rgb(8 9 12 / .8) 80%, var(--zemin)); }
+    /* Fotoğraf kendi çerçevesinde, yazı altında */
+    .resimli { padding-top: 5.2rem; }
+    .resimli .ic { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-top: 1.8rem; }
+    .zemin { position: relative; z-index: 0; inset: auto; width: min(100% - 2 * var(--kenar), 90rem); margin-inline: auto; aspect-ratio: 5 / 4; max-height: 52svh; border-radius: 1.4rem; overflow: clip; }
+    .zemin::after { content: none; }
+    .zemin :global(picture) { display: block; }
     .satir, .sorubol { grid-template-columns: 1fr; }
     .ters > :first-child { order: 0; }
     .duz > div { grid-template-columns: 1fr; } .duz > div > :global(*), .duz > div > h2 { grid-column: 1; grid-row: auto; } .duz > div > h2 + p { margin-top: 1.2rem; }

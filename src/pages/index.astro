@@ -70,10 +70,10 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   </section>
 
   <section class="soz kap" aria-label="Olympos ne yapar">
-    <p class="isikli">{'Salonda iki soru önemlidir: geçen sefer ne kaldırdınız, bugün ne kaldıracaksınız. Olympos ikisini aynı satıra yazar.'.split(' ').map((k, i, a) => <><span style={`--i:${(i / a.length).toFixed(3)}`}>{k}</span>{' '}</>)}</p>
+    <p class="isikli" data-v>{'Salonda iki soru önemlidir: geçen sefer ne kaldırdınız, bugün ne kaldıracaksınız. Olympos ikisini aynı satıra yazar.'.split(' ').map((k, i, a) => <><span style={`--i:${(i / a.length).toFixed(3)}`}>{k}</span>{' '}</>)}</p>
   </section>
 
-  <section class="tirmanis" data-p data-tirmanis aria-labelledby="tir-b">
+  <section class="tirmanis gece" data-p data-tirmanis aria-labelledby="tir-b">
     <div class="sabit">
       <div class="dag" aria-hidden="true">
         <Picture src={zirve} formats={['avif', 'webp']} widths={[900, 1500, 2400]} sizes="100vw" alt="" loading="lazy" />
@@ -92,7 +92,7 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
       <ol class="adimlar">
         {adimlar.map((a, i) => (
           <li data-adim={ekranlar.indexOf(a.g)} data-k={a.k.join(',')} class:list={[i === 0 && 'etkin']}>
-            <h3>{a.b}</h3><p>{a.m}</p>
+            <div class="soz2"><h3>{a.b}</h3><p>{a.m}</p></div>
             <div class="kucuk"><Telefon><Image src={a.g} widths={[393, 590, 786]} sizes="280px" alt={a.alt} loading="lazy" /><i class="isik" style={`top:${a.k[0]}%;left:${a.k[1]}%;width:${a.k[2]}%;height:${a.k[3]}%`} /></Telefon></div>
           </li>
         ))}
@@ -106,10 +106,10 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
 
   <section class="kap bolum ayrinti" aria-labelledby="ayr-b">
     <h2 id="ayr-b" class="ac">Salonda fark ettiren<br /> küçük şeyler</h2>
-    <ul>{ayrinti.map(([i, b, m]) => <li class="ac"><Ikon ad={i} boy={30} /><h3>{b}</h3><p>{m}</p></li>)}</ul>
+    <ul>{ayrinti.map(([i, b, m], n) => <li class="ac" style={`--sira:${n % 3}`}><Ikon ad={i} boy={30} /><h3>{b}</h3><p>{m}</p></li>)}</ul>
   </section>
 
-  <section class="kasbolum" aria-labelledby="kas-b">
+  <section class="kasbolum gece" aria-labelledby="kas-b">
     <div class="kap">
       <div class="kas-ust"><h2 id="kas-b" class="ac">Hangi kas,<br /> hangi hareket?</h2><p class="giris ac">Olympos egzersiz arşivinde {TOPLAM} hareket var. Bir kas seçin, onu çalıştıranları görün.</p></div>
       <div class="kasharita" data-kas>
@@ -123,8 +123,8 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   <section class="bolum alan-bolum" aria-labelledby="alan-b">
     <div class="kap alan-ust"><h2 id="alan-b" class="ac">Dört sütun,<br /> tek uygulama</h2><p class="giris ac">Menüdeki adlar Antik Yunan'dan. Delphi yol gösterir, Arete en iyi hâlinize ulaşmaktır.</p></div>
     <div class="sutunlar">
-      {alanlar.map((a) => { const E = a.yol ? 'a' : 'div'; return (
-        <E class="sutun" href={a.yol}>
+      {alanlar.map((a, i) => { const E = a.yol ? 'a' : 'div'; return (
+        <E class="sutun gece-genis ac" style={`--sira:${i}`} href={a.yol}>
           <Picture src={a.g} formats={['avif', 'webp']} widths={[480, 928]} sizes="(max-width: 760px) 100vw, 45vw" alt={a.alt} loading="lazy" />
           <span class="ortu"><strong>{a.ad}</strong><span class="ack"><span>{a.m}</span></span></span>
         </E>); })}
@@ -132,14 +132,14 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   </section>
 
   <section class="kap roller" aria-label="Antrenörler ve salonlar">
-    <a class="rol ac-foto" href="/antrenorler-icin/"><Picture src={antrenor} formats={['avif', 'webp']} widths={[700, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" alt="Öğrencisinin halter duruşunu düzelten antrenör heykeli" loading="lazy" /><span class="ortu"><strong>Antrenörseniz</strong><span>Uzmanlığınızla profil açın, programlarınızı hazırlayın, Delphi'de bulunun.</span><em class="metinbag">Antrenörler için <Ikon ad="ok" boy={20} /></em></span></a>
-    <a class="rol ac-foto" href="/salonlar-icin/"><Picture src={salon} formats={['avif', 'webp']} widths={[700, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" alt="Mermer sütunların arasında kurulmuş spor salonu" loading="lazy" /><span class="ortu"><strong>Salonunuz varsa</strong><span>Haritada yerinizi alın, fotoğraflarınızı koyun, üyelerinize program gönderin.</span><em class="metinbag">Salonlar için <Ikon ad="ok" boy={20} /></em></span></a>
+    <a class="rol gece-genis ac" href="/antrenorler-icin/"><Picture src={antrenor} formats={['avif', 'webp']} widths={[700, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" alt="Öğrencisinin halter duruşunu düzelten antrenör heykeli" loading="lazy" /><span class="ortu"><strong>Antrenörseniz</strong><span>Uzmanlığınızla profil açın, programlarınızı hazırlayın, Delphi'de bulunun.</span><em class="metinbag">Antrenörler için <Ikon ad="ok" boy={20} /></em></span></a>
+    <a class="rol gece-genis ac" href="/salonlar-icin/"><Picture src={salon} formats={['avif', 'webp']} widths={[700, 1200, 2000]} sizes="(max-width: 900px) 100vw, 60vw" alt="Mermer sütunların arasında kurulmuş spor salonu" loading="lazy" /><span class="ortu"><strong>Salonunuz varsa</strong><span>Haritada yerinizi alın, fotoğraflarınızı koyun, üyelerinize program gönderin.</span><em class="metinbag">Salonlar için <Ikon ad="ok" boy={20} /></em></span></a>
   </section>
 
   <section class="mermer" aria-labelledby="arac-b">
     <div class="kap">
       <div class="arac-iki">
-        <div class="arac-sol"><h2 id="arac-b">Uygulamayı beklerken<br /> hesabı burada yapın</h2>
+        <div class="arac-sol"><h2 id="arac-b" class="ac">Uygulamayı beklerken<br /> hesabı burada yapın</h2>
           <ul>{ARACLAR.map((a) => <li><a href={`/araclar/${a.slug}/`}><Ikon ad={a.ikon} boy={28} /><span><b>{a.ad}</b>{a.kisa}</span><Ikon ad="ok" boy={22} /></a></li>)}</ul></div>
         <AracBirRm seviye="h3" kisa baslik="Tek tekrarda kaç kilo?" />
       </div>
@@ -161,32 +161,33 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
 <style>
   /* Kahraman */
   .kahraman { position: relative; min-height: max(100svh, 40rem); display: flex; align-items: center; overflow: clip; isolation: isolate; }
-  .kahraman::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(60rem 44rem at 76% 46%, #171a22 0%, transparent 70%); }
+  .kahraman::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(60rem 44rem at 76% 46%, var(--hale) 0%, transparent 70%); }
   .heykel { position: absolute; z-index: -1; bottom: 0; right: max(-1rem, calc(50vw - 47rem)); height: min(97%, 66rem); aspect-ratio: 1106 / 1370; max-width: 50vw; }
   .heykel img, .heykel canvas { position: absolute; inset: auto 0 0 auto; width: 100%; height: auto; }
   .heykel img { filter: brightness(.5) contrast(1.12); mask: linear-gradient(#000 74%, transparent 98%); transition: opacity 1.1s; }
   .heykel canvas { opacity: 0; transition: opacity 1.1s; }
+  :global([data-tema='acik']) .heykel img { filter: none; }
   .heykel:global(.canli) canvas { opacity: 1; }
   .heykel:global(.canli) img { opacity: 0; }
   .ic { width: min(100% - 2 * var(--kenar), 90rem); margin-inline: auto; padding-block: 7rem 4rem; }
   h1 { font-size: clamp(3.3rem, 8.1vw, 8.6rem); font-weight: 830; font-stretch: 116%; line-height: .96; letter-spacing: -.035em; text-wrap: initial; }
   h1 span { display: block; width: fit-content; }
-  .ic .giris { margin: 1.9rem 0 2.2rem; max-width: 33rem; color: #c6ccd7; }
+  .ic .giris { margin: 1.9rem 0 2.2rem; max-width: 33rem; color: var(--metin); }
   .not { margin-top: 1.3rem; font-size: 1rem; color: var(--soluk); }
   @media (prefers-reduced-motion: no-preference) {
     h1 span { animation: kaz 1.3s var(--yay) both; }
     h1 span:nth-child(2) { animation-delay: .09s; } h1 span:nth-child(3) { animation-delay: .18s; }
     @keyframes kaz { from { font-stretch: 62%; translate: 0 .28em; } }
+    .ic > :global(:not(h1)) { animation: yuksel .9s var(--yay) .3s both; }
+    .ic > :global(:nth-child(3)) { animation-delay: .4s; } .ic > :global(:nth-child(4)) { animation-delay: .5s; }
+    @keyframes yuksel { from { opacity: 0; translate: 0 1.4rem; } }
+    .heykel img, .heykel canvas { translate: 0 calc(var(--k, 0) * 9%); scale: calc(1 + var(--k, 0) * .07); transform-origin: 50% 100%; }
   }
 
   /* Söz */
   .soz { padding-block: clamp(6rem, 13vw, 12rem) clamp(5rem, 10vw, 9rem); }
   .isikli { font-size: clamp(1.75rem, 4.3vw, 4rem); line-height: 1.17; font-weight: 720; font-stretch: 110%; letter-spacing: -.022em; color: var(--murekkep); text-wrap: balance; max-width: 66rem; }
-  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
-    .isikli { view-timeline: --soz block; }
-    .isikli span { animation: yan linear both; animation-timeline: --soz; animation-range: cover calc(16% + var(--i) * 34%) cover calc(24% + var(--i) * 34%); }
-    @keyframes yan { from { color: #343842; } to { color: var(--murekkep); } }
-  } }
+  .isikli span { color: color-mix(in srgb, var(--murekkep) clamp(0%, (var(--v, 1) - .16 - var(--i) * .34) * 1250%, 100%), var(--sonuk)); }
 
   /* Tırmanış */
   .tirmanis { --p: 1; height: 330vh; position: relative; }
@@ -200,9 +201,9 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   .nokta { fill: #fff6d6; filter: drop-shadow(0 0 12px var(--altin)) drop-shadow(0 0 26px var(--altin)); offset-path: path('M0 622 70 632 130 648 250 646 352 628 430 633 505 615 528 578 562 533 602 498 626 452 650 412 668 378 688 376'); offset-distance: calc(var(--p) * 100%); offset-rotate: 0deg; }
   .yazi { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(6.5rem, 14vh, 9rem) clamp(2.5rem, 7vh, 5rem); }
   .tarti { display: flex; flex-direction: column; align-items: flex-end; gap: 1.8rem; text-align: right; }
-  .kg { display: flex; align-items: baseline; gap: .12em; color: var(--altin); font-size: clamp(6rem, 15.5vw, 15.5rem); line-height: .8; font-weight: 850; font-stretch: calc(72% + var(--p) * 46%); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .kg { display: flex; align-items: baseline; gap: .12em; color: var(--vurgu); font-size: clamp(6rem, 15.5vw, 15.5rem); line-height: .8; font-weight: 850; font-stretch: calc(72% + var(--p) * 46%); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
   .kg small { font-size: .2em; letter-spacing: -.01em; font-weight: 700; }
-  .tarti p { color: #c6ccd7; max-width: 22rem; font-size: 1.1rem; }
+  .tarti p { color: var(--metin); max-width: 22rem; font-size: 1.1rem; }
 
   /* Hikâye */
   .hikaye { padding-top: var(--bolum); }
@@ -222,7 +223,7 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
 
   /* Ayrıntılar */
   .ayrinti ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2rem 3.5rem; margin-top: clamp(3rem, 6vw, 5rem); }
-  .ayrinti li > :global(svg) { color: var(--altin); }
+  .ayrinti li > :global(svg) { color: var(--vurgu); }
   .ayrinti h3 { margin: 1.1rem 0 .55rem; }
 
   /* Kas haritası */
@@ -233,10 +234,10 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   .figur { position: relative; aspect-ratio: 1; }
   .figur :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; scale: .965; transition: opacity .5s, scale .9s var(--yay); }
   .figur :global(img.etkin) { opacity: 1; scale: 1; }
-  .kaslar a { position: relative; display: block; width: fit-content; text-decoration: none; font-size: clamp(1.35rem, 2.35vw, 2.05rem); line-height: 1.12; padding: .3rem 0; font-weight: 700; font-stretch: 84%; letter-spacing: -.015em; color: #6a7181; transition: color .3s, font-stretch .55s var(--yay); white-space: nowrap; }
+  .kaslar a { position: relative; display: block; width: fit-content; text-decoration: none; font-size: clamp(1.35rem, 2.35vw, 2.05rem); line-height: 1.12; padding: .3rem 0; font-weight: 700; font-stretch: 84%; letter-spacing: -.015em; color: var(--soluk); transition: color .3s, font-stretch .55s var(--yay); white-space: nowrap; }
   .kaslar a:hover, .kaslar a.etkin { color: var(--murekkep); font-stretch: 116%; }
   .kaslar sup { font-size: max(.42em, .9rem); font-weight: 600; font-stretch: 100%; margin-left: .4em; color: var(--soluk); letter-spacing: 0; vertical-align: super; line-height: 0; }
-  .kaslar a.etkin sup { color: var(--altin); }
+  .kaslar a.etkin sup { color: var(--vurgu); }
   .bilgi { display: grid; }
   .bilgi > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: 0 1rem; transition: opacity .4s, translate .6s var(--yay), visibility .4s; }
   .bilgi > div.etkin { visibility: visible; opacity: 1; translate: 0 0; }
@@ -252,7 +253,7 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   .ortu { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8rem; background: linear-gradient(transparent 42%, rgb(5 6 8 / .9)); }
   .ortu strong { font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; font-weight: 800; font-stretch: 76%; letter-spacing: -.025em; transition: font-stretch .8s var(--yay); }
   .ack { display: grid; grid-template-rows: 1fr; }
-  .ack > span { overflow: hidden; padding-top: .8rem; max-width: 24rem; font-size: 1.08rem; line-height: 1.5; color: #d3d8e1; }
+  .ack > span { overflow: hidden; padding-top: .8rem; max-width: 24rem; font-size: 1.08rem; line-height: 1.5; color: var(--metin); }
   @media (hover: hover) and (min-width: 761px) {
     .sutun:hover, .sutun:focus-visible { flex-grow: 1.9; }
     .sutun:hover :global(img), .sutun:focus-visible :global(img) { filter: brightness(1); scale: 1.04; }
@@ -266,7 +267,7 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   .rol:first-child :global(img) { object-position: 84% 50%; }
   .rol .ortu { padding: clamp(1.5rem, 3vw, 2.6rem); align-items: flex-start; background: linear-gradient(transparent 34%, rgb(5 6 8 / .93)); }
   .rol .ortu strong { color: var(--murekkep); font-size: clamp(1.8rem, 3.2vw, 2.9rem); font-stretch: 114%; }
-  .rol .ortu > span { margin: .8rem 0 1.4rem; max-width: 27rem; color: #d3d8e1; font-size: 1.1rem; line-height: 1.5; }
+  .rol .ortu > span { margin: .8rem 0 1.4rem; max-width: 27rem; color: var(--metin); font-size: 1.1rem; line-height: 1.5; }
   .rol em { font-style: normal; }
   .rol:hover em { background-size: 35% 2px; }
 
@@ -289,44 +290,101 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
   @media (min-width: 901px) and (max-width: 1010px) { .heykel { max-width: 44vw; } }
   @media (min-width: 901px) and (max-width: 1300px) { .ic .giris, .ic .dugmeler, .ic .indir { max-width: 41vw; } }
   @media (max-width: 900px) {
-    .kahraman { align-items: flex-end; min-height: max(100svh, 43rem); }
-    .heykel { height: auto; width: min(118vw, 40rem); max-width: none; right: 50%; translate: 50% 0; top: 3.5rem; bottom: auto; }
-    .kahraman::after { content: ''; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(8 9 12 / .82) 46%, var(--zemin) 82%); }
-    .ic { padding-block: 0 2.4rem; }
-    h1 { font-size: clamp(3.1rem, 15.5vw, 6.5rem); }
-    .ic .giris { margin: 1.2rem 0 1.5rem; }
+    /* Heykel üstte kendi alanında, yazı altında: ikisi hiçbir ekranda üst üste gelmez. */
+    .kahraman { flex-direction: column; align-items: stretch; min-height: max(100svh, 36rem); padding-top: 4.2rem; }
+    .kahraman::before { background: radial-gradient(34rem 26rem at 50% 26%, var(--hale) 0%, transparent 72%); }
+    .heykel { position: relative; inset: auto; flex: 1 1 15rem; min-height: 15rem; width: 100%; height: auto; max-width: none; aspect-ratio: auto; container-type: size; overflow: clip; mask: linear-gradient(#000 78%, transparent); -webkit-mask: linear-gradient(#000 78%, transparent); }
+    .heykel img, .heykel canvas { --en2: min(112cqw, 122cqh); inset: 0 auto auto calc(50% - var(--en2) / 2); width: var(--en2); mask: none; transform-origin: 50% 0; }
+    .ic { flex: none; padding-block: .9rem 1.9rem; }
+    h1 { font-size: clamp(2.7rem, 13.6vw, 6rem); }
+    .ic .giris { margin: 1rem 0 1.4rem; font-size: 1.08rem; line-height: 1.5; }
+    .not { margin-top: .9rem; }
+    @media (max-width: 560px) { .kahraman :global(.dugmeler .ana) { flex: 1 1 100%; justify-content: center; } }
+    .kahraman :global(.dugme[href='#uygulama']) { display: none; }
+    .roller, .arac-iki, .sorubolum { grid-template-columns: 1fr; }
+    .tirmanis { height: 260vh; }
+
+    /* Dört sütun ve roller: fotoğraf üstte, yazı altında */
+    .sutun, .rol { display: flex; flex-direction: column; aspect-ratio: auto; background: var(--kat1); border: 1px solid var(--cizgi); }
+    .sutun :global(picture), .rol :global(picture) { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; overflow: clip; }
+    .sutun :global(img), .rol :global(img) { filter: none; }
+    .ortu, .rol .ortu { position: static; background: none; padding: 1.4rem 1.4rem 1.6rem; justify-content: flex-start; flex: 1; }
+    .ortu strong, .rol .ortu strong { font-size: 1.75rem; font-stretch: 112%; }
+    .ack > span { padding-top: .6rem; }
+    .rol .ortu > span { margin: .6rem 0 1.2rem; font-size: 1.08rem; }
+    .sutunlar { display: flex; flex-direction: row; height: auto; gap: .9rem; overflow-x: auto; padding: .3rem var(--kenar) 1rem; scroll-padding-inline: var(--kenar); scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .sutunlar::-webkit-scrollbar { display: none; }
+    .sutun { flex: 0 0 min(76vw, 21rem); scroll-snap-align: start; }
+
+    /* Yazılar: ilki büyük, diğerleri satır */
+    .kartlar { grid-template-columns: 1fr; gap: 1.6rem; }
+    .kartlar > :global(.yazikart:not(:first-child)) { display: grid; grid-template-columns: 7.6rem 1fr; column-gap: 1.1rem; align-items: center; padding-top: 1.6rem; border-top: 1px solid var(--cizgi); }
+    .kartlar > :global(.yazikart:not(:first-child) .foto) { margin: 0; aspect-ratio: 1; border-radius: 1rem; grid-row: 1 / span 2; }
+    .kartlar > :global(.yazikart:not(:first-child) :is(h2, h3)) { margin: 0; font-size: 1.16rem; }
+    .kartlar > :global(.yazikart:not(:first-child) p) { display: none; }
+
+    /* Ayrıntılar: simge solda, yazı sağda */
+    .ayrinti ul { grid-template-columns: 1fr; gap: 0; margin-top: 2rem; }
+    .ayrinti li { display: grid; grid-template-columns: 3.2rem 1fr; padding-block: 1.35rem; border-top: 1px solid var(--cizgi); }
+    .ayrinti li > :global(svg) { grid-row: 1 / span 2; margin-top: .1rem; }
+    .ayrinti h3 { margin: 0 0 .35rem; }
+  }
+  /* Kısa telefonlar: düğme ilk ekranda kalsın */
+  @media (max-width: 560px) and (max-height: 740px) and (orientation: portrait) {
+    .kahraman { min-height: 100svh; padding-top: 3.9rem; }
+    .heykel { flex-basis: 9.5rem; min-height: 9.5rem; }
+    h1 { font-size: clamp(2.5rem, 12.2vw, 3.2rem); }
+    .ic { padding-block: .6rem 1.2rem; }
+    .ic .giris { margin: .75rem 0 1.05rem; font-size: 1.02rem; line-height: 1.45; }
+    .not { margin-top: .7rem; }
+  }
+  /* Telefon anlatımı, dar ekran: telefon üstte sabit kalır ve anlatılan yere kayar, yazı altında değişir. */
+  @media (max-width: 900px) and (min-height: 521px) {
+    :global(.js) .hik { display: flex; flex-direction: column; gap: 0; }
+    :global(.js) .sahne { order: -1; z-index: 2; height: 63svh; margin-top: 1.6rem; margin-inline: calc(-1 * var(--kenar)); display: block; overflow: clip; perspective: none; background: var(--zemin); }
+    :global(.js) .sahne::after { content: ''; position: absolute; inset: auto 0 0; height: 5rem; z-index: 3; background: linear-gradient(transparent, var(--zemin)); pointer-events: none; }
+    :global(.js) .sahne::before { left: 50%; top: 50%; translate: -50% -50%; width: 26rem; }
+    :global(.js) .sahne :global(.telefon) { --g: min(19rem, 74vw); position: absolute; top: 0; left: calc(50% - var(--g) / 2); transform: translateY(var(--ty, 1rem)) rotate(calc(var(--dy, -9) * .12deg)); }
+    :global(.js) .adimlar li { display: block; height: 74svh; min-height: 0; }
+    :global(.js) .adimlar li:last-child { height: 48svh; }
+    :global(.js) .soz2 { position: sticky; top: 66svh; opacity: 0; transition: opacity .4s; }
+    :global(.js) .etkin .soz2 { opacity: 1; }
+    .adimlar h3 { font-size: clamp(1.5rem, 6.6vw, 2.4rem); }
+    .adimlar p { margin-top: .6rem; font-size: 1.06rem; line-height: 1.5; }
+    :global(html:not(.js)) .hik { grid-template-columns: 1fr; }
+    :global(html:not(.js)) .sahne { display: none; }
+    :global(html:not(.js)) .kucuk { display: grid; place-items: center; margin-top: 2.2rem; }
+  }
+  @media (max-width: 900px) and (max-height: 520px) {
     .hik { grid-template-columns: 1fr; }
     .sahne { display: none; }
     .kucuk { display: grid; place-items: center; margin-top: 2.2rem; }
     .kucuk :global(.telefon) { --g: min(17.5rem, 72vw); }
     .adimlar li { min-height: 0; padding-block: 2.8rem; }
-    .roller, .arac-iki, .sorubolum { grid-template-columns: 1fr; }
-    .rol { aspect-ratio: 1 / 1.08; }
-    .kartlar { grid-template-columns: 1fr; max-width: 34rem; }
-    .tirmanis { height: 260vh; }
   }
-  @media (min-width: 761px) and (max-width: 1000px) {
+  @media (min-width: 761px) and (max-width: 900px) {
+    .kartlar { max-width: 40rem; }
+    .roller { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 901px) and (max-width: 1000px) {
     .sutunlar { display: grid; grid-template-columns: 1fr 1fr; height: auto; padding-inline: var(--kenar); gap: 1rem; }
     .sutun { aspect-ratio: 5 / 4.4; }
   }
   @media (max-width: 760px) {
-    .sutunlar { flex-direction: column; height: auto; padding-inline: var(--kenar); gap: .9rem; }
-    .sutun { flex: none; aspect-ratio: 5 / 4.3; }
-    .ortu strong { font-stretch: 114%; }
     .kasharita { grid-template-columns: 1fr; gap: 1.4rem; }
+    .figur { touch-action: pan-y; }
     .kaslar { display: flex; gap: .5rem; overflow-x: auto; margin-inline: calc(-1 * var(--kenar)); padding: .3rem var(--kenar); scrollbar-width: none; scroll-snap-type: x proximity; }
     .kaslar a, .kaslar a.etkin, .kaslar a:hover { font-size: 1.03rem; font-stretch: 104%; font-weight: 620; border: 1px solid var(--cizgi2); border-radius: 99px; padding: .65rem 1.05rem; color: var(--murekkep); }
     .kaslar a.etkin { background: var(--altin); border-color: var(--altin); color: var(--altin-ustu); }
     .kaslar sup { display: none; }
-    .ayrinti ul { grid-template-columns: 1fr; gap: 2.2rem; }
     .tarti p { font-size: 1.03rem; }
   }
   /* Yatay tutulan telefon: yazı solda, heykel sağda, her şey tek ekrana sığar. */
   @media (orientation: landscape) and (max-height: 520px) {
-    .kahraman { min-height: max(100svh, 20rem); align-items: center; }
-    .kahraman::after { content: none; }
-    .heykel { top: auto; bottom: 0; right: 2vw; translate: none; width: auto; height: calc(100% - 4.6rem); max-width: 40vw; }
+    .kahraman { flex-direction: row; min-height: max(100svh, 20rem); align-items: center; padding-top: 0; }
+    .heykel { position: absolute; inset: auto 2vw 0 auto; flex: none; min-height: 0; width: auto; height: calc(100% - 4.6rem); aspect-ratio: 1106 / 1370; max-width: 40vw; }
     .ic { padding-block: 4.4rem 1rem; }
+    .kahraman :global(.dugmeler .ana) { flex: 0 1 auto; }
     .kahraman h1 { font-size: clamp(2.2rem, 13.5vh, 4rem) !important; }
     .kahraman h1 span { display: inline; } .kahraman h1 { max-width: 7.6em; }
     .ic .giris { margin: .8rem 0 1rem; max-width: 46vw; font-size: 1rem; line-height: 1.45; } .not { display: none; }

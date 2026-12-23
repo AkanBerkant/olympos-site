@@ -6,7 +6,7 @@ const ince = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const gl = !az && tuval && tuval.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
 
 const V = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
-const F = `precision mediump float;varying vec2 v;uniform sampler2D r,n;uniform vec3 l;uniform float o,g,c,s;
+const F = `precision mediump float;varying vec2 v;uniform sampler2D r,n;uniform vec3 l;uniform float o,g,c,s,m;
 void main(){
   vec4 a=texture2D(r,v);if(a.a<.004){gl_FragColor=vec4(0.);return;}
   vec3 k=texture2D(n,v).xyz*2.-1.;k=normalize(vec3(k.xy*1.25,k.z));
@@ -24,6 +24,9 @@ void main(){
   q+=t*vec3(.86,.92,1.)*max(dot(k,normalize(vec3(.7,.55,.42))),0.)*c*1.5;
   float alt=smoothstep(0.,.24,v.y);
   q=q/(1.+q*.22);
+  // Açık tema: gün ışığında beyaz mermer
+  vec3 gun=a.rgb*(.7+.42*ust)+a.rgb*vec3(1.,.9,.68)*y*z*.95*g+vec3(1.,.93,.75)*w*z*.2*g;
+  q=mix(q,gun,m);
   gl_FragColor=vec4(q*a.a*alt*s,a.a*alt);
 }`;
 const TV = 'attribute vec4 a;uniform vec3 l;uniform float o,t,b;varying float w;void main(){vec2 p=vec2(fract(a.x+sin(t*.05*a.w+a.z*6.3)*.035),fract(a.y+t*.012*a.w));float d=distance(vec2(p.x*o,p.y),l.xy);w=(.75/(1.+d*d*26.))*(.45+.55*sin(t*.9*a.w+a.z*40.));gl_Position=vec4(p*2.-1.,0.,1.);gl_PointSize=(1.2+a.z*2.6)*b;}';
@@ -50,14 +53,18 @@ async function baslat() {
   const N = 90, toz = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, toz); gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: N * 4 }, (_, i) => (i % 4 === 3 ? .5 + Math.random() : Math.random())), gl.STATIC_DRAW);
   doku(ri, 0); doku(ni, 1);
   const U = (q, ...k) => Object.fromEntries(k.map((x) => [x, gl.getUniformLocation(q, x)]));
-  const u = U(p, 'r', 'n', 'l', 'o', 'g', 'c', 's'), tu = U(tp, 'l', 'o', 't', 'b');
+  const u = U(p, 'r', 'n', 'l', 'o', 'g', 'c', 's', 'm'), tu = U(tp, 'l', 'o', 't', 'b');
   const boyla = () => { const r = tuval.getBoundingClientRect(); const w = Math.round(Math.min(r.width * b, 1106)), h = Math.round(w / oran); if (tuval.width !== w) { tuval.width = w; tuval.height = h; } gl.viewport(0, 0, w, h); };
   boyla(); addEventListener('resize', boyla, { passive: true });
 
   // Meşale konumu: x 0-oran, y 0-1 (alttan)
-  let hx = .12, hy = .8, x = -.3, y = .95, fare = false, sonFare = 0, gor = true, simsek = 0;
+  let hx = .12, hy = .8, x = -.3, y = .95, fare = false, sonFare = 0, gor = true, simsek = 0, acik = document.documentElement.dataset.tema === 'acik' ? 1 : 0;
   if (ince) document.querySelector('.kahraman').addEventListener('pointermove', (e) => {
     const r = tuval.getBoundingClientRect(); hx = Math.max(-.25, Math.min(oran + .25, (e.clientX - r.left) / r.width * oran)); hy = 1 - (e.clientY - r.top) / r.height; fare = true; sonFare = performance.now();
+  }, { passive: true });
+  // Dokunmatikte meşale parmağın değdiği yere gider
+  else kap.addEventListener('pointerdown', (e) => {
+    const r = tuval.getBoundingClientRect(); hx = (e.clientX - r.left) / r.width * oran; hy = 1 - (e.clientY - r.top) / r.height; fare = true; sonFare = performance.now() - 3500;
   }, { passive: true });
   new IntersectionObserver(([e]) => { gor = e.isIntersecting; if (gor) requestAnimationFrame(ciz); }, { rootMargin: '80px' }).observe(tuval);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && gor) requestAnimationFrame(ciz); });
@@ -77,11 +84,14 @@ async function baslat() {
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND);
     gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, dort); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     gl.uniform1i(u.r, 0); gl.uniform1i(u.n, 1); gl.uniform3f(u.l, x, y, .3); gl.uniform1f(u.o, oran); gl.uniform1f(u.g, kor * giris); gl.uniform1f(u.c, simsek); gl.uniform1f(u.s, 1);
+    acik += ((document.documentElement.dataset.tema === 'acik' ? 1 : 0) - acik) * .12; gl.uniform1f(u.m, acik);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (acik < .5) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(tp); gl.bindBuffer(gl.ARRAY_BUFFER, toz); const ta = gl.getAttribLocation(tp, 'a'); gl.enableVertexAttribArray(ta); gl.vertexAttribPointer(ta, 4, gl.FLOAT, false, 0, 0);
     gl.uniform3f(tu.l, x, y, .3); gl.uniform1f(tu.o, oran); gl.uniform1f(tu.t, t); gl.uniform1f(tu.b, b);
     gl.drawArrays(gl.POINTS, 0, N);
+    }
     if (!kap.classList.contains('canli')) kap.classList.add('canli');
     requestAnimationFrame(ciz);
   }
