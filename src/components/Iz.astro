@@ -1,0 +1,4 @@
+---
+const { iz } = Astro.props;
+---
+<nav aria-label="Sayfa yolu"><ol class="iz"><li><a href="/">Ana sayfa</a></li>{iz.map((x, i) => <li>{x.yol && i < iz.length - 1 ? <a href={x.yol}>{x.ad}</a> : <span aria-current="page">{x.ad}</span>}</li>)}</ol></nav>

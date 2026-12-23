@@ -1,0 +1,20 @@
+---
+import Ozellik from '../layouts/Ozellik.astro';
+import i from '../assets/app/istatistik.png';
+import o from '../assets/app/olcum.png';
+---
+<Ozellik ad="Gelişim takibi" baslik="Aynadan önce kayıtta görünür." seo="Gelişim takibi: ölçüm, grafik ve fotoğraf | Olympos"
+  aciklama="Olympos'ta toplam hacim, süre ve set grafikleri, egzersiz başına tahmini 1RM, vücut ölçüleri ve gelişim fotoğrafları tek yerde tutulur."
+  giris="Bir haftada fark görmezsiniz, on haftada görürsünüz. Olympos antrenmanlarınızı, ölçülerinizi ve fotoğraflarınızı bunun için saklar."
+  ekran={i} ekranAlt="Olympos istatistik ekranı, örnek veriler"
+  satirlar={[
+    { b: 'Haftanız ve ayınız grafikte', m: ['İstatistikler bölümü toplam antrenman, süre, hacim ve set sayısını gösterir. Altındaki grafik son yedi ya da otuz günü süre, hacim veya tekrar olarak çizer.'], g: i, yer: 92, alt: 'Son yedi günün süre grafiği' },
+    { b: 'Her egzersizin kendi geçmişi', m: ['Bench press sayfasını açtığınızda son altı ayın tahmini 1RM, en yüksek ağırlık ve toplam hacim grafikleri görünür. Tahminin nasıl yapıldığını <a href="/araclar/1rm-hesaplama/">1RM hesaplama aracında</a> deneyebilirsiniz.'], l: ['Tahmini tek tekrar maksimum', 'En yüksek ağırlık', 'Toplam hacim'] },
+    { b: 'Kilo tek başına yetmez', m: ['Ağırlık sabit kalırken bel incelip omuz genişleyebilir. Boyun, omuz, göğüs, bel ve kalça ölçülerinde son değer ve bir öncekine göre fark yan yana yazar. Kol, bacak ve yağ oranı da kaydedilebilir.', 'En fazla altı gelişim fotoğrafı ekleyebilirsiniz. Fotoğraflar, siz değiştirmedikçe yalnız size görünür.'], g: o, yer: 0, alt: 'Ağırlık ölçüm geçmişi ve değişim' },
+  ]}
+  sorular={[
+    { s: 'Ölçüleri ne sıklıkla almalıyım?', c: 'Uygulama sıklık dayatmaz. Karşılaştırma yapabilmek için aynı saatte ve aynı koşulda ölçmeniz yeterlidir; iki haftada bir çoğu kişi için sürdürülebilir bir aralıktır.' },
+    { s: 'Fotoğraflarımı kim görür?', c: 'Fotoğraf eklerken Sadece Ben seçili gelir. Herkese Açık seçmediğiniz sürece başkası görmez.' },
+    { s: 'Tahmini 1RM ne demek?', c: 'Tek tekrarda kaldırabileceğiniz en yüksek kilonun hesapla bulunan tahminidir. Yaptığınız setin kilosu ve tekrarından çıkar, gerçek deneme gerektirmez.' },
+  ]}
+  baglar={[{ ad: '1RM hesaplama', yol: '/araclar/1rm-hesaplama/', not: 'Tek tekrar maksimumunuz' }, { ad: 'Antrenman takibi', yol: '/antrenman-takibi/', not: 'Kayıt nasıl tutulur' }, { ad: 'Progressive overload nedir', yol: '/blog/progressive-overload-nedir/', not: 'Grafiği yukarı taşıyan ilke' }, { ad: 'Haftalık set hesaplama', yol: '/araclar/haftalik-set-hesaplama/', not: 'Kas başına kaç set' }]} />

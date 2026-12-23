@@ -1,0 +1,46 @@
+---
+import Arac from '../araclar/Seans.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Aynı kası çoğu durumda bir ya da iki tam gün arayla yeniden çalıştırabilirsiniz. Ağır antrenmandan sonra kas onarımı 24 saatte en yüksek noktasında, 36 saatte başlangıca yakın.';
+export const bakilan = 'Ne kontrol edildi: MacDougall ve ark. 1995, ACSM 2011 ve 2026, Schoenfeld ve ark. 2019. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Kaç gün?'], ['arac', 'Sonraki gün'], ['olcum', 'Kasta ne oluyor?'], ['agri', 'Ağrı bir ölçü mü?'], ['plan', 'Haftaya yerleştirin'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['macd', 'acsm11', 'acsm26', 'siklik'];
+export const ilgili = ['haftada-kac-gun-antrenman', 'split-mi-full-body-mi'];
+export const sorular = [
+  { s: 'Kas ağrısı varken antrenman yapılır mı?', c: 'Hafif ağrıda yapılır, ısındıkça çoğu zaman azalır. Ağrı hareketinizi kısıtlıyorsa o kası bir gün daha bekletin, başka bölge çalışın.' },
+  { s: 'Karın her gün çalıştırılır mı?', c: 'Karın da bir kastır. Zorlayıcı setler yapıyorsanız ona da bir gün ara verin. Hafif plank gibi hareketler bunun dışında kalabilir.' },
+  { s: 'Bacaklar daha mı uzun dinlenmeli?', c: 'Bu yazıdaki kaynaklar kas kas farklı süre vermiyor. Bacak günlerinde genellikle daha çok set ve daha ağır yük kullanıldığı için daha uzun ara istemeniz olağandır.' },
+  { s: 'Dinlenme gününde ne yapmalıyım?', c: 'Yürüyüş ya da hafif hareket iyi bir seçimdir. CDC de haftada 150 dakika orta tempolu hareket öneriyor.' },
+];
+---
+<p id="cevap">Bir kas grubunu çalıştırdıktan sonra aynı kasa dönmeden önce çoğu durumda bir ya da iki tam gün bırakmak yeter. Pazartesi göğüs çalıştıysanız çarşamba ya da perşembe yeniden çalışabilirsiniz. O kasa 10 setten fazla yaptıysanız ya da ağrı hareketinizi kısıtlıyorsa bir gün daha ekleyin.</p>
+<div class="tablo"><table class="yigin"><caption>Kas grubu başına ara (başlangıç önerimiz)</caption><thead><tr><th>Seans</th><th>Tam boş gün</th><th>Örnek</th></tr></thead><tbody>
+  <tr><th>1-5 set, hafif ağrı</th><td data-ad="Boş gün">1</td><td data-ad="Örnek">Pazartesi, çarşamba</td></tr>
+  <tr><th>6-10 set, hafif ağrı</th><td data-ad="Boş gün">1-2</td><td data-ad="Örnek">Pazartesi, perşembe</td></tr>
+  <tr><th>10 setten fazla ya da belirgin ağrı</th><td data-ad="Boş gün">2-3</td><td data-ad="Örnek">Pazartesi, cuma</td></tr>
+</tbody></table></div>
+<Cubuk baslik="Ağır kol antrenmanından sonra kas protein yapımı artışı" enust={120} l={[{ ad: '4 saat sonra', v: 50, y: '%50' }, { ad: '24 saat sonra', v: 109, vurgu: true, y: '%109' }, { ad: '36 saat sonra', v: 14, y: 'en çok %14' }]} kaynak="MacDougall ve ark. 1995. 36. saatteki ölçüm 6 genç erkekle yapıldı ve çalışmayan koldan farkı istatistiksel olarak anlamlı değildi." />
+<Arac />
+<h2 id="olcum">Antrenmandan sonra kasta ne oluyor?</h2>
+<p>MacDougall ve arkadaşları altı genç erkeğe tek kolla 12 ağır set yaptırdı, öteki kolu karşılaştırma için dinlendirdi. Önceki ölçümleriyle birlikte tablo şöyleydi: kas protein yapımı 4. saatte yüzde 50, 24. saatte yüzde 109 artmıştı. 36. saatte ise neredeyse başlangıca dönmüştü.</p>
+<p>Bu, bir ya da iki gün aranın neden çoğu program için işlediğini açıklar. Yine de sonucu abartmamak gerekir. Katılımcı sayısı az, ölçülen kas yalnız pazu. Bacakta ya da daha yaşlı birinde süre farklı olabilir.</p>
+<blockquote class="alinti">Ağır antrenmandan sonra kas protein yapımı hızla artar, 24 saatte iki katını aşar ve 36 saatte başlangıca yaklaşır.<cite>MacDougall ve ark. 1995 sonucunun özeti, çeviri bize ait</cite></blockquote>
+<h2 id="agri">Ağrı bir ölçü mü?</h2>
+<p>Ağrı, kasın hazır olup olmadığını tek başına söylemez. Yeni bir hareketten sonra az set yapsanız da ağrıyabilir, alıştığınız harekette çok set yapıp hiç ağrımayabilirsiniz. Daha güvenilir ölçü önceki kaydınızdır. Şu üç soruya bakın:</p>
+<ul>
+  <li>Isınma setleri her zamanki gibi mi geliyor?</li>
+  <li>Geçen seferki kilo ve tekrara ulaşabiliyor musunuz?</li>
+  <li>Hareketi tam boyda yapabiliyor musunuz?</li>
+</ul>
+<p>Üçüne de evet diyorsanız ağrı kalmış olsa bile çalışabilirsiniz. İkisine hayır diyorsanız bir gün daha bekleyin.</p>
+<h2 id="plan">Haftaya nasıl yerleştirilir?</h2>
+<p>ACSM her büyük kas grubu için haftada 2-3 gün öneriyor, 2026 kılavuzu da haftada en az iki seansı güç için olumlu buluyor. Haftada iki kez çalışan bir kasın arasında kendiliğinden iki üç gün kalır.</p>
+<ol>
+  <li>Önce en çok geliştirmek istediğiniz kası haftanın iki gününe yazın.</li>
+  <li>Arasında en az bir boş gün bırakın.</li>
+  <li>O günlere, aynı kası yoran yardımcı hareketleri de ekleyin. <a href="/kas-gruplari/gogus/">Göğüs</a> günü <a href="/kas-gruplari/arka-kol/">arka kolu</a>, <a href="/kas-gruplari/sirt/">sırt</a> günü <a href="/kas-gruplari/pazu/">pazuyu</a> yorar.</li>
+  <li>Kalan günlere dokunmadığınız bölgeleri koyun.</li>
+</ol>
+<p>Hazır bir düzen isterseniz <a href="/blog/haftada-kac-gun-antrenman/#arac">gün sayınıza göre plan öneren aracı</a> kullanın. Set eşit olduğunda sıklık sonucu pek değiştirmediği için düzeni haftanıza göre esnetebilirsiniz.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Kas kas dinlenme süresi veren uzun tablolar kesin görünür, ama arkalarında çoğu zaman kaynak yoktur. Biz iki sayıyla yetiniyoruz: en az bir boş gün ve geçen seferki kilonuz. O kiloya ulaşabildiğiniz gün dinlenmeniz bitmiştir. Bunu görmek için de o kilonun <a href="/antrenman-takibi/">bir yerde yazıyor olması</a> gerekir.</p>

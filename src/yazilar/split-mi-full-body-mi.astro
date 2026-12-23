@@ -1,0 +1,47 @@
+---
+import Arac from '../araclar/Dagit.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Haftalık set sayısı eşitse split ile full body aynı sonucu veriyor. Haftada 2-3 gün gidebiliyorsanız full body, 4 gün ve üzeri gidebiliyorsanız split daha rahat yerleşir.';
+export const bakilan = 'Ne kontrol edildi: Ramos-Campo ve ark. 2024 ile Schoenfeld ve ark. 2019 meta-analizleri, ACSM 2026 kılavuzu. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Hangisi?'], ['karsilastirma', 'Yan yana'], ['arac', 'Set dağıtıcı'], ['arastirma', 'Araştırma ne diyor?'], ['kime', 'Kime hangisi uyar?'], ['gecis', 'Nasıl geçilir?'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['ramos', 'siklik', 'acsm26'];
+export const ilgili = ['haftada-kac-gun-antrenman', 'progressive-overload-nedir'];
+export const sorular = [
+  { s: 'Yeni başlayan split yapabilir mi?', c: 'Yapabilir ama zorunlu değildir. Haftada iki üç gün geliyorsanız full body her hareketi daha sık tekrar ettirir, tekniği öğrenmek kolaylaşır.' },
+  { s: 'Full body her gün yapılır mı?', c: 'Aynı kasları art arda günlerde ağır çalıştırmak iyi bir fikir değildir. Araya en az bir gün koyun.' },
+  { s: 'İtiş çekiş bacak programı split midir?', c: 'Evet. Kasları işlevine göre üçe böler. Haftada altı gün yapılırsa her kas iki kez çalışır, üç gün yapılırsa bir kez.' },
+  { s: 'Split daha çok kas yapar mı?', c: 'Haftalık set eşitlendiğinde hayır. 14 çalışmanın toplamında kol, bacak ve yağsız kütle kazanımı iki düzende benzer çıktı.' },
+];
+---
+<p id="cevap">Split antrenman kasları günlere böler, full body her seansta bütün vücudu çalıştırır. Haftalık toplam set aynıysa ikisi arasında güç ve kas kazanımı bakımından anlamlı bir fark yok. Seçimi haftada kaç gün gidebildiğinize göre yapın: 2-3 gün için full body, 4 gün ve üzeri için split daha kullanışlıdır.</p>
+<h2 id="karsilastirma">Split ve full body yan yana</h2>
+<div class="tablo"><table class="yigin"><caption>İki düzenin farkı</caption><thead><tr><th>Ölçüt</th><th>Full body</th><th>Split</th></tr></thead><tbody>
+  <tr><th>Uygun gün sayısı</th><td data-ad="Full body">2-3</td><td data-ad="Split">4-6</td></tr>
+  <tr><th>Seans başına kas</th><td data-ad="Full body">Hepsi, az set</td><td data-ad="Split">Birkaçı, çok set</td></tr>
+  <tr><th>Bir gün kaçırınca</th><td data-ad="Full body">Bütün kaslar bir kez eksilir</td><td data-ad="Split">O günün kasları hiç çalışmayabilir</td></tr>
+  <tr><th>Zorluğu</th><td data-ad="Full body">Seans sonunda yorgunluk birikir</td><td data-ad="Split">Haftada çok gün ister</td></tr>
+</tbody></table></div>
+<Cubuk baslik="14 çalışmada iki düzen arasındaki fark (kg)" enust={10} l={[{ ad: 'Bench press', v: 1.19, vurgu: true, y: '1,19 kg' }, { ad: 'Alt vücut', v: 2.47, vurgu: true, y: '2,47 kg' }]} kaynak="Ramos-Campo ve ark. 2024, 392 kişi. İki fark da istatistiksel olarak anlamlı değil (p 0,34 ve 0,29). Ölçek 10 kg'da biter." />
+<Arac />
+<h2 id="arastirma">Araştırma ne diyor?</h2>
+<p>Ramos-Campo ve arkadaşları 2024'te split ile full body'yi doğrudan karşılaştıran 14 çalışmayı topladı. Bench press ve alt vücut gücünde fark çıkmadı. Arka kol, ön kol bükücüleri ve ön bacağın dış bölümünde ölçülen kas kesiti ile yağsız kütle de benzer arttı.</p>
+<p>Daha eski bir analiz aynı yere başka yoldan varıyor. Schoenfeld ve arkadaşları 25 çalışmada, set eşitlendiğinde kası haftada kaç kez çalıştırdığınızın önemli olmadığını buldu. İki metnin de vurguladığı koşul aynı: haftalık set eşit olacak.</p>
+<blockquote class="alinti">Haftalık hacim eşitlendiğinde kişiler, antrenman düzenini kendi tercihlerine göre güvenle seçebilir.<cite>Ramos-Campo ve ark. 2024 sonuç bölümünün özeti, çeviri bize ait</cite></blockquote>
+<h2 id="kime">Kime hangisi uyar?</h2>
+<p>Full body şu durumlarda işinizi kolaylaştırır:</p>
+<ul>
+  <li>Haftada iki ya da üç gün gidebiliyorsanız</li>
+  <li>Programınız sık sık değişiyor ve gün kaçırıyorsanız</li>
+  <li>Squat, bench press ve row gibi temel hareketleri yeni öğreniyorsanız</li>
+</ul>
+<p>Split ise haftada dört gün ve üzeri düzenli gidenler, kas başına haftada 10 setin üstüne çıkanlar ve tek seansı bir saatin altında tutmak isteyenler için rahattır. Üst ve alt vücut bölünmesi iki dünyanın ortasıdır, çünkü dört günde her kasa iki kez sıra gelir.</p>
+<h2 id="gecis">Bir düzenden ötekine nasıl geçilir?</h2>
+<ol>
+  <li>Şu anki haftalık setinizi her kas için yazın.</li>
+  <li>Aynı toplamı yeni günlere bölün, ilk hafta set eklemeyin.</li>
+  <li>Kilolarınızı değiştirmeden iki hafta çalışın.</li>
+  <li>Tekrarlarınız korunuyorsa <a href="/blog/progressive-overload-nedir/">kademeli artışa</a> kaldığınız yerden dönün.</li>
+</ol>
+<p>Geçişte en sık yapılan hata yeni düzeni daha çok set yapmak için fırsat bilmektir. Ağrı artınca suç düzene atılır, oysa değişen toplam settir.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Bu tartışma olması gerekenden uzun sürüyor. Araştırma tarafında düğüm çözülmüş durumda; geriye takviminiz kalıyor. Kararsızsanız üç gün full body ile başlayın ve <a href="/kas-gruplari/">her kas grubundan</a> birer hareket seçin. Seanslarınız 75 dakikayı aşmaya başladığında üst ve alt olarak bölün.</p>

@@ -1,0 +1,19 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Iz from '../components/Iz.astro';
+import Sorular from '../components/Sorular.astro';
+import Bag from '../components/Bag.astro';
+import { SORULAR } from '../data/sorular.js';
+const g = [...new Set(SORULAR.map((s) => s.g))];
+const iz = [{ ad: 'Sık sorulan sorular' }];
+---
+<Taban baslik="Sık sorulan sorular | Olympos" aciklama="Olympos antrenman takip uygulaması hakkında sorular: kayıt, dinlenme sayacı, egzersiz arşivi, gizlilik, antrenör ve salon hesapları." iz={iz}>
+  <header class="kap ust"><Iz iz={iz} /><h1>Sık sorulan sorular</h1><p class="giris">Uygulamanın bugünkü sürümünde ne varsa onu yazdık. Hazır olmayan özellikleri burada bulmazsınız.</p></header>
+  <div class="kap bol">{g.map((x) => <section><h2>{x}</h2><Sorular l={SORULAR.filter((s) => s.g === x)} /></section>)}</div>
+  <div class="kap son"><Bag baslik="Antrenman soruları için" l={[{ ad: 'Blog', yol: '/blog/', not: 'Dinlenme, gün sayısı, başlangıç kilosu' }, { ad: 'Kas grupları', yol: '/kas-gruplari/', not: 'Hangi hareket hangi kası çalıştırır' }, { ad: 'İletişim', yol: '/iletisim/', not: 'Cevabını bulamadığınız soru' }]} /></div>
+</Taban>
+<style>
+  section { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 5vw; padding-block: clamp(2rem, 4vw, 3.2rem); border-top: 1px solid var(--cizgi); }
+  h2 { font-size: clamp(1.4rem, 2.3vw, 2rem); padding-top: .8rem; } .son { padding-block: clamp(3rem, 6vw, 5rem) var(--bolum); }
+  @media (max-width: 800px) { section { grid-template-columns: 1fr; border-top: 0; padding-block: 1.6rem; } }
+</style>

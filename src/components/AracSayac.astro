@@ -1,0 +1,50 @@
+---
+const { baslik = 'Dinlenme sayacı', seviye = 'h2' } = Astro.props;
+const B = seviye;
+---
+<div class="arac sayac" data-sayac>
+  <B>{baslik}</B>
+  <p>Süreyi seçip başlatın. Çalışırken ekran kapanmaz, bitince ses ve titreşim verir.</p>
+  <div class="govde">
+    <div class="halka"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" /><circle class="k" cx="100" cy="100" r="90" pathLength="100" /></svg><b data-z role="timer">1:30</b></div>
+    <div class="kol">
+      <div class="secim" role="radiogroup" aria-label="Süre">{[30, 60, 90, 120, 180, 300].map((s) => <label><input type="radio" name="sayac-sure" value={s} checked={s === 90} /><span>{s < 60 ? `${s} sn` : s === 90 ? '1:30' : `${s / 60} dk`}</span></label>)}</div>
+      <div class="dugmeler"><button type="button" class="dugme ana" data-b>Başlat</button><button type="button" class="dugme" data-a="-15">−15 sn</button><button type="button" class="dugme" data-a="15">+15 sn</button><button type="button" class="dugme" data-s>Sıfırla</button></div>
+      <p class="durum" data-d aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+<style>
+  .govde { display: grid; grid-template-columns: minmax(12rem, 17rem) 1fr; gap: 2rem 3rem; align-items: center; margin-top: 1.6rem; }
+  .halka { position: relative; display: grid; place-items: center; }
+  .halka svg { width: 100%; rotate: -90deg; fill: none; stroke: var(--kat3); stroke-width: 9; }
+  .halka .k { stroke: var(--altin); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--o, 100)); transition: stroke-dashoffset .3s linear; }
+  .halka b { position: absolute; color: var(--murekkep); font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 800; font-stretch: 100%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .kol { display: grid; gap: 1.4rem; }
+  .dugme { min-height: 3.1rem; padding: .6rem 1.3rem; }
+  .durum { min-height: 1.6em; color: var(--murekkep); }
+  @media (max-width: 640px) { .govde { grid-template-columns: 1fr; } .halka { max-width: 15rem; margin-inline: auto; width: 100%; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sayac]').forEach((k) => {
+    const z = k.querySelector('[data-z]')!, b = k.querySelector<HTMLButtonElement>('[data-b]')!, d = k.querySelector('[data-d]')!;
+    let top = 90, kalan = 90, son = 0, t = 0, kilit: any = null, ses: AudioContext | null = null;
+    const yaz = () => { const s = Math.max(0, Math.ceil(kalan)); z.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; k.style.setProperty('--o', String(Math.max(0, kalan / top * 100))); };
+    const kapat = () => { clearInterval(t); t = 0; b.textContent = 'Başlat'; kilit?.release?.().catch(() => {}); kilit = null; };
+    const bitti = () => {
+      kapat(); kalan = 0; yaz(); d.textContent = 'Süre doldu. Sıradaki sete geçebilirsiniz.'; navigator.vibrate?.([200, 100, 200]);
+      if (ses) [0, .22, .44].forEach((g, i) => { const o = ses!.createOscillator(), v = ses!.createGain(), n = ses!.currentTime + g; o.frequency.value = i === 2 ? 1046 : 784; v.gain.setValueAtTime(.0001, n); v.gain.exponentialRampToValueAtTime(.25, n + .02); v.gain.exponentialRampToValueAtTime(.0001, n + .2); o.connect(v).connect(ses!.destination); o.start(n); o.stop(n + .22); });
+    };
+    const kos = () => { kalan = (son - performance.now()) / 1000; if (kalan <= 0) bitti(); else yaz(); };
+    b.addEventListener('click', async () => {
+      if (t) { kapat(); b.textContent = 'Sürdür'; return; }
+      ses ??= new AudioContext(); ses.resume(); if (kalan <= 0) kalan = top; d.textContent = '';
+      son = performance.now() + kalan * 1000; t = window.setInterval(kos, 200); b.textContent = 'Durdur'; kos();
+      try { kilit = await (navigator as any).wakeLock?.request('screen'); } catch {}
+    });
+    k.querySelectorAll<HTMLElement>('[data-a]').forEach((x) => x.addEventListener('click', () => { const n = Number(x.dataset.a); kalan = Math.max(1, Math.min(900, kalan + n)); top = Math.max(top, kalan); if (t) son = performance.now() + kalan * 1000; yaz(); }));
+    k.querySelector('[data-s]')!.addEventListener('click', () => { kapat(); top = Number(k.querySelector<HTMLInputElement>('input:checked')!.value); kalan = top; d.textContent = ''; yaz(); });
+    k.querySelectorAll('input').forEach((i) => i.addEventListener('change', () => { kapat(); top = kalan = Number((i as HTMLInputElement).value); d.textContent = ''; yaz(); }));
+    yaz();
+  });
+</script>

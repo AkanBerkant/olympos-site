@@ -1,0 +1,21 @@
+---
+import Ozellik from '../layouts/Ozellik.astro';
+import d from '../assets/app/delphi.png';
+import a from '../assets/app/arete.png';
+import { TOPLAM } from '../data/kaslar.js';
+---
+<Ozellik ad="Programlar ve egzersizler" baslik="Ne çalışacağınızı Delphi'ye sorun." seo="Antrenman programları ve egzersiz arşivi | Olympos"
+  aciklama={`Olympos'un Delphi bölümünde hedefe göre antrenman programları, ${TOPLAM} egzersizlik Türkçe arşiv, antrenörler ve salonlar tek aramada bulunur.`}
+  giris="Delphi, uygulamanın keşif bölümüdür. Programlar, antrenörler, salonlar ve egzersizler tek arama kutusunda toplanır."
+  ekran={d} ekranAlt="Olympos Delphi ekranı: kas grupları"
+  satirlar={[
+    { b: 'Hedefinize göre program', m: ['Programlar kas yapma, güçlenme, yağ yakma, dayanıklılık, esneklik, evde antrenman, powerlifting, kalistenik ve yoga gibi başlıklara ayrılır. Her birinde seviye bilgisi vardır.', 'Programı Kullan dediğinizde program Arete bölümünüze kopyalanır ve ilk günü doğrudan başlatabilirsiniz.'], g: a, yer: 4, alt: 'Programlarım ve rutinlerim' },
+    { b: `${TOPLAM} egzersiz, adım adım Türkçe`, m: ['Egzersizleri kas grubuna ya da ekipmana göre süzebilir, adıyla arayabilirsiniz. Her sayfada hedef kas, yardımcı kaslar, ekipman, hareketli gösterim ve yapılış adımları bulunur.', 'Bu sitede de <a href="/kas-gruplari/">kas gruplarına göre egzersiz listesi</a> yer alıyor.'], g: d, yer: 0, alt: 'Boyun, göğüs, sırt ve omuz kas grupları' },
+    { b: 'Listede yoksa kendiniz ekleyin', m: ['Salonunuzdaki makine arşivde yoksa egzersizi kendiniz oluşturun. Kas grubunu ve ekipmanı seçersiniz, sonraki antrenmanlarda diğerleri gibi önceki kilonuzla birlikte gelir.'] },
+  ]}
+  sorular={[
+    { s: 'Kendi programımı hazırlayabilir miyim?', c: 'Evet. Arete bölümünde rutinlerinizi oluşturup bir programda toplayabilirsiniz.' },
+    { s: 'Yeni başlayan biri hangi programı seçmeli?', c: 'Haftada kaç gün gelebildiğinizle başlayın. İki ya da üç gün için tüm vücut, dört gün ve üzeri için bölünmüş program daha rahat yerleşir. Ayrıntısı <a href="/blog/haftada-kac-gun-antrenman/">haftada kaç gün antrenman</a> yazımızda.' },
+    { s: 'Egzersizlerde video var mı?', c: 'Egzersizlerde kısa hareketli gösterim ve yazılı adımlar var. Video bulunmuyor.' },
+  ]}
+  baglar={[{ ad: 'Kas grupları', yol: '/kas-gruplari/', not: 'On iki bölge, bütün hareketler' }, { ad: 'Split mi, full body mi', yol: '/blog/split-mi-full-body-mi/', not: 'Program tipini seçin' }, { ad: 'Antrenörler için', yol: '/antrenorler-icin/', not: 'Programınızı burada yayımlayın' }, { ad: 'Haftalık set hesaplama', yol: '/araclar/haftalik-set-hesaplama/', not: 'Programınız yeterli mi' }]} />

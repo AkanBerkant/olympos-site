@@ -1,0 +1,23 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Iz from '../../components/Iz.astro';
+import Ikon from '../../components/Ikon.astro';
+import Bag from '../../components/Bag.astro';
+import { ARACLAR } from '../../data/araclar.js';
+const iz = [{ ad: 'Araçlar' }];
+---
+<Taban baslik="Antrenman hesaplama araçları | Olympos" aciklama="1RM, plaka ve haftalık set hesaplama ile dinlenme sayacı. Üyelik istemez, girdiğiniz değerler tarayıcınızdan çıkmaz." iz={iz}>
+  <header class="kap ust"><Iz iz={iz} /><h1>Antrenman araçları</h1><p class="giris">Salonda telefonunuzdan açın, üyelik gerekmez. Yazdığınız sayılar tarayıcınızda hesaplanır, hiçbir yere gönderilmez.</p></header>
+  <ul class="kap izgara">{ARACLAR.map((a) => <li><a href={`/araclar/${a.slug}/`}><Ikon ad={a.ikon} boy={44} /><h2>{a.ad}</h2><p>{a.kisa}</p><span class="metinbag">Aracı açın <Ikon ad="ok" boy={20} /></span></a></li>)}</ul>
+  <div class="kap son"><Bag baslik="Yazıların içindeki araçlar" l={[{ ad: 'Sonraki kilo hesaplayıcı', yol: '/blog/progressive-overload-nedir/#arac', not: 'Bir sonraki antrenmanda kaç kilo' }, { ad: 'Dinlenme süresi seçici', yol: '/blog/set-arasi-dinlenme-suresi/#arac', not: 'Hedefe göre kaç saniye' }, { ad: 'Gün ve plan önerisi', yol: '/blog/haftada-kac-gun-antrenman/#arac', not: 'Haftanıza uyan bölünme' }, { ad: 'Set dağıtıcı', yol: '/blog/split-mi-full-body-mi/#arac', not: 'Seti günlere böler' }, { ad: 'Başlangıç kilosu bulucu', yol: '/blog/bench-press-kac-kilo-ile-baslanmali/#arac', not: 'Boş bardan çalışma kilosuna' }, { ad: 'Sonraki antrenman günü', yol: '/blog/kas-gruplari-kac-gun-dinlenmeli/#arac', not: 'Aynı kasa ne zaman dönmeli' }]} /></div>
+</Taban>
+<style>
+  .izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .izgara a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: clamp(1.6rem, 3vw, 2.6rem); border-radius: 1.5rem; background: var(--kat1); border: 1px solid var(--cizgi); text-decoration: none; transition: border-color .3s, background-color .3s; }
+  .izgara a:hover { border-color: rgb(253 198 0 / .55); background: var(--kat2); }
+  .izgara a > :global(svg) { color: var(--altin); }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin: 2.4rem 0 .7rem; }
+  p { margin-bottom: 1.6rem; } .izgara .metinbag { margin-top: auto; } .izgara a:hover .metinbag { background-size: 35% 2px; }
+  .son { padding-block: var(--bolum); }
+  @media (max-width: 720px) { .izgara { grid-template-columns: 1fr; } h2 { margin-top: 1.4rem; } }
+</style>

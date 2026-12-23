@@ -1,0 +1,22 @@
+---
+import Arac from '../../layouts/Arac.astro';
+import B from '../../components/AracSayac.astro';
+import { K } from '../../data/kaynaklar.js';
+---
+<Arac ad="Dinlenme sayacı" baslik="Set arası dinlenme sayacı" seo="Set arası dinlenme sayacı: sesli ve titreşimli | Olympos"
+  aciklama="Tarayıcıda çalışan set arası dinlenme sayacı. 30 saniyeden 5 dakikaya kadar seçin, bitince ses ve titreşim alın, ekran açık kalsın."
+  giris="Dinlenmeyi tahmin etmeyin, sayın. Kas için 60 saniyenin üstü, ağır güç setleri için 3 ile 5 dakika iyi bir başlangıçtır."
+  kaynaklar={[K.singer, K.acsm09]}
+  sorular={[
+    { s: 'Sayaç telefon kilitliyken çalışır mı?', c: 'Tarayıcı araçları kilit ekranında güvenilir çalışmaz. Bu yüzden sayaç çalışırken ekranı açık tutar. Destekleyen telefonlarda bunun için ayar yapmanız gerekmez.' },
+    { s: 'Ses gelmiyor, neden?', c: 'iPhone yandaki sessiz anahtarı açıkken tarayıcı sesini kısabilir. Ayrıca iPhone tarayıcısı titreşime izin vermez.' },
+    { s: 'Kaç saniye seçmeliyim?', c: 'Kas için 90 saniye iyi bir orta noktadır. Ağır squat ve deadlift setlerinde 3 dakikaya çıkın.' },
+  ]}
+  baglar={[{ ad: 'Set arası dinlenme süresi ne kadar olmalı?', yol: '/blog/set-arasi-dinlenme-suresi/', not: 'Araştırmalar ne diyor' }, { ad: 'Antrenman takibi', yol: '/antrenman-takibi/', not: 'Uygulamada sayaç kendiliğinden başlar' }]}>
+  <B slot="arac" />
+  <h2>Süreyi hedefe göre seçin</h2>
+  <div class="tablo"><table><caption>Başlangıç için dinlenme süreleri</caption><thead><tr><th>Setiniz</th><th>Süre</th></tr></thead><tbody><tr><th>Ağır, 1-6 tekrar</th><td>3-5 dakika</td></tr><tr><th>Kas için, 6-12 tekrar</th><td>1-2 dakika</td></tr><tr><th>Hafif, 15 tekrar üstü</th><td>90 saniyenin altı</td></tr></tbody></table></div>
+  <p>Aralıklar ACSM'nin 2009 kılavuzundan alındı. Singer ve arkadaşlarının 2024 analizi 60 saniyenin üstünde küçük bir yarar, 90 saniyenin üstünde ise belirgin ek fark bulmadı.</p>
+  <h2>Ne zaman daha uzun dinlenmeli?</h2>
+  <p>Sonraki sette tekrarınız birden düşüyorsa, nefesiniz oturmadan bara giriyorsanız ya da çok eklemli bir hareket yapıyorsanız 30 saniye daha ekleyin. Süre bir hedef değil, bir sonraki seti düzgün yapmanızı sağlayan araçtır.</p>
+</Arac>

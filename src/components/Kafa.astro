@@ -1,0 +1,75 @@
+---
+import Yazi from './Yazi.astro';
+import Simsek from './Simsek.astro';
+import Ikon from './Ikon.astro';
+import { SITE, MENU } from '../data/site.js';
+const y = Astro.url.pathname;
+const uyg = MENU.uygulama.some((m) => y.startsWith(m.yol));
+---
+<header class="kafa" id="kafa">
+  <div class="ic">
+    <a class="marka" href="/" aria-label="Olympos ana sayfa"><Simsek /><Yazi /></a>
+    <nav class="genisnav" aria-label="Ana menü">
+      <div class="acilir">
+        <button type="button" aria-expanded="false" aria-controls="uyg-menu" class:list={[uyg && 'secili']}>Uygulama <Ikon ad="acilir" boy={18} /></button>
+        <div class="kutu" id="uyg-menu"><ul>{MENU.uygulama.map((m) => <li><a href={m.yol} aria-current={y === m.yol ? 'page' : undefined}><b>{m.ad}</b><span>{m.not}</span></a></li>)}</ul></div>
+      </div>
+      {MENU.ana.map((m) => <a href={m.yol} class:list={[y.startsWith(m.yol) && 'secili']} aria-current={y === m.yol ? 'page' : undefined}>{m.ad}</a>)}
+    </nav>
+    <a class="takip" href={SITE.appStore || SITE.instagram} target="_blank" rel="noopener">{SITE.appStore ? 'İndirin' : <><Ikon ad="instagram" boy={20} />Takip edin</>}</a>
+    <button type="button" class="menudugme" id="menu-ac" aria-haspopup="dialog" aria-label="Menüyü açın"><Ikon ad="menu" boy={28} /></button>
+  </div>
+</header>
+<dialog id="menu" class="menu" aria-label="Menü">
+  <div class="menuust"><a class="marka" href="/" aria-label="Olympos ana sayfa"><Simsek /><Yazi /></a><button type="button" id="menu-kapat" aria-label="Menüyü kapatın"><Ikon ad="kapat" boy={28} /></button></div>
+  <nav aria-label="Telefon menüsü">
+    <ul class="buyukler">{MENU.ana.map((m, i) => <li style={`--i:${i}`}><a href={m.yol}>{m.ad}</a></li>)}</ul>
+    <ul class="kucukler">{MENU.uygulama.map((m, i) => <li style={`--i:${i + 4}`}><a href={m.yol}>{m.ad}</a></li>)}</ul>
+  </nav>
+  <a class="dugme ana" href={SITE.appStore || SITE.instagram} target="_blank" rel="noopener">{SITE.appStore ? "App Store'dan indirin" : "Instagram'da takip edin"}</a>
+</dialog>
+<style>
+  .kafa { position: fixed; inset: 0 0 auto; z-index: 50; view-transition-name: kafa; transition: translate .5s var(--yay); }
+  .kafa::before { content: ''; position: absolute; inset: 0; background: rgb(8 9 12 / .98); backdrop-filter: blur(22px) saturate(1.4); border-bottom: 1px solid var(--cizgi); opacity: 0; transition: opacity .35s; }
+  .kafa.dolu::before { opacity: 1; }
+  .kafa.sakla:not(:focus-within) { translate: 0 -102%; }
+  .ic { position: relative; width: min(100% - 2 * var(--kenar), 90rem); margin-inline: auto; height: 5rem; display: flex; align-items: center; gap: 1.5rem; }
+  .marka { display: flex; align-items: center; gap: .55rem; color: var(--altin); padding-block: .6rem; }
+  .marka :global(svg:first-child) { height: 1.75rem; width: auto; }
+  .marka :global(svg:last-child) { height: 1.12rem; width: auto; }
+  .genisnav { display: flex; align-items: center; gap: .2rem; margin-inline: auto; }
+  .genisnav > a, .acilir > button { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; text-decoration: none; color: var(--murekkep); font-weight: 560; font-size: 1rem; transition: background-color .25s; }
+  .genisnav > a:hover, .acilir > button:hover, .acilir > button[aria-expanded='true'] { background: rgb(255 255 255 / .08); }
+  .genisnav .secili { color: var(--altin); }
+  .acilir { position: relative; }
+  .acilir > button :global(svg) { transition: rotate .35s var(--yay); }
+  .acilir > button[aria-expanded='true'] :global(svg) { rotate: 180deg; }
+  .kutu { position: absolute; top: calc(100% + .5rem); left: 0; width: 21rem; padding: .6rem; border-radius: 1.3rem; background: var(--kat2); border: 1px solid var(--cizgi2); box-shadow: 0 2rem 5rem rgb(0 0 0 / .6); visibility: hidden; opacity: 0; translate: 0 -.6rem; transition: opacity .25s, translate .45s var(--yay), visibility .25s; }
+  .kutu::before { content: ''; position: absolute; inset: -.6rem 0 auto; height: .6rem; }
+  .acilir > button[aria-expanded='true'] + .kutu { visibility: visible; opacity: 1; translate: 0 0; }
+  .kutu a { display: block; text-decoration: none; padding: .7rem .95rem; border-radius: .85rem; line-height: 1.4; }
+  .kutu a:hover, .kutu a[aria-current] { background: rgb(255 255 255 / .06); }
+  .kutu b { display: block; color: var(--murekkep); font-weight: 650; font-size: 1.02rem; }
+  .kutu span { font-size: .93rem; color: var(--soluk); }
+  .takip { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.2rem; border-radius: 99px; background: var(--altin); color: var(--altin-ustu); text-decoration: none; font-weight: 700; font-size: .98rem; transition: background-color .25s; white-space: nowrap; }
+  .takip:hover { background: var(--altin-acik); }
+  .menudugme { display: none; width: 3rem; height: 3rem; margin-right: -.6rem; place-items: center; color: var(--murekkep); }
+  .menu { margin: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--zemin); color: var(--murekkep); padding: 0 var(--kenar) 1.8rem; overflow-y: auto; }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menuust { display: flex; justify-content: space-between; align-items: center; height: 5rem; flex: none; }
+  .menuust button { width: 3rem; height: 3rem; display: grid; place-items: center; margin-right: -.6rem; }
+  .menu nav { flex: 1; padding-block: 1.2rem 2rem; }
+  .menu li a { display: block; text-decoration: none; }
+  .buyukler a { font-size: 2.35rem; font-weight: 780; font-stretch: 114%; letter-spacing: -.02em; line-height: 1.15; padding: .5rem 0; }
+  .kucukler { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--cizgi); }
+  .kucukler a { padding: .6rem 0; color: var(--orta); font-size: 1.08rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] { animation: iner .45s var(--yay); }
+    .menu[open] li { animation: yuksel .6s var(--yay) both; animation-delay: calc(60ms + var(--i) * 40ms); }
+    @keyframes iner { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    @keyframes yuksel { from { opacity: 0; translate: 0 1.6rem; } }
+  }
+  @media (max-width: 1000px) { .genisnav { display: none; } .takip { margin-left: auto; } .menudugme { display: grid; } .ic { gap: .8rem; height: 4.5rem; } .menuust { height: 4.5rem; } }
+  @media (max-width: 420px) { .takip { padding: 0 1rem; } .marka :global(svg:last-child) { height: 1rem; } }
+  @media (max-width: 359px) { .takip :global(svg) { display: none; } .takip { padding: 0 .95rem; } }
+</style>

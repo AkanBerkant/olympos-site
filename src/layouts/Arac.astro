@@ -1,0 +1,28 @@
+---
+import Taban from './Taban.astro';
+import Iz from '../components/Iz.astro';
+import Sorular from '../components/Sorular.astro';
+import Kaynaklar from '../components/Kaynaklar.astro';
+import Bag from '../components/Bag.astro';
+const { ad, baslik, seo, aciklama, giris, sorular, kaynaklar, baglar } = Astro.props;
+const iz = [{ ad: 'Araçlar', yol: '/araclar/' }, { ad }];
+const sema = { '@type': 'WebApplication', name: ad, description: aciklama, applicationCategory: 'HealthApplication', operatingSystem: 'Web', inLanguage: 'tr', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' }, url: new URL(Astro.url.pathname, Astro.site).href };
+---
+<Taban baslik={seo} aciklama={aciklama} iz={iz} semalar={[sema]}>
+  <header class="kap ust dar"><Iz iz={iz} /><h1>{baslik}</h1><p class="giris">{giris}</p></header>
+  <div class="kap kutu"><slot name="arac" /></div>
+  <div class="kap yaz"><article class="metin"><slot /></article><aside><Bag baslik="Bununla birlikte" l={baglar} /></aside></div>
+  <div class="kap son">
+    <section><h2 class="sb">Sorular</h2><Sorular l={sorular} /></section>
+    <Kaynaklar l={kaynaklar} />
+  </div>
+</Taban>
+<style>
+  .dar { padding-bottom: 2.4rem; } .dar h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); }
+  .yaz { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .yaz { display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 24rem); justify-content: space-between; gap: 3rem 5vw; } .yaz .metin > :global(h2:first-child) { margin-top: 0; }
+  aside :global(.baglar) { position: sticky; top: 6.5rem; } aside :global(h2) { font-size: 1.35rem; }
+  @media (max-width: 960px) { .yaz { grid-template-columns: 1fr; } }
+  .son { display: grid; gap: 4.5rem; padding-bottom: var(--bolum); } .son > section { max-width: 60rem; }
+  .sb { font-size: clamp(1.6rem, 2.6vw, 2.3rem); margin-bottom: 1.4rem; }
+</style>

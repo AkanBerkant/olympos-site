@@ -1,0 +1,2919 @@
+[
+ {
+  "id": "EIeI8Vf",
+  "name": "Barbell Bench Press",
+  "nametr": "Bench Press (Barbell)",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Sırt üstü bench'e uzanın, ayaklarınızı yere düz basın.",
+   "Bar'ı omuz genişliğinden biraz daha geniş kavrayın.",
+   "Bar'ı göğsünüze yavaşça indirin, dirsekleriniz 45 derece açıda olsun.",
+   "Nefes vererek bar'ı yukarı itin, kollarınızı tam uzatın."
+  ]
+ },
+ {
+  "id": "3TZduzM",
+  "name": "Barbell Incline Bench Press",
+  "nametr": "Incline Bench Press (Barbell)",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'i 30-45 derece açıya ayarlayın ve sırt üstü uzanın.",
+   "Bar'ı omuz genişliğinden biraz geniş kavrayın.",
+   "Bar'ı üst göğsünüze doğru yavaşça indirin.",
+   "Nefes vererek bar'ı yukarı itin, kollarınızı tam uzatın."
+  ]
+ },
+ {
+  "id": "GrO65fd",
+  "name": "Barbell Decline Bench Press",
+  "nametr": "Decline Bench Press (Barbell)",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Decline bench'e uzanın ve ayaklarınızı desteklere yerleştirin.",
+   "Bar'ı omuz genişliğinden biraz geniş kavrayın.",
+   "Bar'ı alt göğsünüze doğru yavaşça indirin.",
+   "Nefes vererek bar'ı kontrollü şekilde yukarı itin."
+  ]
+ },
+ {
+  "id": "SpYC0Kp",
+  "name": "Dumbbell Bench Press",
+  "nametr": "Bench Press (Dumbbell)",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Sırt üstü bench'e uzanın, her iki elinizde birer dumbbell tutun.",
+   "Dumbbell'ları göğüs hizasında, avuç içleri öne bakacak şekilde tutun.",
+   "Dumbbell'ları göğsünüze doğru yavaşça indirin.",
+   "Nefes vererek dumbbell'ları yukarı itin ve kollarınızı uzatın."
+  ]
+ },
+ {
+  "id": "I4hDWkc",
+  "name": "Push-Up",
+  "nametr": "Şınav",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Yüzüstü pozisyonda, ellerinizi omuz genişliğinde yere koyun.",
+   "Vücudunuzu düz tutarak kollarınızı tam uzatın.",
+   "Dirseklerinizi bükerek göğsünüzü yere yaklaştırın.",
+   "Nefes vererek kendinizi başlangıç pozisyonuna itin."
+  ]
+ },
+ {
+  "id": "0CXGHya",
+  "name": "Cable Cross-Over",
+  "nametr": "Kablo Crossover",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin ortasında durun, her iki elde birer kablo tutun.",
+   "Kollarınızı hafif bükük tutarak yana açın.",
+   "Kontrollü şekilde kollarınızı öne doğru birleştirin.",
+   "Göğüs kaslarınızı sıkarak bir an bekleyin, ardından yavaşça geri dönün."
+  ]
+ },
+ {
+  "id": "DOoWcnA",
+  "name": "Lever Chest Press",
+  "nametr": "Makine Göğüs Press",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Makineye oturun, sırtınızı dayama yerine yaslayın.",
+   "Kolları kavrayın, dirsekleriniz göğüs hizasında olsun.",
+   "Nefes vererek kolları öne doğru itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna geri dönün."
+  ]
+ },
+ {
+  "id": "lJJ7Yq8",
+  "name": "Cable Lying Fly",
+  "nametr": "Kablo Fly",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Alt kablolar arasında bench'e sırt üstü uzanın.",
+   "Her iki elde birer kablo tutarak kollarınızı yana açın.",
+   "Kollarınızı hafif bükük tutarak yukarıda birleştirin.",
+   "Kontrollü şekilde kollarınızı açarak başlangıca dönün."
+  ]
+ },
+ {
+  "id": "LQFOrMn",
+  "name": "Chest Dip",
+  "nametr": "Göğüs Dip",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Paralel barları kavrayarak kendinizi yukarı kaldırın.",
+   "Vücudunuzu hafif öne eğin ve bacaklarınızı çaprazlayın.",
+   "Dirseklerinizi bükerek vücudunuzu yavaşça aşağı indirin.",
+   "Göğüs kaslarınızı sıkarak kendinizi yukarı itin."
+  ]
+ },
+ {
+  "id": "1PLE8e9",
+  "name": "Dumbbell Incline Fly",
+  "nametr": "Incline Fly (Dumbbell)",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Incline bench'e uzanın, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı hafif bükük tutarak yukarıda birleştirin.",
+   "Dumbbell'ları yanlara doğru kontrollü şekilde açın.",
+   "Göğüs kaslarınızı sıkarak kollarınızı tekrar yukarıda birleştirin."
+  ]
+ },
+ {
+  "id": "xLYSdtg",
+  "name": "Cable Middle Fly",
+  "nametr": "Kablo Orta Fly",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin ortasında durun, kabloları orta yüksekliğe ayarlayın.",
+   "Her iki elde birer kablo tutarak bir adım öne çıkın.",
+   "Kollarınızı hafif bükük tutarak öne doğru birleştirin.",
+   "Kontrollü şekilde kollarınızı açarak başlangıca dönün."
+  ]
+ },
+ {
+  "id": "x6KpKpq",
+  "name": "Close-Grip Push-Up",
+  "nametr": "Dar Tutuş Şınav",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Yüzüstü pozisyonda ellerinizi omuzlardan dar şekilde yere koyun.",
+   "Vücudunuzu düz tutarak kollarınızı tam uzatın.",
+   "Dirseklerinizi vücudunuza yakın tutarak aşağı inin.",
+   "Nefes vererek kendinizi başlangıç pozisyonuna itin."
+  ]
+ },
+ {
+  "id": "eZyBC3j",
+  "name": "Barbell Bent Over Row",
+  "nametr": "Barbell Sırt Çekiş",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayaklarınızı omuz genişliğinde açın, bar'ı yerden kavrayın.",
+   "Kalçanızdan öne eğilin, sırtınız düz ve gövdeniz 45 derece açıda olsun.",
+   "Bar'ı göbek bölgenize doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde bar'ı başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "Qqi7bko",
+  "name": "Wide Grip Pull-Up",
+  "nametr": "Geniş Tutuş Barfiks",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Barfiks barını omuz genişliğinden geniş kavrayın.",
+   "Kollarınız tam uzanmış şekilde asılın.",
+   "Sırt kaslarınızı kullanarak çenenizi bar seviyesine çekin.",
+   "Kontrollü şekilde başlangıç pozisyonuna inin."
+  ]
+ },
+ {
+  "id": "LEprlgG",
+  "name": "Cable Lat Pulldown",
+  "nametr": "Lat Pulldown",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Lat pulldown makinesine oturun, dizlerinizi desteğin altına yerleştirin.",
+   "Bar'ı omuz genişliğinden geniş kavrayın.",
+   "Bar'ı göğsünüze doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde bar'ı yukarı bırakın."
+  ]
+ },
+ {
+  "id": "ila4NZS",
+  "name": "Barbell Deadlift",
+  "nametr": "Deadlift (Barbell)",
+  "muscleGroup": "back",
+  "target": "spine",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "glutes",
+   "hamstrings",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayaklarınızı omuz genişliğinde açın, bar ayaklarınızın ortasında olsun.",
+   "Kalçanızı geri iterek bar'ı kavrayın, sırtınız düz olsun.",
+   "Bacaklarınızı ve sırtınızı kullanarak bar'ı yerden kaldırın.",
+   "Dik pozisyona geldiğinizde kalçanızı sıkın, ardından kontrollü indirin."
+  ]
+ },
+ {
+  "id": "7F1DVzn",
+  "name": "Lever Front Pulldown",
+  "nametr": "Makine Pulldown",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Makineye oturun, dizlerinizi desteğin altına yerleştirin.",
+   "Kolları kavrayarak geniş tutuş yapın.",
+   "Kolları göğsünüze doğru çekin, sırt kaslarınızı sıkın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "72BC5Za",
+  "name": "Archer Pull-Up",
+  "nametr": "Archer Barfiks",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Barfiks barını geniş kavrayın ve asılın.",
+   "Bir kolunuzu bükerek o tarafa doğru çekin, diğer kolunuz düz kalsın.",
+   "Çenenizi bar seviyesine getirin.",
+   "Kontrollü şekilde inin ve diğer tarafa tekrarlayın."
+  ]
+ },
+ {
+  "id": "VPPtusI",
+  "name": "Inverted Row",
+  "nametr": "Ters Sırt Çekiş",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Alçak bir bar'ın altına sırt üstü geçin, bar'ı omuz genişliğinde kavrayın.",
+   "Vücudunuzu düz tutarak topuklarınız yerde olsun.",
+   "Göğsünüzü bar'a doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde başlangıç pozisyonuna inin."
+  ]
+ },
+ {
+  "id": "ecpY0rH",
+  "name": "Reverse Grip Lat Pulldown",
+  "nametr": "Ters Tutuş Lat Pulldown",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Lat pulldown makinesine oturun, bar'ı ters tutuşla kavrayın.",
+   "Avuç içleriniz size bakacak şekilde omuz genişliğinde tutun.",
+   "Bar'ı göğsünüze doğru çekin, sırt kaslarınızı sıkın.",
+   "Kontrollü şekilde bar'ı yukarı bırakın."
+  ]
+ },
+ {
+  "id": "8d8qJQI",
+  "name": "Barbell Reverse Grip Row",
+  "nametr": "Ters Tutuş Barbell Row",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı ters tutuşla kavrayın, avuç içleriniz yukarı baksın.",
+   "Kalçanızdan öne eğilin, sırtınız düz olsun.",
+   "Bar'ı göbek bölgenize doğru çekin.",
+   "Kontrollü şekilde bar'ı başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "dmgMp3n",
+  "name": "Barbell Incline Row",
+  "nametr": "Incline Barbell Row",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Incline bench'e yüzüstü uzanın, göğsünüz bench'in üst kısmına dayansın.",
+   "Bar'ı yerden omuz genişliğinde kavrayın.",
+   "Bar'ı göğsünüze doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde bar'ı aşağı indirin."
+  ]
+ },
+ {
+  "id": "ZqNOWQ6",
+  "name": "Lever Vertical Row",
+  "nametr": "Makine Dikey Row",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Makineye oturun ve kolları kavrayın.",
+   "Sırtınızı dik tutarak kolları kendinize doğru çekin.",
+   "Kürek kemiklerinizi sıkarak bir an bekleyin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "r1XNRYB",
+  "name": "Band Assisted Pull-Up",
+  "nametr": "Bantlı Barfiks",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "band",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Direnç bandını barfiks barına bağlayın ve bir ayağınızı banda yerleştirin.",
+   "Bar'ı omuz genişliğinde kavrayın.",
+   "Bandın yardımıyla çenenizi bar seviyesine çekin.",
+   "Kontrollü şekilde başlangıç pozisyonuna inin."
+  ]
+ },
+ {
+  "id": "znQUdHY",
+  "name": "Dumbbell Seated Shoulder Press",
+  "nametr": "Oturarak Omuz Press (Dumbbell)",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, sırtınızı dayama yerine yaslayın.",
+   "Dumbbell'ları omuz hizasında, avuç içleri öne bakacak şekilde tutun.",
+   "Dumbbell'ları başınızın üzerine doğru itin, kollarınızı tam uzatın.",
+   "Kontrollü şekilde dumbbell'ları omuz hizasına indirin."
+  ]
+ },
+ {
+  "id": "Xy4jlWA",
+  "name": "Dumbbell Arnold Press",
+  "nametr": "Arnold Press",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, dumbbell'ları omuz hizasında avuç içleri size bakacak şekilde tutun.",
+   "Dumbbell'ları yukarı iterken avuç içlerinizi dışarı doğru çevirin.",
+   "Kollarınızı tam uzatın, avuç içleri öne baksın.",
+   "İndirirken avuç içlerinizi tekrar size doğru çevirin."
+  ]
+ },
+ {
+  "id": "DsgkuIt",
+  "name": "Dumbbell Lateral Raise",
+  "nametr": "Lateral Raise",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı hafif bükük tutarak yanlara doğru kaldırın.",
+   "Omuz hizasına geldiğinizde bir an bekleyin.",
+   "Kontrollü şekilde dumbbell'ları aşağı indirin."
+  ]
+ },
+ {
+  "id": "wqNPGCg",
+  "name": "Cable Rear Delt Row (Face Pull)",
+  "nametr": "Face Pull",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "traps",
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin karşısında durun, ipi yüz hizasında tutun.",
+   "İpi yüzünüze doğru çekin, dirseklerinizi yanlara açın.",
+   "Kürek kemiklerinizi sıkarak bir an bekleyin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "84RyJf8",
+  "name": "Dumbbell One Arm Shoulder Press",
+  "nametr": "Tek Kol Omuz Press",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, bir elinizde dumbbell tutun.",
+   "Dumbbell'ı omuz hizasında başlangıç pozisyonuna getirin.",
+   "Dumbbell'ı başınızın üzerine doğru itin, kolunuzu tam uzatın.",
+   "Kontrollü şekilde omuz hizasına indirin."
+  ]
+ },
+ {
+  "id": "u2X71Np",
+  "name": "Cable Front Raise",
+  "nametr": "Kablo Ön Kaldırış",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesine sırtınız dönük durun, alt kabloya bağlı kolu tutun.",
+   "Kolunuzu düz tutarak öne ve yukarı doğru kaldırın.",
+   "Omuz hizasına geldiğinizde bir an bekleyin.",
+   "Kontrollü şekilde başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "hxyTtWj",
+  "name": "Dumbbell Seated Lateral Raise",
+  "nametr": "Oturarak Lateral Raise",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı hafif bükük tutarak yanlara doğru kaldırın.",
+   "Omuz hizasına geldiğinizde bir an bekleyin.",
+   "Kontrollü şekilde dumbbell'ları aşağı indirin."
+  ]
+ },
+ {
+  "id": "wdRZISl",
+  "name": "Barbell Military Press",
+  "nametr": "Askeri Press (Barbell)",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, bar'ı omuz genişliğinde kavrayarak omuz hizasında tutun.",
+   "Nefes vererek bar'ı başınızın üzerine doğru itin.",
+   "Kollarınızı tam uzattığınızda bir an bekleyin.",
+   "Kontrollü şekilde bar'ı omuz hizasına indirin."
+  ]
+ },
+ {
+  "id": "AQ0mC4Y",
+  "name": "Dumbbell Full Can Lateral Raise",
+  "nametr": "Full Can Lateral Raise",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, her iki elinizde birer dumbbell tutun.",
+   "Başparmaklar yukarı bakacak şekilde kollarınızı yanlara kaldırın.",
+   "Omuz hizasına geldiğinizde bir an bekleyin.",
+   "Kontrollü şekilde dumbbell'ları aşağı indirin."
+  ]
+ },
+ {
+  "id": "5KLbZWx",
+  "name": "Kettlebell Alternating Press",
+  "nametr": "Kettlebell Dönüşümlü Press",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "kettlebell",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, her iki elinizde birer kettlebell omuz hizasında tutun.",
+   "Bir kolunuzu yukarı doğru itin, tam uzatın.",
+   "İndirirken diğer kolunuzu aynı anda yukarı itin.",
+   "Dönüşümlü olarak hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "aee2Fcj",
+  "name": "Barbell Biceps Curl",
+  "nametr": "Barbell Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, bar'ı omuz genişliğinde avuç içleri yukarı bakacak şekilde tutun.",
+   "Üst kollarınızı sabit tutarak bar'ı omuz hizasına kıvırın.",
+   "Biceps kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde bar'ı başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "slDvUAU",
+  "name": "Dumbbell Hammer Curl",
+  "nametr": "Hammer Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, dumbbell'ları avuç içleri birbirine bakacak şekilde tutun.",
+   "Üst kollarınızı sabit tutarak dumbbell'ları omuz hizasına kıvırın.",
+   "Biceps kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde dumbbell'ları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "jivWf8n",
+  "name": "Dumbbell Preacher Curl",
+  "nametr": "Preacher Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Preacher bench'ine oturun, üst kollarınızı sehpaya yaslayın.",
+   "Dumbbell'ı avuç içi yukarı bakacak şekilde tutun.",
+   "Dumbbell'ı omuz hizasına doğru kıvırın.",
+   "Kontrollü şekilde dumbbell'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "gAwDzB3",
+  "name": "Cable Triceps Pushdown (V-Bar)",
+  "nametr": "Triceps Pushdown",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin karşısında durun, V-bar'ı kavrayın.",
+   "Üst kollarınızı vücudunuza yapışık tutun.",
+   "Nefes vererek bar'ı aşağı doğru itin, kollarınızı tam uzatın.",
+   "Kontrollü şekilde bar'ı başlangıç pozisyonuna geri getirin."
+  ]
+ },
+ {
+  "id": "X6C6i5Y",
+  "name": "Triceps Dip",
+  "nametr": "Triceps Dip",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "chest",
+   "delts"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Paralel barları kavrayarak kendinizi yukarı kaldırın.",
+   "Vücudunuzu dik tutun, dirseklerinizi bükerek aşağı inin.",
+   "Üst kollarınız yere paralel olduğunda durun.",
+   "Triceps kaslarınızı sıkarak kendinizi yukarı itin."
+  ]
+ },
+ {
+  "id": "F3xgbjF",
+  "name": "Dumbbell Incline Biceps Curl",
+  "nametr": "Incline Biceps Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Incline bench'e oturun, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı aşağı sarkıtın, avuç içleri öne baksın.",
+   "Dumbbell'ları omuz hizasına doğru kıvırın.",
+   "Kontrollü şekilde dumbbell'ları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "qRZ5S1N",
+  "name": "Cable One Arm Tricep Pushdown",
+  "nametr": "Tek Kol Triceps Pushdown",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin karşısında durun, tek elle kolu kavrayın.",
+   "Üst kolunuzu vücudunuza yapışık tutun.",
+   "Nefes vererek kolu aşağı doğru itin, kolunuzu tam uzatın.",
+   "Kontrollü şekilde başlangıç pozisyonuna geri getirin."
+  ]
+ },
+ {
+  "id": "KXyoEtA",
+  "name": "Dumbbell Seated Biceps Curl",
+  "nametr": "Oturarak Biceps Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı yanlarda sarkıtın, avuç içleri öne baksın.",
+   "Dumbbell'ları omuz hizasına doğru kıvırın.",
+   "Kontrollü şekilde dumbbell'ları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "iaapw0g",
+  "name": "EZ Barbell Triceps Extension",
+  "nametr": "EZ Bar Triceps Extension",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "ez barbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e sırt üstü uzanın, EZ bar'ı dar tutuşla kavrayın.",
+   "Kollarınızı dik tutarak bar'ı yukarıda tutun.",
+   "Dirseklerinizi bükerek bar'ı alnınıza doğru indirin.",
+   "Triceps kaslarınızı sıkarak bar'ı başlangıca geri itin."
+  ]
+ },
+ {
+  "id": "GNhAeJ0",
+  "name": "Dumbbell Hammer Curl (Arm Blaster)",
+  "nametr": "Hammer Curl (Destekli)",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Arm blaster'ı takın, dumbbell'ları nötr tutuşla tutun.",
+   "Üst kollarınızı arm blaster'a yaslayarak sabit tutun.",
+   "Dumbbell'ları omuz hizasına doğru kıvırın.",
+   "Kontrollü şekilde dumbbell'ları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "LMGXZn8",
+  "name": "Barbell Skull Crusher",
+  "nametr": "Skull Crusher (Barbell)",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "chest",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e sırt üstü uzanın, bar'ı dar tutuşla kavrayın.",
+   "Kollarınızı dik tutarak bar'ı göğsünüzün üzerinde tutun.",
+   "Dirseklerinizi bükerek bar'ı alnınıza doğru indirin.",
+   "Triceps kaslarınızı sıkarak bar'ı başlangıca geri itin."
+  ]
+ },
+ {
+  "id": "ye84CTU",
+  "name": "Lever Preacher Curl",
+  "nametr": "Makine Preacher Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Preacher curl makinesine oturun, üst kollarınızı sehpaya yaslayın.",
+   "Kolları kavrayın, avuç içleri yukarı baksın.",
+   "Kolları yukarı doğru kıvırın, biceps kaslarınızı sıkın.",
+   "Kontrollü şekilde kolları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "82LxxkW",
+  "name": "Barbell Wrist Curl",
+  "nametr": "Barbell Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, önkollarınızı dizlerinize yaslayın.",
+   "Bar'ı avuç içleri yukarı bakacak şekilde kavrayın.",
+   "Bileklerinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileklerinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "mtXengz",
+  "name": "Dumbbell Finger Curls",
+  "nametr": "Parmak Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, önkollarınızı dizlerinize yaslayın.",
+   "Dumbbell'ı avuç içi yukarı bakacak şekilde parmak uçlarınızla tutun.",
+   "Parmaklarınızı kıvırarak dumbbell'ı kavrayın.",
+   "Kontrollü şekilde parmak uçlarına doğru geri bırakın."
+  ]
+ },
+ {
+  "id": "LsZkfU6",
+  "name": "Barbell Reverse Wrist Curl",
+  "nametr": "Ters Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, önkollarınızı dizlerinize yaslayın.",
+   "Bar'ı avuç içleri aşağı bakacak şekilde kavrayın.",
+   "Bileklerinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileklerinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "LrV4s90",
+  "name": "Cable Wrist Curl",
+  "nametr": "Kablo Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin önünde diz çökün, alt kabloya bağlı bar'ı kavrayın.",
+   "Önkollarınızı bench veya dizlerinize yaslayın.",
+   "Bileklerinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileklerinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "qXTaZnJ",
+  "name": "Barbell Full Squat",
+  "nametr": "Squat (Barbell)",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı trapez kaslarınızın üzerine yerleştirin, ayaklarınız omuz genişliğinde açık olsun.",
+   "Göğsünüzü dik tutarak kalçanızı geri iterek çömelin.",
+   "Üst bacaklarınız yere paralel veya altına indiğinde durun.",
+   "Nefes vererek topuklarınızdan iterek ayağa kalkın."
+  ]
+ },
+ {
+  "id": "10Z2DXU",
+  "name": "Sled 45° Leg Press",
+  "nametr": "Leg Press",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "sled machine",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Leg press makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Ayaklarınızı platform üzerine omuz genişliğinde yerleştirin.",
+   "Kilit mekanizmasını açın ve platformu yavaşça aşağı indirin.",
+   "Dizleriniz 90 derece olduğunda platformu yukarı itin."
+  ]
+ },
+ {
+  "id": "my33uHU",
+  "name": "Lever Leg Extension",
+  "nametr": "Leg Extension",
+  "muscleGroup": "upper legs",
+  "target": "quads",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Leg extension makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Ayak bileklerinizi pedala yerleştirin.",
+   "Nefes vererek bacaklarınızı tam uzatın, quadriceps kaslarınızı sıkın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "17lJ1kr",
+  "name": "Lever Lying Leg Curl",
+  "nametr": "Leg Curl",
+  "muscleGroup": "upper legs",
+  "target": "hamstrings",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "glutes",
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Leg curl makinesine yüzüstü uzanın.",
+   "Ayak bileklerinizi pedala yerleştirin.",
+   "Nefes vererek topuklarınızı kalçanıza doğru çekin.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "t8iSghb",
+  "name": "Barbell Lunge",
+  "nametr": "Lunge (Barbell)",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı trapez kaslarınızın üzerine yerleştirin.",
+   "Bir adım öne atın ve ön dizinizi bükerek aşağı inin.",
+   "Ön diziniz 90 derece açıda, arka diziniz yere yakın olsun.",
+   "Ön ayağınızdan iterek başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "qKBpF7I",
+  "name": "Barbell Glute Bridge",
+  "nametr": "Hip Thrust (Barbell)",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "hamstrings",
+   "quads"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Sırtınızı bench'e yaslayın, bar'ı kalça kemiğinizin üzerine yerleştirin.",
+   "Ayaklarınızı yere düz basın, dizleriniz 90 derece bükülü olsun.",
+   "Kalçanızı yukarı kaldırarak gövdenizi düz bir çizgi haline getirin.",
+   "Kalçanızı sıkarak bir an bekleyin, ardından kontrollü indirin."
+  ]
+ },
+ {
+  "id": "oom75KC",
+  "name": "Dumbbell Straight Leg Deadlift",
+  "nametr": "Dumbbell Romanya Deadlift",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "hamstrings",
+   "spine"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, her iki elinizde birer dumbbell tutun.",
+   "Bacaklarınızı hafif bükük tutarak kalçanızdan öne eğilin.",
+   "Dumbbell'ları bacaklarınız boyunca aşağı indirin.",
+   "Kalça ve hamstring kaslarınızı kullanarak dik pozisyona dönün."
+  ]
+ },
+ {
+  "id": "ZA8b5hc",
+  "name": "Kettlebell Goblet Squat",
+  "nametr": "Goblet Squat",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "kettlebell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kettlebell'ı göğsünüzün önünde iki elinizle tutun.",
+   "Ayaklarınızı omuz genişliğinden biraz açık yerleştirin.",
+   "Göğsünüzü dik tutarak kalçanızı geri iterek çömelin.",
+   "Topuklarınızdan iterek ayağa kalkın."
+  ]
+ },
+ {
+  "id": "CHpahtl",
+  "name": "Lever Seated Hip Abduction",
+  "nametr": "Hip Abduction (Makine)",
+  "muscleGroup": "upper legs",
+  "target": "abductors",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Hip abduction makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Dizlerinizin dış tarafını pedalara yerleştirin.",
+   "Bacaklarınızı yanlara doğru açın, dış kalça kaslarınızı sıkın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca getirin."
+  ]
+ },
+ {
+  "id": "H6ybluc",
+  "name": "Dumbbell Single Leg Squat",
+  "nametr": "Tek Bacak Squat",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bir elinizde dumbbell tutarak tek ayak üzerinde durun.",
+   "Diğer bacağınızı öne doğru uzatın.",
+   "Denge kurarak tek bacak üzerinde çömelin.",
+   "Kontrollü şekilde ayağa kalkın."
+  ]
+ },
+ {
+  "id": "ecl28tP",
+  "name": "Dumbbell Forward Lunge",
+  "nametr": "Dumbbell Lunge",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, her iki elinizde birer dumbbell tutun.",
+   "Bir adım öne atın ve ön dizinizi bükerek aşağı inin.",
+   "Ön diziniz 90 derece açıda olsun.",
+   "Ön ayağınızdan iterek başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "kuMiR2T",
+  "name": "Band Stiff Leg Deadlift",
+  "nametr": "Bantlı Deadlift",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "band",
+  "secondaryMuscles": [
+   "hamstrings",
+   "spine"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bandın üzerine basarak ayakta durun, uçlarını kavrayın.",
+   "Bacaklarınızı hafif bükük tutarak kalçanızdan öne eğilin.",
+   "Bandı bacaklarınız boyunca aşağı doğru gerin.",
+   "Kalça ve hamstring kaslarınızı kullanarak dik pozisyona dönün."
+  ]
+ },
+ {
+  "id": "8ozhUIZ",
+  "name": "Barbell Standing Calf Raise",
+  "nametr": "Ayakta Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı trapez kaslarınızın üzerine yerleştirin.",
+   "Ayak parmaklarınızı bir yükseltinin kenarına koyun, topuklarınız havada olsun.",
+   "Topuklarınızı yukarı kaldırarak baldır kaslarınızı sıkın.",
+   "Kontrollü şekilde topuklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ipvgBnC",
+  "name": "Barbell Seated Calf Raise",
+  "nametr": "Oturarak Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Oturarak baldır kaldırma makinesine oturun veya bar'ı dizlerinize yerleştirin.",
+   "Ayak parmaklarınızı platforma koyun.",
+   "Topuklarınızı yukarı kaldırarak baldır kaslarınızı sıkın.",
+   "Kontrollü şekilde topuklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "7B4F5nZ",
+  "name": "Lever Calf Press",
+  "nametr": "Makine Baldır Press",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Leg press makinesine oturun, ayak parmaklarınızı platformun alt kenarına koyun.",
+   "Bacaklarınızı hafif bükük tutun.",
+   "Ayak parmaklarınızdan iterek platformu uzağa itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "MrgP9L6",
+  "name": "Lever Rotary Calf",
+  "nametr": "Makine Rotary Baldır",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Rotary baldır makinesine oturun, ayak parmaklarınızı pedala yerleştirin.",
+   "Diz hizanızı ayarlayın ve ağırlığı seçin.",
+   "Ayak parmaklarınızdan iterek pedalı aşağı itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "TFqbd8t",
+  "name": "Crunch Floor",
+  "nametr": "Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, dizlerinizi bükün ve ayaklarınızı yere basın.",
+   "Ellerinizi başınızın arkasına koyun veya göğsünüzde çaprazlayın.",
+   "Karın kaslarınızı sıkarak omuzlarınızı yerden kaldırın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "VBAWRPG",
+  "name": "Weighted Front Plank",
+  "nametr": "Plank (Ağırlıklı)",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "weighted",
+  "secondaryMuscles": [
+   "delts",
+   "spine"
+  ],
+  "exerciseType": "duration",
+  "instructions": [
+   "Yüzüstü pozisyonda dirsekleriniz ve ayak parmaklarınız üzerinde durun.",
+   "Sırtınıza bir ağırlık plakası yerleştirin veya yelek giyin.",
+   "Vücudunuzu baştan ayağa düz bir çizgide tutun.",
+   "Karın kaslarınızı sıkarak belirlenen süre boyunca pozisyonu koruyun."
+  ]
+ },
+ {
+  "id": "CI6baTY",
+  "name": "Bottoms-Up",
+  "nametr": "Bacak Kaldırma",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, kollarınızı yanlara koyun.",
+   "Bacaklarınızı dik olarak yukarı kaldırın.",
+   "Karın kaslarınızı kullanarak kalçanızı yerden kaldırın.",
+   "Kontrollü şekilde kalçanızı yere indirin."
+  ]
+ },
+ {
+  "id": "IpONWYv",
+  "name": "Dumbbell Side Bend",
+  "nametr": "Yan Eğilme (Dumbbell)",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, bir elinizde dumbbell tutun.",
+   "Diğer elinizi başınızın arkasına koyun.",
+   "Dumbbell tarafına doğru yanlara eğilin.",
+   "Karın ve oblik kaslarınızı kullanarak dik pozisyona dönün."
+  ]
+ },
+ {
+  "id": "8xUv4J7",
+  "name": "Cable Seated Crunch",
+  "nametr": "Kablo Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin önünde diz çökün, ipi başınızın arkasında tutun.",
+   "Karın kaslarınızı sıkarak gövdenizi öne doğru kıvırın.",
+   "Karın kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "BMMolZ3",
+  "name": "Tuck Crunch",
+  "nametr": "Tuck Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, bacaklarınızı havada 90 derece bükün.",
+   "Ellerinizi başınızın arkasına koyun.",
+   "Karın kaslarınızı sıkarak omuzlarınızı ve dizlerinizi birbirine yaklaştırın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "03lzqwk",
+  "name": "Assisted Hanging Knee Raise",
+  "nametr": "Asılı Diz Kaldırma",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "assisted",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Asılı bacak kaldırma istasyonuna geçin, sırtınızı dayama yerine yaslayın.",
+   "Kollarınızı desteklere yerleştirin.",
+   "Dizlerinizi göğsünüze doğru kaldırın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "s8nrDXF",
+  "name": "Weighted Crunch",
+  "nametr": "Ağırlıklı Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "weighted",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, bir ağırlık plakasını göğsünüzde tutun.",
+   "Dizlerinizi bükün ve ayaklarınızı yere basın.",
+   "Karın kaslarınızı sıkarak omuzlarınızı yerden kaldırın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "Kzg30R7",
+  "name": "Band Standing Crunch",
+  "nametr": "Bantlı Ayakta Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "band",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo veya bant makinesinin önünde durun, bandı başınızın arkasında tutun.",
+   "Karın kaslarınızı sıkarak gövdenizi öne doğru kıvırın.",
+   "Karın kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde dik pozisyona dönün."
+  ]
+ },
+ {
+  "id": "Wgaz7pm",
+  "name": "Lever Seated Crunch",
+  "nametr": "Makine Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Mekik makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Kolları kavrayın veya göğüs desteğini tutun.",
+   "Karın kaslarınızı sıkarak gövdenizi öne doğru kıvırın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "trmte8s",
+  "name": "Band Shrug",
+  "nametr": "Bantlı Shrug",
+  "muscleGroup": "neck",
+  "target": "traps",
+  "equipment": "band",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bandın üzerine basarak ayakta durun, uçlarını kavrayın.",
+   "Kollarınız düz, omuzlarınız aşağıda başlayın.",
+   "Omuzlarınızı kulaklarınıza doğru kaldırın.",
+   "Kontrollü şekilde omuzlarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "oQRJYkC",
+  "name": "Side Push Neck Stretch",
+  "nametr": "Yan Boyun Germe",
+  "muscleGroup": "neck",
+  "target": "levator scapulae",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "duration",
+  "instructions": [
+   "Dik oturun veya ayakta durun.",
+   "Bir elinizi başınızın karşı tarafına koyun.",
+   "Başınızı yavaşça yana doğru çekin, boyun kaslarınızı gerin.",
+   "Her iki taraf için 15-30 saniye tutun."
+  ]
+ },
+ {
+  "id": "x2chWLO",
+  "name": "Neck Side Stretch",
+  "nametr": "Boyun Yan Esneme",
+  "muscleGroup": "neck",
+  "target": "levator scapulae",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "duration",
+  "instructions": [
+   "Dik oturun veya ayakta durun.",
+   "Başınızı yavaşça bir yana eğin, kulağınızı omzunuza yaklaştırın.",
+   "Boyun kaslarınızdaki gerilmeyi hissedin.",
+   "Her iki taraf için 15-30 saniye tutun."
+  ]
+ },
+ {
+  "id": "oLrKqDH",
+  "name": "Run",
+  "nametr": "Koşu",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "Isınma için 2-3 dakika yavaş tempoda yürüyün.",
+   "Hedefinize uygun bir tempoda koşmaya başlayın.",
+   "Düzenli nefes alıp verin, vücudunuzu dik tutun.",
+   "Soğuma için son 2-3 dakikada temponuzu yavaşlatın."
+  ]
+ },
+ {
+  "id": "H1PESYI",
+  "name": "Stationary Bike",
+  "nametr": "Sabit Bisiklet",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "stationary bike",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "Bisikletin sele yüksekliğini kalça hizanıza ayarlayın.",
+   "Ayaklarınızı pedallara yerleştirin ve rahat bir tutuş alın.",
+   "Hedefinize uygun bir tempoda pedal çevirmeye başlayın.",
+   "Düzenli nefes alarak belirlenen süre boyunca devam edin."
+  ]
+ },
+ {
+  "id": "RJgzwny",
+  "name": "Mountain Climber",
+  "nametr": "Dağcı",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "delts",
+   "abs"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Şınav pozisyonuna geçin, kollarınız düz olsun.",
+   "Bir dizinizi göğsünüze doğru hızla çekin.",
+   "Hızla bacak değiştirerek diğer dizinizi göğsünüze çekin.",
+   "Koşar gibi ritmik şekilde hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "mr7pkqP",
+  "name": "Jack Burpee",
+  "nametr": "Burpee",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "delts"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ayakta başlayın, çömelerek ellerinizi yere koyun.",
+   "Ayaklarınızı geriye atlayarak şınav pozisyonuna geçin.",
+   "Bir şınav yapın, ardından ayaklarınızı ellerinize doğru atlayın.",
+   "Yukarı zıplayın ve kollarınızı başınızın üzerine kaldırın."
+  ]
+ },
+ {
+  "id": "zfNHMN9",
+  "name": "Skater Hops",
+  "nametr": "Skater Atlama",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "glutes",
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Tek ayak üzerinde durun, hafif çömelmiş pozisyonda olun.",
+   "Yana doğru güçlü bir atlayış yaparak diğer ayağınıza inin.",
+   "İniş yaparken dengenizi koruyun ve hafifçe çömelin.",
+   "Diğer tarafa atlayarak hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "6FMU51h",
+  "name": "Semi Squat Jump",
+  "nametr": "Squat Jump",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ayaklarınızı omuz genişliğinde açarak durun.",
+   "Yarım squat pozisyonuna inin.",
+   "Güçlü bir şekilde yukarı zıplayın.",
+   "Yumuşak bir şekilde inin ve hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "j9Q5crt",
+  "name": "Walking on Stepmill",
+  "nametr": "Merdiven Makinesi",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "stepmill machine",
+  "secondaryMuscles": [
+   "quads",
+   "glutes",
+   "calves"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "Merdiven makinesinin kollarını tutun ve adım atmaya başlayın.",
+   "Dik duruş pozisyonunuzu koruyun.",
+   "Hedefinize uygun bir tempoda merdiven çıkın.",
+   "Düzenli nefes alarak belirlenen süre boyunca devam edin."
+  ]
+ },
+ {
+  "id": "f9lVSSI",
+  "name": "Astride Jumps",
+  "nametr": "Jumping Jack",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ayakta durun, kollarınız yanlarda olsun.",
+   "Zıplayarak bacaklarınızı yanlara açın ve kollarınızı başınızın üzerine kaldırın.",
+   "Tekrar zıplayarak başlangıç pozisyonuna dönün.",
+   "Hareketleri ritmik ve hızlı şekilde tekrarlayın."
+  ]
+ },
+ {
+  "id": "nk01",
+  "name": "Barbell Shrug",
+  "nametr": "Barbell Shrug",
+  "muscleGroup": "neck",
+  "target": "traps",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı omuz genişliğinde kavrayarak ayakta durun.",
+   "Kollarınızı düz tutarak omuzlarınızı kulaklarınıza doğru kaldırın.",
+   "Trapez kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde omuzlarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "nk02",
+  "name": "Dumbbell Shrug",
+  "nametr": "Dumbbell Shrug",
+  "muscleGroup": "neck",
+  "target": "traps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Her iki elinizde birer dumbbell tutarak ayakta durun.",
+   "Kollarınızı düz tutarak omuzlarınızı kulaklarınıza doğru kaldırın.",
+   "Trapez kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde omuzlarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "nk03",
+  "name": "Lever Shrug",
+  "nametr": "Makine Shrug",
+  "muscleGroup": "neck",
+  "target": "traps",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Shrug makinesine geçin, kolları kavrayın.",
+   "Kollarınızı düz tutarak omuzlarınızı yukarı kaldırın.",
+   "Trapez kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde başlangıca indirin."
+  ]
+ },
+ {
+  "id": "nk04",
+  "name": "Cable Shrug",
+  "nametr": "Kablo Shrug",
+  "muscleGroup": "neck",
+  "target": "traps",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Alt kabloya bağlı bar veya kolları kavrayarak ayakta durun.",
+   "Kollarınızı düz tutarak omuzlarınızı kulaklarınıza doğru kaldırın.",
+   "Trapez kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde omuzlarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "nk05",
+  "name": "Neck Flexion Stretch",
+  "nametr": "Boyun Fleksiyon Esneme",
+  "muscleGroup": "neck",
+  "target": "levator scapulae",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "duration",
+  "instructions": [
+   "Dik oturun veya ayakta durun.",
+   "Çenenizi yavaşça göğsünüze doğru indirin.",
+   "Boynunuzun arka tarafındaki gerilmeyi hissedin.",
+   "15-30 saniye tutun, ardından yavaşça başlangıca dönün."
+  ]
+ },
+ {
+  "id": "ll01",
+  "name": "Smith Machine Calf Raise",
+  "nametr": "Smith Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "smith machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Smith makinesinde bar'ı omuzlarınıza yerleştirin.",
+   "Ayak parmaklarınızı bir yükseltinin kenarına koyun.",
+   "Topuklarınızı yukarı kaldırarak baldır kaslarınızı sıkın.",
+   "Kontrollü şekilde topuklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ll02",
+  "name": "Dumbbell Calf Raise",
+  "nametr": "Dumbbell Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Her iki elinizde birer dumbbell tutarak ayakta durun.",
+   "Ayak parmaklarınızı bir yükseltinin kenarına koyun.",
+   "Topuklarınızı yukarı kaldırarak baldır kaslarınızı sıkın.",
+   "Kontrollü şekilde topuklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ll03",
+  "name": "Sled Calf Press On Leg Press",
+  "nametr": "Leg Press Baldır İtme",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "sled machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Leg press makinesine oturun, ayak parmaklarınızı platformun alt kenarına koyun.",
+   "Bacaklarınızı hafif bükük tutarak kilit mekanizmasını açın.",
+   "Ayak parmaklarınızdan iterek platformu itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "ll04",
+  "name": "Bodyweight Single Leg Calf Raise",
+  "nametr": "Tek Bacak Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Tek ayak üzerinde bir yükseltinin kenarında durun.",
+   "Dengenizi korumak için bir duvara veya desteğe tutunun.",
+   "Topuğunuzu yukarı kaldırarak baldır kasınızı sıkın.",
+   "Kontrollü şekilde topuğunuzu başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ll05",
+  "name": "Donkey Calf Raise",
+  "nametr": "Donkey Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Donkey calf raise makinesine geçin, kalçanızı pedalın altına yerleştirin.",
+   "Ayak parmaklarınızı platformun kenarına koyun.",
+   "Topuklarınızı yukarı kaldırarak baldır kaslarınızı sıkın.",
+   "Kontrollü şekilde topuklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ll06",
+  "name": "Kettlebell Single Leg Calf Raise",
+  "nametr": "Kettlebell Tek Bacak Baldır",
+  "muscleGroup": "lower legs",
+  "target": "calves",
+  "equipment": "kettlebell",
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bir elinizde kettlebell tutarak tek ayak üzerinde durun.",
+   "Ayak parmağınızı bir yükseltinin kenarına koyun.",
+   "Topuğunuzu yukarı kaldırarak baldır kasınızı sıkın.",
+   "Kontrollü şekilde topuğunuzu başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ca01",
+  "name": "High Knee Run",
+  "nametr": "Yüksek Diz Koşusu",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "abs",
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ayakta durun, kollarınız koşu pozisyonunda olsun.",
+   "Dizlerinizi hızla göğüs hizasına kaldırın.",
+   "Yerinde koşar gibi hızlı adımlar atın.",
+   "Kollarınızı ritmik şekilde sallayarak tempoya eşlik edin."
+  ]
+ },
+ {
+  "id": "ca02",
+  "name": "Elliptical Machine",
+  "nametr": "Eliptik Bisiklet",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "elliptical machine",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "glutes"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "Eliptik bisiklete binin, ayaklarınızı pedallara yerleştirin.",
+   "Kolları kavrayın ve rahat bir duruş alın.",
+   "Hedefinize uygun bir tempoda pedal çevirmeye başlayın.",
+   "Düzenli nefes alarak belirlenen süre boyunca devam edin."
+  ]
+ },
+ {
+  "id": "ca03",
+  "name": "SkiErg",
+  "nametr": "SkiErg",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "skierg machine",
+  "secondaryMuscles": [
+   "lats",
+   "delts",
+   "abs"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "SkiErg makinesinin önünde ayakta durun, kolları kavrayın.",
+   "Kollarınızı yukarıdan aşağıya doğru güçlü bir şekilde çekin.",
+   "Hafif çömelerek harekete eşlik edin.",
+   "Kollarınızı tekrar yukarı uzatarak hareketi ritmik şekilde tekrarlayın."
+  ]
+ },
+ {
+  "id": "ca04",
+  "name": "Box Jump",
+  "nametr": "Kutu Atlama",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "glutes",
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Bir kutunun veya platformun önünde ayakta durun.",
+   "Kollarınızı geriye savurarak hafifçe çömelin.",
+   "Güçlü bir şekilde zıplayarak platformun üzerine inin.",
+   "Platformdan aşağı inin ve hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "ca05",
+  "name": "Scissor Jumps",
+  "nametr": "Makas Atlama",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings",
+   "glutes"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Lunge pozisyonunda başlayın, bir ayağınız önde diğeri arkada olsun.",
+   "Güçlü bir şekilde yukarı zıplayın.",
+   "Havadayken ayaklarınızın yerini değiştirin.",
+   "Yumuşak bir şekilde lunge pozisyonunda inin."
+  ]
+ },
+ {
+  "id": "ca06",
+  "name": "Bear Crawl",
+  "nametr": "Ayı Yürüyüşü",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "delts",
+   "quads",
+   "abs"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ellerinizi ve ayak parmaklarınızı yere koyarak dört ayak pozisyonuna geçin.",
+   "Dizlerinizi yerden birkaç santimetre kaldırın.",
+   "Karşı el ve ayağı aynı anda ileri doğru hareket ettirin.",
+   "Düz sırt pozisyonunu koruyarak belirlenen mesafe boyunca ilerleyin."
+  ]
+ },
+ {
+  "id": "ca07",
+  "name": "Rope Jumping",
+  "nametr": "İp Atlama",
+  "muscleGroup": "cardio",
+  "target": "cardiovascular system",
+  "equipment": "rope",
+  "secondaryMuscles": [
+   "calves",
+   "quads",
+   "delts"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "İp atlama ipini uygun uzunlukta ayarlayın.",
+   "İpi ayaklarınızın arkasından başlatın.",
+   "Bileklerinizi döndürerek ipi çevirin, hafifçe zıplayarak ipin altından geçin.",
+   "Ritmik ve düzenli şekilde atlayışlara devam edin."
+  ]
+ },
+ {
+  "id": "la01",
+  "name": "Dumbbell Wrist Curl",
+  "nametr": "Dumbbell Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, önkollarınızı dizlerinize yaslayın.",
+   "Dumbbell'ı avuç içi yukarı bakacak şekilde kavrayın.",
+   "Bileğinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileğinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "la02",
+  "name": "Dumbbell Reverse Wrist Curl",
+  "nametr": "Dumbbell Ters Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, önkollarınızı dizlerinize yaslayın.",
+   "Dumbbell'ı avuç içi aşağı bakacak şekilde kavrayın.",
+   "Bileğinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileğinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "la03",
+  "name": "Cable Reverse Wrist Curl",
+  "nametr": "Kablo Ters Bilek Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin önünde diz çökün, alt kabloya bağlı bar'ı ters kavrayın.",
+   "Önkollarınızı bench veya dizlerinize yaslayın.",
+   "Bileklerinizi yukarı doğru kıvırın.",
+   "Kontrollü şekilde bileklerinizi başlangıca indirin."
+  ]
+ },
+ {
+  "id": "la04",
+  "name": "Barbell Reverse Curl",
+  "nametr": "Barbell Ters Curl",
+  "muscleGroup": "lower arms",
+  "target": "forearms",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, bar'ı avuç içleri aşağı bakacak şekilde kavrayın.",
+   "Üst kollarınızı sabit tutarak bar'ı omuz hizasına kıvırın.",
+   "Önkol kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde bar'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ch01",
+  "name": "Dumbbell Fly",
+  "nametr": "Dumbbell Fly",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Düz bench'e sırt üstü uzanın, her iki elinizde birer dumbbell tutun.",
+   "Kollarınızı hafif bükük tutarak yukarıda birleştirin.",
+   "Dumbbell'ları yanlara doğru kontrollü şekilde açın.",
+   "Göğüs kaslarınızı sıkarak kollarınızı tekrar yukarıda birleştirin."
+  ]
+ },
+ {
+  "id": "ch02",
+  "name": "Smith Machine Bench Press",
+  "nametr": "Smith Bench Press",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "smith machine",
+  "secondaryMuscles": [
+   "triceps",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Smith makinesinin altında bench'e sırt üstü uzanın.",
+   "Bar'ı omuz genişliğinde kavrayın ve kilidini açın.",
+   "Bar'ı göğsünüze doğru kontrollü şekilde indirin.",
+   "Nefes vererek bar'ı yukarı itin ve kollarınızı uzatın."
+  ]
+ },
+ {
+  "id": "ch03",
+  "name": "Dumbbell Pullover",
+  "nametr": "Dumbbell Pullover",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "lats",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e sırt üstü uzanın, tek bir dumbbell'ı iki elinizle tutun.",
+   "Kollarınızı hafif bükük tutarak dumbbell'ı göğsünüz üzerinde tutun.",
+   "Dumbbell'ı başınızın arkasına doğru yavaşça indirin.",
+   "Göğüs ve sırt kaslarınızı kullanarak dumbbell'ı başlangıca getirin."
+  ]
+ },
+ {
+  "id": "ch04",
+  "name": "Cable Low Fly",
+  "nametr": "Kablo Alt Fly",
+  "muscleGroup": "chest",
+  "target": "pectorals",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Alt kablo makineleri arasında durun, her iki elde birer kablo tutun.",
+   "Hafif öne eğilerek kollarınızı aşağıdan yukarı doğru birleştirin.",
+   "Göğüs kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde kollarınızı açarak başlangıca dönün."
+  ]
+ },
+ {
+  "id": "bk01",
+  "name": "Dumbbell Bent Over Row",
+  "nametr": "Dumbbell Sıra Çekiş",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bir elinizde dumbbell, diğer elinizi ve dizinizi bench'e koyun.",
+   "Sırtınızı düz tutarak gövdenizi yere paralel eğin.",
+   "Dumbbell'ı göğsünüze doğru çekin, kürek kemiğinizi sıkın.",
+   "Kontrollü şekilde dumbbell'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "bk02",
+  "name": "Cable Seated Row",
+  "nametr": "Kablo Oturarak Çekiş",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo row makinesine oturun, ayaklarınızı ayak desteğine koyun.",
+   "Kolu iki elinizle kavrayın, sırtınız dik olsun.",
+   "Kolları göbek bölgenize doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "bk03",
+  "name": "Chin-Up",
+  "nametr": "Chin-Up",
+  "muscleGroup": "back",
+  "target": "lats",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Barfiks barını avuç içleri size bakacak şekilde omuz genişliğinde kavrayın.",
+   "Kollarınız tam uzanmış şekilde asılın.",
+   "Biceps ve sırt kaslarınızı kullanarak çenenizi bar'ın üzerine çekin.",
+   "Kontrollü şekilde başlangıç pozisyonuna inin."
+  ]
+ },
+ {
+  "id": "bk04",
+  "name": "T-Bar Row",
+  "nametr": "T-Bar Row",
+  "muscleGroup": "back",
+  "target": "upper back",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "biceps",
+   "forearms",
+   "lats"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "T-bar row istasyonuna geçin, göğüs desteğine yaslanın.",
+   "Kolları kavrayın, sırtınız düz olsun.",
+   "Ağırlığı göğsünüze doğru çekin, kürek kemiklerinizi sıkın.",
+   "Kontrollü şekilde ağırlığı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "wa01",
+  "name": "Russian Twist",
+  "nametr": "Rus Bükmesi",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Yere oturun, dizlerinizi bükün ve ayaklarınızı yerden kaldırın.",
+   "Gövdenizi hafif geriye yatırarak denge kurun.",
+   "Ellerinizi birleştirerek gövdenizi sağa ve sola çevirin.",
+   "Her iki tarafa dönüş bir tekrar sayılır."
+  ]
+ },
+ {
+  "id": "wa02",
+  "name": "Bicycle Crunch",
+  "nametr": "Bisiklet Mekik",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, ellerinizi başınızın arkasına koyun.",
+   "Bacaklarınızı havaya kaldırın ve pedal çevirme hareketi yapın.",
+   "Sağ dirseğinizi sol dizinize, sol dirseğinizi sağ dizinize doğru getirin.",
+   "Hareketleri kontrollü ve ritmik şekilde tekrarlayın."
+  ]
+ },
+ {
+  "id": "wa03",
+  "name": "Dead Bug",
+  "nametr": "Dead Bug",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques",
+   "spine"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Sırt üstü yere uzanın, kollarınızı tavana doğru uzatın.",
+   "Dizlerinizi 90 derece bükerek bacaklarınızı havaya kaldırın.",
+   "Karşı kol ve bacağı aynı anda yere doğru uzatın.",
+   "Başlangıca dönün ve diğer tarafla tekrarlayın."
+  ]
+ },
+ {
+  "id": "wa04",
+  "name": "Hanging Leg Raise",
+  "nametr": "Asılı Bacak Kaldırma",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "obliques"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Barfiks barına asılın, kollarınız tam uzanmış olsun.",
+   "Bacaklarınızı düz tutarak yukarı doğru kaldırın.",
+   "Bacaklarınız yere paralel olduğunda karın kaslarınızı sıkın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "wa05",
+  "name": "Ab Roller",
+  "nametr": "Ab Roller",
+  "muscleGroup": "waist",
+  "target": "abs",
+  "equipment": "wheel roller",
+  "secondaryMuscles": [
+   "delts",
+   "spine"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Dizleriniz üzerinde durun, ab roller'ı ellerinizle kavrayın.",
+   "Karın kaslarınızı sıkarak roller'ı yavaşça öne doğru itin.",
+   "Vücudunuzu mümkün olduğunca öne uzatın.",
+   "Karın kaslarınızı kullanarak roller'ı başlangıca çekin."
+  ]
+ },
+ {
+  "id": "ul01",
+  "name": "Barbell Front Squat",
+  "nametr": "Front Squat (Barbell)",
+  "muscleGroup": "upper legs",
+  "target": "quads",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "glutes",
+   "hamstrings",
+   "abs"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı ön omuzlarınızın üzerine yerleştirin, kollarınız çapraz veya clean tutuşta olsun.",
+   "Ayaklarınızı omuz genişliğinde açın, göğsünüzü dik tutun.",
+   "Kalçanızı geri iterek çömelin, dirsekleriniz yukarıda kalsın.",
+   "Topuklarınızdan iterek ayağa kalkın."
+  ]
+ },
+ {
+  "id": "ul02",
+  "name": "Bulgarian Split Squat",
+  "nametr": "Bulgar Squat",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "quads",
+   "hamstrings"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bir bench'in önünde durun, arka ayağınızın üst kısmını bench'e koyun.",
+   "Her iki elinizde birer dumbbell tutun.",
+   "Ön dizinizi bükerek aşağı inin, 90 derece açıya gelin.",
+   "Ön ayağınızdan iterek başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "ul03",
+  "name": "Lever Seated Hip Adduction",
+  "nametr": "Hip Adduction (Makine)",
+  "muscleGroup": "upper legs",
+  "target": "adductors",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Hip adduction makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Dizlerinizin iç tarafını pedalara yerleştirin.",
+   "Bacaklarınızı içe doğru sıkın, iç bacak kaslarınızı kasın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca açın."
+  ]
+ },
+ {
+  "id": "ul04",
+  "name": "Barbell Sumo Deadlift",
+  "nametr": "Sumo Deadlift",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "hamstrings",
+   "quads",
+   "spine"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayaklarınızı omuz genişliğinden geniş açın, parmak uçları dışa baksın.",
+   "Kalçanızı geri iterek bar'ı kavrayın, kollarınız bacaklarınızın iç tarafında olsun.",
+   "Göğsünüzü dik tutarak bar'ı yerden kaldırın.",
+   "Dik pozisyona geldiğinizde kalçanızı sıkın, ardından kontrollü indirin."
+  ]
+ },
+ {
+  "id": "ul05",
+  "name": "Kettlebell Swing",
+  "nametr": "Kettlebell Swing",
+  "muscleGroup": "upper legs",
+  "target": "glutes",
+  "equipment": "kettlebell",
+  "secondaryMuscles": [
+   "hamstrings",
+   "abs",
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayaklarınızı omuz genişliğinden biraz geniş açın, kettlebell'ı iki elinizle tutun.",
+   "Kalçanızı geri iterek kettlebell'ı bacaklarınızın arasından geçirin.",
+   "Kalçanızı öne iterek kettlebell'ı omuz hizasına sallandırın.",
+   "Kontrollü şekilde kettlebell'ı bacaklarınızın arasından geri geçirin."
+  ]
+ },
+ {
+  "id": "ua01",
+  "name": "Dumbbell Concentration Curl",
+  "nametr": "Konsantrasyon Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun, bir elinizde dumbbell tutarak dirseğinizi iç bacağınıza yaslayın.",
+   "Kolunuzu tam uzatarak dumbbell'ı aşağı sarkıtın.",
+   "Dumbbell'ı omuz hizasına doğru kıvırın, biceps kasınızı sıkın.",
+   "Kontrollü şekilde dumbbell'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "ua02",
+  "name": "Cable Overhead Tricep Extension",
+  "nametr": "Kablo Overhead Triceps",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesine sırtınız dönük durun, ipi başınızın arkasında tutun.",
+   "Bir adım öne çıkarak hafif öne eğilin.",
+   "Dirseklerinizi sabit tutarak kollarınızı öne doğru uzatın.",
+   "Kontrollü şekilde başlangıç pozisyonuna geri dönün."
+  ]
+ },
+ {
+  "id": "ua03",
+  "name": "Dumbbell Kickback",
+  "nametr": "Triceps Kickback",
+  "muscleGroup": "upper arms",
+  "target": "triceps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bir elinizi ve dizinizi bench'e koyun, diğer elinizde dumbbell tutun.",
+   "Üst kolunuzu gövdenize paralel tutun.",
+   "Dirsekten kolunuzu geriye doğru uzatın, triceps kasınızı sıkın.",
+   "Kontrollü şekilde başlangıca geri dönün."
+  ]
+ },
+ {
+  "id": "ua04",
+  "name": "Cable Bicep Curl",
+  "nametr": "Kablo Biceps Curl",
+  "muscleGroup": "upper arms",
+  "target": "biceps",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin karşısında durun, alt kabloya bağlı bar'ı kavrayın.",
+   "Üst kollarınızı sabit tutarak bar'ı omuz hizasına kıvırın.",
+   "Biceps kaslarınızı sıkarak bir an bekleyin.",
+   "Kontrollü şekilde bar'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "sh01",
+  "name": "Cable Lateral Raise",
+  "nametr": "Kablo Lateral Raise",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin yanında durun, alt kabloya bağlı kolu uzak elinizle tutun.",
+   "Kolunuzu hafif bükük tutarak yana doğru kaldırın.",
+   "Omuz hizasına geldiğinizde bir an bekleyin.",
+   "Kontrollü şekilde başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "sh02",
+  "name": "Dumbbell Rear Delt Fly",
+  "nametr": "Arka Omuz Fly",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "traps",
+   "upper back"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e oturun veya ayakta öne eğilin, her iki elinizde birer dumbbell tutun.",
+   "Gövdenizi öne eğin, kollarınızı aşağı sarkıtın.",
+   "Kollarınızı hafif bükük tutarak yanlara doğru açın.",
+   "Kürek kemiklerinizi sıkarak bir an bekleyin, ardından kontrollü indirin."
+  ]
+ },
+ {
+  "id": "sh03",
+  "name": "Lever Shoulder Press",
+  "nametr": "Makine Omuz Press",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "leverage machine",
+  "secondaryMuscles": [
+   "triceps",
+   "traps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Omuz press makinesine oturun, sırtınızı dayama yerine yaslayın.",
+   "Kolları kavrayın, dirsekleriniz omuz hizasında olsun.",
+   "Nefes vererek kolları yukarı doğru itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna indirin."
+  ]
+ },
+ {
+  "id": "sh04",
+  "name": "Dumbbell Upright Row",
+  "nametr": "Dumbbell Dik Çekiş",
+  "muscleGroup": "shoulders",
+  "target": "delts",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "traps",
+   "biceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Ayakta durun, dumbbell'ları bacaklarınızın önünde tutun.",
+   "Dirseklerinizi yanlara açarak dumbbell'ları çene hizasına çekin.",
+   "Dirsekleriniz omuz hizasının üzerinde olmalı.",
+   "Kontrollü şekilde dumbbell'ları başlangıca indirin."
+  ]
+ },
+ {
+  "id": "UDlhcO8",
+  "name": "Barbell Upright Row",
+  "nametr": "Barbell Upright Row",
+  "muscleGroup": "back",
+  "target": "traps",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı dar tutuşla kavrayarak ayakta durun.",
+   "Dirseklerinizi yanlara açarak bar'ı çene hizasına çekin.",
+   "Dirsekleriniz omuz hizasının üzerinde olmalı.",
+   "Kontrollü şekilde bar'ı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "qPEzJjA",
+  "name": "Farmer's Walk",
+  "nametr": "Farmer's Walk",
+  "muscleGroup": "back",
+  "target": "traps",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms",
+   "core"
+  ],
+  "exerciseType": "distance_duration",
+  "instructions": [
+   "Her iki elinizde birer ağır dumbbell veya kettlebell tutun.",
+   "Omuzlarınızı geri çekin, göğsünüzü dik tutun.",
+   "Sabit ve kontrollü adımlarla belirlenen mesafe boyunca yürüyün.",
+   "Kavrama gücünüzü ve core stabilitenizi koruyun."
+  ]
+ },
+ {
+  "id": "FWdVhcW",
+  "name": "Cable External Shoulder Rotation",
+  "nametr": "Cable Dış Omuz Rotasyonu",
+  "muscleGroup": "back",
+  "target": "rotator cuff",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin yanında durun, dirseğinizi 90 derece bükün.",
+   "Kolu dış elinizle kavrayın, dirseğinizi vücudunuza yapışık tutun.",
+   "Kolunuzu dışa doğru döndürün.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "YPoVrBi",
+  "name": "Cable Internal Shoulder Rotation",
+  "nametr": "Cable İç Omuz Rotasyonu",
+  "muscleGroup": "back",
+  "target": "rotator cuff",
+  "equipment": "cable",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kablo makinesinin yanında durun, dirseğinizi 90 derece bükün.",
+   "Kolu iç elinizle kavrayın, dirseğinizi vücudunuza yapışık tutun.",
+   "Kolunuzu içe doğru döndürün.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "bmBf7LN",
+  "name": "Dumbbell Lying External Rotation",
+  "nametr": "Dumbbell Yatan Dış Rotasyon",
+  "muscleGroup": "back",
+  "target": "rotator cuff",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "delts"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e yan uzanın, üst kolunuzu vücudunuza yapışık tutun.",
+   "Dirseğinizi 90 derece bükün, hafif bir dumbbell tutun.",
+   "Kolunuzu dışa doğru döndürerek dumbbell'ı yukarı kaldırın.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "Y4QlY8z",
+  "name": "Smith Toe Raise",
+  "nametr": "Smith Parmak Ucu Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "tibialis",
+  "equipment": "smith machine",
+  "secondaryMuscles": [
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Smith makinesinde bar'ı omuzlarınıza yerleştirin.",
+   "Topuklarınızı yere basın, ayak parmaklarınızı yukarı kaldırın.",
+   "Kaval kemiği ön kaslarını sıkarak bir an bekleyin.",
+   "Kontrollü şekilde ayak parmaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "Lsqrgh4",
+  "name": "Smith Reverse Calf Raise",
+  "nametr": "Smith Ters Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "tibialis",
+  "equipment": "smith machine",
+  "secondaryMuscles": [
+   "calves"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Smith makinesinde bar'ı omuzlarınıza yerleştirin.",
+   "Topuklarınızı bir yükseltinin kenarına koyun, ayak parmakları havada.",
+   "Ayak parmaklarınızı yukarı kaldırarak kaval kemiği kaslarını sıkın.",
+   "Kontrollü şekilde başlangıca indirin."
+  ]
+ },
+ {
+  "id": "QsSQWbf",
+  "name": "Band Reverse Calf Raise",
+  "nametr": "Bant Ters Baldır Kaldırma",
+  "muscleGroup": "lower legs",
+  "target": "tibialis",
+  "equipment": "band",
+  "secondaryMuscles": [
+   "calves"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Bir banda ayak parmaklarınızı yerleştirin.",
+   "Topuklarınızı yere basarak ayak parmaklarınızı yukarı kaldırın.",
+   "Kaval kemiği ön kaslarını sıkarak bir an bekleyin.",
+   "Kontrollü şekilde başlangıca indirin."
+  ]
+ },
+ {
+  "id": "4Ml7QFO",
+  "name": "Hanging Straight Leg Raise",
+  "nametr": "Asılı Düz Bacak Kaldırma",
+  "muscleGroup": "upper legs",
+  "target": "hip flexors",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "abs"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Barfiks barına asılın, kollarınız tam uzanmış olsun.",
+   "Bacaklarınızı tamamen düz tutarak yukarı doğru kaldırın.",
+   "Bacaklarınız yere paralel veya üzerinde olduğunda bir an bekleyin.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "Hgs6Nl1",
+  "name": "Seated Leg Raise",
+  "nametr": "Oturarak Bacak Kaldırma",
+  "muscleGroup": "upper legs",
+  "target": "hip flexors",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "abs"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Bench'in kenarına oturun, ellerinizle kenardan tutunun.",
+   "Bacaklarınızı düz tutarak öne doğru uzatın.",
+   "Bacaklarınızı yukarı kaldırarak karın kaslarınızı sıkın.",
+   "Kontrollü şekilde bacaklarınızı başlangıca indirin."
+  ]
+ },
+ {
+  "id": "mym4hJo",
+  "name": "Dumbbell Lying Pronation",
+  "nametr": "Dumbbell Yatan Pronasyon",
+  "muscleGroup": "lower arms",
+  "target": "forearm rotators",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e yan uzanın, üst kolunuzu vücudunuza yapışık tutun.",
+   "Hafif bir dumbbell tutarak dirseğinizi 90 derece bükün.",
+   "Bileğinizi içe doğru çevirin (pronasyon).",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "M2Pm3zj",
+  "name": "Dumbbell Lying Supination",
+  "nametr": "Dumbbell Yatan Supinasyon",
+  "muscleGroup": "lower arms",
+  "target": "forearm rotators",
+  "equipment": "dumbbell",
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bench'e yan uzanın, üst kolunuzu vücudunuza yapışık tutun.",
+   "Hafif bir dumbbell tutarak dirseğinizi 90 derece bükün.",
+   "Bileğinizi dışa doğru çevirin (supinasyon).",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ },
+ {
+  "id": "dK9394r",
+  "name": "Burpee",
+  "nametr": "Burpee",
+  "muscleGroup": "fullbody",
+  "target": "full body",
+  "equipment": "body weight",
+  "secondaryMuscles": [
+   "chest",
+   "quads",
+   "abs"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Ayakta başlayın, çömelerek ellerinizi yere koyun.",
+   "Ayaklarınızı geriye atlayarak şınav pozisyonuna geçin.",
+   "Bir şınav yapın, ardından ayaklarınızı ellerinize doğru atlayın.",
+   "Yukarı zıplayın ve kollarınızı başınızın üzerine kaldırın."
+  ]
+ },
+ {
+  "id": "f7Y9eDZ",
+  "name": "Barbell Thruster",
+  "nametr": "Barbell Thruster",
+  "muscleGroup": "fullbody",
+  "target": "full body",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "quads",
+   "delts",
+   "triceps"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı ön omuzlarınızın üzerine yerleştirin, ayaklarınız omuz genişliğinde olsun.",
+   "Tam squat pozisyonuna inin.",
+   "Ayağa kalkarken aynı anda bar'ı başınızın üzerine itin.",
+   "Kontrollü şekilde bar'ı omuzlarınıza indirirken tekrar çömelin."
+  ]
+ },
+ {
+  "id": "SGY8Zui",
+  "name": "Barbell Clean and Press",
+  "nametr": "Barbell Clean and Press",
+  "muscleGroup": "fullbody",
+  "target": "full body",
+  "equipment": "barbell",
+  "secondaryMuscles": [
+   "traps",
+   "quads",
+   "glutes"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Bar'ı yerden kavrayın, ayaklarınız omuz genişliğinde olsun.",
+   "Güçlü bir çekişle bar'ı omuzlarınıza taşıyın (clean).",
+   "Bar'ı başınızın üzerine doğru itin (press).",
+   "Bar'ı omuzlarınıza, ardından kontrollü şekilde yere indirin."
+  ]
+ },
+ {
+  "id": "oZjMu1t",
+  "name": "Tire Flip",
+  "nametr": "Lastik Çevirme",
+  "muscleGroup": "fullbody",
+  "target": "full body",
+  "equipment": "tire",
+  "secondaryMuscles": [
+   "back",
+   "legs",
+   "arms"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Lastiğin önünde çömelmiş pozisyonda durun.",
+   "Ellerinizi lastiğin altına yerleştirin, sırtınız düz olsun.",
+   "Bacaklarınız ve sırtınızı kullanarak lastiği yukarı kaldırın.",
+   "Lastiği öne doğru itip çevirin."
+  ]
+ },
+ {
+  "id": "REXmfVC",
+  "name": "Sledge Hammer",
+  "nametr": "Balyoz Vuruşu",
+  "muscleGroup": "fullbody",
+  "target": "full body",
+  "equipment": "sledgehammer",
+  "secondaryMuscles": [
+   "core",
+   "shoulders",
+   "back"
+  ],
+  "exerciseType": "bodyweight_reps",
+  "instructions": [
+   "Balyozu iki elinizle kavrayın, ayaklarınızı omuz genişliğinde açın.",
+   "Balyozu başınızın üzerine kaldırın.",
+   "Tüm gücünüzle lastiğe veya hedefe vurun.",
+   "Kontrollü şekilde balyozu tekrar kaldırarak hareketi tekrarlayın."
+  ]
+ },
+ {
+  "id": "ot01",
+  "name": "Foam Rolling",
+  "nametr": "Foam Roller Masajı",
+  "muscleGroup": "other",
+  "target": "recovery",
+  "equipment": "foam roller",
+  "secondaryMuscles": [],
+  "exerciseType": "duration",
+  "instructions": [
+   "Foam roller'ı yere koyun ve çalışmak istediğiniz kas grubunun altına yerleştirin.",
+   "Vücut ağırlığınızı kullanarak roller üzerinde ileri geri hareket edin.",
+   "Hassas noktalarda 15-30 saniye durun.",
+   "Her kas grubu için 1-2 dakika uygulayın."
+  ]
+ },
+ {
+  "id": "ot02",
+  "name": "Stretching Routine",
+  "nametr": "Esneme Rutini",
+  "muscleGroup": "other",
+  "target": "flexibility",
+  "equipment": "body weight",
+  "secondaryMuscles": [],
+  "exerciseType": "duration",
+  "instructions": [
+   "Sessiz bir alan bulun ve esneme pozisyonuna geçin.",
+   "Her kas grubunu 15-30 saniye boyunca gerin.",
+   "Nefes alıp vermeye odaklanarak kasları gevşetin.",
+   "Tüm ana kas gruplarını sırayla esnetin."
+  ]
+ },
+ {
+  "id": "ot03",
+  "name": "Sledge Hammer Conditioning",
+  "nametr": "Balyoz Kondisyon",
+  "muscleGroup": "other",
+  "target": "conditioning",
+  "equipment": "sledgehammer",
+  "secondaryMuscles": [
+   "shoulders",
+   "core",
+   "arms"
+  ],
+  "exerciseType": "duration",
+  "instructions": [
+   "Balyozu iki elinizle kavrayın, ayaklarınızı omuz genişliğinde açın.",
+   "Balyozu başınızın üzerine kaldırarak hedefe güçlü bir şekilde vurun.",
+   "Ritmik ve sürekli vuruşlarla belirlenen süre boyunca devam edin.",
+   "Nefes kontrolünüzü koruyun ve omuzlarınızı düşürmeyin."
+  ]
+ },
+ {
+  "id": "ot04",
+  "name": "Sled Leg Press",
+  "nametr": "Kızak Bacak Presi",
+  "muscleGroup": "other",
+  "target": "conditioning",
+  "equipment": "sled",
+  "secondaryMuscles": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "exerciseType": "weight_reps",
+  "instructions": [
+   "Kızak bacak press makinesine oturun.",
+   "Ayaklarınızı platforma omuz genişliğinde yerleştirin.",
+   "Ağırlığı bacaklarınızla iterek platformu uzağa itin.",
+   "Kontrollü şekilde başlangıç pozisyonuna dönün."
+  ]
+ }
+]

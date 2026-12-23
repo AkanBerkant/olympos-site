@@ -1,0 +1,34 @@
+---
+const g = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+---
+<div class="arac" id="arac" data-gun>
+  <h2>Haftanıza hangi plan uyar?</h2>
+  <p>Gelebileceğiniz gün sayısını seçin, plan haftaya yerleşsin.</p>
+  <div class="secim" role="radiogroup" aria-label="Haftada gün sayısı" style="margin-top:1.4rem">{[2, 3, 4, 5, 6].map((n) => <label><input type="radio" name="gu" value={n} checked={n === 3} /><span>{n} gün</span></label>)}</div>
+  <ul class="hafta">{g.map((x) => <li><b>{x}</b><span data-g></span></li>)}</ul>
+  <div class="sonuc" aria-live="polite"><p><strong data-s></strong> <span data-n></span></p></div>
+</div>
+<style>
+  [data-gun] { container-type: inline-size; }
+  .hafta { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; margin-top: 1.5rem; }
+  .hafta li { border-radius: .9rem; border: 1px solid var(--cizgi); min-height: 6.2rem; padding: .8rem .6rem; display: flex; flex-direction: column; justify-content: space-between; transition: background-color .4s, color .4s; }
+  .hafta b { font-weight: 600; font-size: .95rem; color: var(--soluk); }
+  .hafta span { font-weight: 680; line-height: 1.2; font-size: 1rem; color: var(--soluk); }
+  .hafta li:global(.var) { background: var(--altin); }
+  .hafta li:global(.var) b, .hafta li:global(.var) span { color: var(--altin-ustu); }
+  .sonuc strong { color: var(--murekkep); }
+  @container (max-width: 640px) { .hafta { grid-template-columns: 1fr; gap: .35rem; } .hafta li { min-height: 0; flex-direction: row; align-items: center; padding: .65rem 1rem; } }
+</style>
+<script>
+  const P: Record<string, [string[], string, string]> = {
+    2: [['Tüm vücut', '', '', 'Tüm vücut', '', '', ''], 'İki tüm vücut günü.', 'Her kas haftada iki kez çalışır. CDC ve ACSM alt sınırını karşılar.'],
+    3: [['Tüm vücut', '', 'Tüm vücut', '', 'Tüm vücut', '', ''], 'Üç tüm vücut günü.', 'Arada en az bir gün boşluk kalır. Yeni başlayanlar için en kolay düzen.'],
+    4: [['Üst', 'Alt', '', 'Üst', 'Alt', '', ''], 'Üst ve alt vücut.', 'Her bölge haftada iki kez, seans başına daha az kas.'],
+    5: [['Üst', 'Alt', '', 'İtiş', 'Çekiş', 'Bacak', ''], 'Üst, alt, itiş, çekiş, bacak.', 'Her bölge yine iki kez çalışır, seanslar kısalır.'],
+    6: [['İtiş', 'Çekiş', 'Bacak', 'İtiş', 'Çekiş', 'Bacak', ''], 'İtiş, çekiş, bacak iki tur.', 'Uyku ve beslenme düzeniniz oturmadıysa 4 güne dönün.'],
+  };
+  document.querySelectorAll<HTMLElement>('[data-gun]').forEach((k) => {
+    const c = () => { const [d, s, n] = P[k.querySelector<HTMLInputElement>('input:checked')!.value]; k.querySelectorAll<HTMLElement>('[data-g]').forEach((x, i) => { x.textContent = d[i] || 'Dinlenme'; x.parentElement!.classList.toggle('var', !!d[i]); }); k.querySelector('[data-s]')!.textContent = s; k.querySelector('[data-n]')!.textContent = n; };
+    k.addEventListener('change', c); c();
+  });
+</script>

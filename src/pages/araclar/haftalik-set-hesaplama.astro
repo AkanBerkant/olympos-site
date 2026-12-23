@@ -1,0 +1,21 @@
+---
+import Arac from '../../layouts/Arac.astro';
+import B from '../../components/AracSet.astro';
+import { K } from '../../data/kaynaklar.js';
+---
+<Arac ad="Haftalık set hesaplama" baslik="Haftalık set hesaplama" seo="Haftalık set hesaplama: kas başına kaç set? | Olympos"
+  aciklama="Kas grubu başına haftada kaç set yaptığınızı hesaplayın, 10 set çizgisine göre eksik kalanı görün. ACSM 2026 kılavuzu ve hacim araştırmasıyla."
+  giris="Kas büyümesinde haftalık toplam set sayısı, setlerin hangi güne düştüğünden daha belirleyici. Önce kaç set yaptığınızı görün."
+  kaynaklar={[K.acsm26, K.acsm26d, K.hacim, K.siklik]}
+  sorular={[
+    { s: 'Kas grubu başına haftada kaç set yapılmalı?', c: 'ACSM 2026 kılavuzu kas büyümesi için kas grubu başına haftada yaklaşık 10 seti işaret ediyor. Daha azı da işe yarar, artış daha yavaş olur.' },
+    { s: 'Bench press triceps seti sayılır mı?', c: 'Kısmen. Triceps itişte çalışır ama ana kas değildir. Yaygın bir yol, yardımcı kasa yarım set yazmaktır. Hangi yolu seçerseniz seçin, haftadan haftaya aynı sayın.' },
+    { s: 'Isınma seti sayılır mı?', c: 'Hayır. Yalnız sizi zorlayan çalışma setlerini sayın.' },
+  ]}
+  baglar={[{ ad: 'Split mi, full body mi', yol: '/blog/split-mi-full-body-mi/', not: 'Setleri günlere bölün' }, { ad: 'Haftada kaç gün antrenman', yol: '/blog/haftada-kac-gun-antrenman/', not: 'Gün sayısını seçin' }, { ad: 'Kas grupları', yol: '/kas-gruplari/', not: 'Eksik kas için hareket bulun' }]}>
+  <B slot="arac" />
+  <h2>10 set nereden geliyor?</h2>
+  <p>Schoenfeld, Ogborn ve Krieger 15 çalışmayı bir araya getirdiğinde her ek haftalık setin kas büyümesine küçük bir katkı yaptığını buldu: set başına yaklaşık yüzde 0,37 ek artış. ACSM'nin 2026'da yayımladığı ve 137 derlemeyi tarayan kılavuz da haftada 10 set ve üzerini kas büyümesiyle ilişkilendirdi.</p>
+  <h2>Sayıyı nasıl artırmalı?</h2>
+  <p>Haftada 4 set yaptığınız bir kası bir anda 12 sete çıkarmayın. Önce günlük seti bir artırın, iki üç hafta sonra kası haftada ikinci bir güne yerleştirin. Tekrarlarınız düşmeye başladıysa eklediğiniz set işe değil yorgunluğa gidiyor demektir.</p>
+</Arac>

@@ -1,0 +1,24 @@
+---
+import Taban from './Taban.astro';
+import Iz from '../components/Iz.astro';
+const { baslik, seo, aciklama, giris, guncel, bolumler = [], semalar = [] } = Astro.props;
+const iz = [{ ad: baslik }];
+const t = guncel && new Date(guncel).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Taban baslik={seo} aciklama={aciklama} iz={iz} semalar={semalar}>
+  <header class="kap ust"><Iz iz={iz} /><h1>{baslik}</h1><p class="giris">{giris}</p>{t && <p class="tarih">Son güncelleme: <time datetime={guncel}>{t}</time></p>}</header>
+  <div class:list={['kap', 'belge', bolumler.length && 'icindekiler']}>
+    {bolumler.length > 0 && <nav aria-label="Bölümler"><ul>{bolumler.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}</ul></nav>}
+    <article class="metin"><slot /></article>
+  </div>
+</Taban>
+<style>
+  .tarih { margin-top: 1.2rem; color: var(--soluk); font-size: 1rem; }
+  .belge { padding-bottom: var(--bolum); } .belge .metin { max-width: 46rem; }
+  .icindekiler { display: grid; grid-template-columns: 15.5rem minmax(0, 46rem); gap: 3rem 6vw; }
+  nav ul { position: sticky; top: 6.5rem; display: grid; }
+  nav a { display: block; padding: .42rem 0; text-decoration: none; color: var(--soluk); line-height: 1.4; }
+  nav a:hover { color: var(--altin); }
+  .metin :global(h2:first-child) { margin-top: 0; }
+  @media (max-width: 900px) { .icindekiler { grid-template-columns: 1fr; } .icindekiler nav { display: none; } }
+</style>

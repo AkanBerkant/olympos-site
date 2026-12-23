@@ -1,0 +1,13 @@
+---
+// Mağaza bağlantısı girilince App Store / Google Play düğmesi, girilmeden Instagram düğmesi çıkar.
+import Ikon from './Ikon.astro';
+import { SITE } from '../data/site.js';
+const { ikinci } = Astro.props;
+const magaza = SITE.appStore || SITE.googlePlay;
+---
+<div class="dugmeler">
+  {SITE.appStore && <a class="dugme ana" data-miknatis href={SITE.appStore} rel="noopener">App Store'dan indirin</a>}
+  {SITE.googlePlay && <a class:list={['dugme', !SITE.appStore && 'ana']} data-miknatis href={SITE.googlePlay} rel="noopener">Google Play'den indirin</a>}
+  {!magaza && <a class="dugme ana" data-miknatis href={SITE.instagram} target="_blank" rel="noopener"><Ikon ad="instagram" />Instagram'da takip edin</a>}
+  {ikinci && <a class="dugme" data-miknatis href={ikinci.yol}>{ikinci.ad}</a>}
+</div>

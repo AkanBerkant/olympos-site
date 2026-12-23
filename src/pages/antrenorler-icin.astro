@@ -1,0 +1,20 @@
+---
+import Ozellik from '../layouts/Ozellik.astro';
+import g from '../assets/antrenor.jpg';
+import { SORULAR } from '../data/sorular.js';
+---
+<Ozellik ad="Antrenörler için" baslik="Uzmanlığınız bulunabilir olsun." seo="Antrenörler için Olympos: profil ve program"
+  aciklama="Antrenör hesabıyla uzmanlık alanınızı, deneyiminizi, seans ücretinizi ve konumunuzu yazın, programlarınızı hazırlayın, Delphi'de sporculara görünün."
+  giris="Antrenör hesabı açtığınızda Delphi'nin antrenörler listesinde yer alırsınız. Sporcu sizi uzmanlık alanınıza göre süzer, profilinize bakar, mesaj yazar."
+  gorsel={g} gorselAlt="Öğrencisinin halter duruşunu düzelten antrenör heykeli" gorselYer="80% 40%"
+  satirlar={[
+    { b: 'Profilinizde ne yazar?', m: ['Kayıt sırasında girdiğiniz bilgiler profilinizin kendisidir. Sporcu, size yazmadan önce bilmek istediği her şeyi tek sayfada görür.'], l: ['Uzmanlık alanları', 'Deneyim yılı', 'Seans ücreti', 'Verdiğiniz hizmetler', 'Şehir ve haritada konum', 'Hakkınızda yazısı'] },
+    { b: 'Programınızı uygulamada hazırlayın', m: ['Rutinleri gün gün kurup bir programda toplarsınız. Egzersiz, set, tekrar ve dinlenme süresi programın içinde yazar; hedef ve seviye bilgisi eklenir.', 'Sporcular programı puanlayabilir ve yorum yazabilir.'] },
+  ]}
+  maddeler={{ b: 'Nasıl başlanır?', l: [
+    ['kisi', 'Hesap türünü seçin', 'Kayıt ekranında Normal Kullanıcı yerine Antrenör seçin.'],
+    ['liste', 'Bilgilerinizi girin', 'Uzmanlık, deneyim, ücret ve konum. Sporcu sizi bu bilgilerle bulur ve karşılaştırır.'],
+    ['mesaj', 'Mesajları yanıtlayın', 'Sporcular profilinizden birebir yazışma başlatabilir.'],
+  ] }}
+  sorular={[SORULAR.find((s) => s.s.startsWith('Antrenör hesabı')), { s: 'Seans ücretimi yazmak zorunda mıyım?', c: 'Ücret kayıt formundaki alanlardan biridir ve listede seans başına yazılır. Ödeme uygulama üzerinden alınmaz, öğrencinizle siz anlaşırsınız.' }]}
+  baglar={[{ ad: 'Programlar ve egzersizler', yol: '/programlar/', not: 'Sporcunun gördüğü taraf' }, { ad: 'Salonlar için', yol: '/salonlar-icin/', not: 'Kurumsal hesap' }]} />

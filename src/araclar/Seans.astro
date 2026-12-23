@@ -1,0 +1,23 @@
+---
+---
+<div class="arac" id="arac" data-seans>
+  <h2>Aynı kasa ne zaman dönmeli?</h2>
+  <p>Son antrenmanınızı tarif edin, en erken gün çıksın.</p>
+  <div class="alanlar">
+    <div class="alan"><label for="se-g">Çalıştırdığınız gün</label><select id="se-g">{['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'].map((g, i) => <option value={i}>{g}</option>)}</select></div>
+    <div class="alan"><label for="se-s">O kasa yaptığınız set</label><select id="se-s"><option value="0">1-5 set</option><option value="1" selected>6-10 set</option><option value="2">10 setten fazla</option></select></div>
+    <div class="alan"><label for="se-a">Bugünkü ağrı</label><select id="se-a"><option value="0">Yok ya da hafif</option><option value="1">Merdivende hissediliyor</option><option value="2">Hareketi kısıtlıyor</option></select></div>
+  </div>
+  <div class="sonuc" aria-live="polite"><span class="buyuk" data-s></span><p data-n></p></div>
+</div>
+<script>
+  const G = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+  document.querySelectorAll<HTMLElement>('[data-seans]').forEach((k) => {
+    const c = () => {
+      const [g, s, a] = [...k.querySelectorAll('select')].map((x) => Number(x.value)); const n = Math.min(4, 2 + (s === 2 ? 1 : 0) + (a === 2 ? 1 : 0));
+      k.querySelector('[data-s]')!.textContent = G[(g + n) % 7];
+      k.querySelector('[data-n]')!.textContent = `Arada ${n - 1} tam gün kalır. ` + (a === 2 ? 'O gün hareket hâlâ kısıtlıysa başka bir bölge çalışın.' : a === 1 ? 'Hafif ağrı engel değil, ısınma setleriyle geçip geçmediğine bakın.' : 'O gün önceki kilonuza ulaşabiliyorsanız dinlenmeniz yetmiş demektir.');
+    };
+    k.addEventListener('change', c); c();
+  });
+</script>

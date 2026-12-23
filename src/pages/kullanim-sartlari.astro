@@ -1,0 +1,25 @@
+---
+import Belge from '../layouts/Belge.astro';
+import { SITE } from '../data/site.js';
+const b = [['kurallar', 'Genel kurallar'], ['hizmet', 'Hizmet tanımı'], ['kullanim', 'Kabul edilen kullanım'], ['denetim', 'İçerik denetimi'], ['engelleme', 'Engelleme ve bildirme'], ['gizlilik', 'Gizlilik'], ['ihlal', 'Şartların ihlali'], ['saglik', 'Sağlık uyarısı']];
+---
+<Belge baslik="Kullanım şartları" seo="Kullanım şartları | Olympos" aciklama="Olympos mobil uygulamasını kullanırken uyulması gereken kurallar, içerik denetimi, gizlilik ve sağlık uyarısı." giris="Olympos mobil uygulamasını kullanırken uymanız gereken kurallar." bolumler={b} guncel={SITE.guncelleme}>
+  <h2 id="kurallar">Genel kurallar</h2>
+  <p>Olympos; sporcular, antrenörler ve spor salonları arasında güvenli, saygılı ve destekleyici bir antrenman ortamı oluşturmayı hedefler. Yasa dışı, şiddet içerikli, müstehcen, nefret söylemi barındıran veya taciz niteliğindeki içeriklerin paylaşılması yasaktır.</p>
+  <p>Diğer kullanıcılara yönelik tehdit, hakaret, zorbalık veya rahatsız edici davranışlarda bulunulamaz. Uygulamanın işleyişine zarar verecek spam, dolandırıcılık ya da kötüye kullanım da yasaktır.</p>
+  <h2 id="hizmet">1. Hizmet tanımı</h2>
+  <p>Olympos; kullanıcıların antrenmanlarını kaydettiği, program ve rutin oluşturduğu, ölçüm ve gelişimini takip ettiği; antrenörlerin ve spor salonlarının ise program paylaşıp üyelerine ulaştığı bir spor ve antrenman platformudur.</p>
+  <h2 id="kullanim">2. Kabul edilen kullanım</h2>
+  <p>Kullanıcılar yasa dışı, saldırgan, tehdit edici, nefret söylemi içeren, müstehcen veya yanıltıcı içerik paylaşamaz. Performans artırıcı yasaklı madde tanıtımı, gerçeğe aykırı antrenörlük veya uzmanlık iddiası ve yanıltıcı sağlık vaatleri de yasaktır.</p>
+  <h2 id="denetim">3. İçerik denetimi</h2>
+  <p>Uygunsuz içerikleri bildirebilirsiniz. Bildirilen içerikler Olympos ekibi tarafından 24 saat içinde incelenir ve gerekli işlem yapılır.</p>
+  <h2 id="engelleme">4. Engelleme ve bildirme</h2>
+  <p>Diğer kullanıcıları engelleyebilir ve uygunsuz içerikleri raporlayabilirsiniz.</p>
+  <h2 id="gizlilik">5. Gizlilik</h2>
+  <p>Paylaşılan antrenmanlar, ölçümler ve gönderiler ayarlarınıza bağlı olarak herkese açık olabilir. Kişisel ve sağlık bilgilerinizin gizliliğini korumak sizin sorumluluğunuzdadır. Ayrıntılar <a href="/gizlilik/">gizlilik politikasında</a>.</p>
+  <h2 id="ihlal">6. Şartların ihlali</h2>
+  <p>Kuralları ihlal eden kullanıcıların hesapları uyarı yapılmaksızın askıya alınabilir veya kapatılabilir.</p>
+  <h2 id="saglik">7. Sağlık uyarısı ve sorumluluk reddi</h2>
+  <p>Olympos'taki antrenman programları, egzersizler ve antrenörlerin paylaştığı içerikler genel bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez. Bir programa başlamadan önce sağlık durumunuza uygunluğu için hekiminize danışın.</p>
+  <p>Egzersiz sırasında oluşabilecek sakatlanma veya sağlık sorunlarından Olympos sorumlu tutulamaz. Platformda içerik paylaşan antrenörler ve spor salonları, paylaştıkları bilgi ve beyanların kendi sorumluluklarında olduğunu kabul eder.</p>
+</Belge>

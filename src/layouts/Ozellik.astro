@@ -1,0 +1,80 @@
+---
+// Uygulama özellik sayfaları: büyük başlık + telefon ya da görsel, ardından anlatım satırları.
+import { Picture, Image } from 'astro:assets';
+import Taban from './Taban.astro';
+import Iz from '../components/Iz.astro';
+import Indir from '../components/Indir.astro';
+import Ikon from '../components/Ikon.astro';
+import Telefon from '../components/Telefon.astro';
+import Sorular from '../components/Sorular.astro';
+import Bag from '../components/Bag.astro';
+const { baslik, seo, aciklama, giris, ekran, ekranAlt, gorsel, gorselAlt, gorselYer = '50% 50%', satirlar = [], maddeler, sorular = [], baglar = [], ad } = Astro.props;
+const iz = [{ ad }];
+---
+<Taban baslik={seo} aciklama={aciklama} iz={iz}>
+  <section class:list={['ozust', gorsel && 'resimli']}>
+    {gorsel && <div class="zemin"><Picture src={gorsel} formats={['avif', 'webp']} widths={[900, 1500, 2000]} sizes="100vw" alt={gorselAlt} loading="eager" fetchpriority="high" style={`object-position:${gorselYer}`} /></div>}
+    <div class="kap ic">
+      <div><Iz iz={iz} /><h1>{baslik}</h1><p class="giris">{giris}</p><Indir /></div>
+      {ekran && <div class="tel"><Telefon><Image src={ekran} widths={[393, 590, 786]} sizes="340px" alt={ekranAlt} loading="eager" fetchpriority="high" /></Telefon></div>}
+    </div>
+  </section>
+  <div class="kap satirlar">
+    {satirlar.map((s, i) => (
+      <section class:list={['satir', i % 2 && 'ters', !s.g && 'duz']}>
+        <div class="ac"><h2>{s.b}</h2>{[].concat(s.m).map((p) => <p set:html={p} />)}{s.l && <ul class="onay">{s.l.map((x) => <li><Ikon ad="onay" boy={24} /><span>{x}</span></li>)}</ul>}</div>
+        {s.g && <div class="kirp ac"><Image src={s.g} widths={[590, 786]} sizes="(max-width: 900px) 90vw, 480px" alt={s.alt} loading="lazy" style={`object-position:50% ${s.yer ?? 0}%`} /></div>}
+      </section>
+    ))}
+  </div>
+  {maddeler && <section class="kap maddeler"><h2 class="ac">{maddeler.b}</h2><ul>{maddeler.l.map(([i, b, m]) => <li class="ac"><Ikon ad={i} boy={30} /><h3>{b}</h3><p>{m}</p></li>)}</ul></section>}
+  <slot />
+  {sorular.length > 0 && <section class="kap sorubol"><h2 class="ac">Sorular</h2><Sorular l={sorular} /></section>}
+  {baglar.length > 0 && <div class="kap sonbag"><Bag baslik="Buradan devam edin" l={baglar} /></div>}
+</Taban>
+<style>
+  .ozust { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(60rem 40rem at 78% 40%, #1a1d26, transparent 70%); }
+  .ozust .ic { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem 5vw; align-items: center; padding-block: 8.5rem clamp(3.5rem, 6vw, 6rem); min-height: min(100svh, 58rem); }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 5.8rem); }
+  .giris { margin: 1.6rem 0 2.2rem; }
+  .tel { display: grid; place-items: center; }
+  .tel :global(.telefon) { --g: min(21.5rem, 78vw); rotate: 3deg; }
+  .resimli { background: none; }
+  .resimli .ic { grid-template-columns: minmax(0, 44rem); align-items: end; }
+  .zemin { position: absolute; inset: 0; z-index: -1; }
+  .zemin :global(picture), .zemin :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .zemin::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 9 12 / .9), rgb(8 9 12 / .35) 55%, transparent), linear-gradient(transparent 55%, var(--zemin)); }
+  .satirlar { padding-block: clamp(3rem, 6vw, 5rem) var(--bolum); display: grid; gap: clamp(5rem, 10vw, 9rem); }
+  .satir { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 7vw; align-items: center; }
+  .satir.duz { grid-template-columns: 1fr; border-top: 1px solid var(--cizgi); padding-top: clamp(2.2rem, 4vw, 3.5rem); }
+  .duz > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7vw; align-items: start; }
+  .duz > div > :global(*) { grid-column: 2; }
+  .duz > div > h2 { grid-column: 1; grid-row: 1 / span 6; max-width: 11em; }
+  .duz > div > h2 + p { margin-top: .4rem; }
+  .satir.duz + .satir.duz { margin-top: calc(-1 * clamp(2rem, 5vw, 4.5rem)); }
+  .ters > :first-child { order: 2; }
+  .satir h2 { font-size: clamp(1.8rem, 3.6vw, 3.1rem); }
+  .satir p { margin-top: 1.2rem; font-size: 1.14rem; max-width: 34rem; }
+  .satir p :global(a) { color: var(--murekkep); text-decoration-color: var(--altin); text-underline-offset: .22em; }
+  .onay { margin-top: 1.5rem; display: grid; gap: .75rem; }
+  .onay li { display: flex; gap: .8rem; color: var(--murekkep); font-weight: 540; }
+  .onay :global(svg) { flex: none; color: var(--altin); }
+  .kirp { border-radius: 1.6rem; overflow: clip; border: 1px solid var(--cizgi); aspect-ratio: 1 / .92; background: var(--kat1); box-shadow: 0 2.5rem 6rem rgb(0 0 0 / .5); }
+  .kirp :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .maddeler { padding-bottom: var(--bolum); }
+  .maddeler ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 3.5rem; margin-top: 3rem; }
+  .maddeler li > :global(svg) { color: var(--altin); }
+  .maddeler h3 { margin: 1rem 0 .5rem; }
+  .sorubol { display: grid; grid-template-columns: .6fr 1.4fr; gap: 2rem 5vw; padding-bottom: var(--bolum); }
+  .sonbag { padding-bottom: var(--bolum); }
+  @media (max-width: 900px) {
+    .ozust .ic { grid-template-columns: minmax(0, 1fr); padding-top: 7rem; min-height: 0; gap: 3.5rem; }
+    .resimli .ic { min-height: min(88svh, 52rem); grid-template-columns: minmax(0, 1fr); padding-top: min(44svh, 24rem); }
+    .zemin { inset: 0 0 auto; height: min(62svh, 34rem); }
+    .zemin::after { background: linear-gradient(rgb(8 9 12 / .35), transparent 22%, transparent 48%, rgb(8 9 12 / .8) 80%, var(--zemin)); }
+    .satir, .sorubol { grid-template-columns: 1fr; }
+    .ters > :first-child { order: 0; }
+    .duz > div { grid-template-columns: 1fr; } .duz > div > :global(*), .duz > div > h2 { grid-column: 1; grid-row: auto; } .duz > div > h2 + p { margin-top: 1.2rem; }
+    .maddeler ul { grid-template-columns: 1fr; gap: 2.2rem; }
+  }
+</style>

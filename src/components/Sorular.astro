@@ -1,0 +1,5 @@
+---
+import Ikon from './Ikon.astro';
+const { l } = Astro.props;
+---
+<div class="sorular">{l.map((s) => <details><summary>{s.s}<Ikon ad="arti" boy={26} /></summary><div><p set:html={s.c} /></div></details>)}</div>

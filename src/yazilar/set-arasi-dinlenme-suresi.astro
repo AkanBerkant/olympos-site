@@ -1,0 +1,49 @@
+---
+import Arac from '../araclar/Sure.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Kas büyütmek için set arasında 60 saniyeden fazla dinlenin, 90 saniye ile 2 dakika çoğu kişi için yeterli. Ağır güç setlerinde 3-5 dakikaya çıkın.';
+export const bakilan = 'Ne kontrol edildi: Singer ve ark. 2024 meta-analizi, ACSM 2009 ve 2026 kılavuzları. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Kaç saniye?'], ['arac', 'Süre seçici'], ['arastirma', 'Araştırma ne buldu?'], ['ayrilik', 'Kaynaklar nerede ayrılıyor?'], ['uygulama', 'Salonda nasıl uygulanır?'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['singer', 'acsm09', 'acsm26'];
+export const ilgili = ['progressive-overload-nedir', 'kas-gruplari-kac-gun-dinlenmeli'];
+export const sorular = [
+  { s: '30 saniye dinlenmek yetersiz mi?', c: 'Kas büyümesi durmaz, ama sonraki sette tekrar düşer ve toplam iş azalır. Singer ve arkadaşları 60 saniyenin üstünde küçük bir yarar buldu.' },
+  { s: 'Set arasında 5 dakika dinlenmek zararlı mı?', c: 'Zararlı değil, yalnız antrenman uzar. Ağır squat ve deadlift setlerinde 5 dakika olağandır.' },
+  { s: 'Dinlenirken oturmalı mıyım, yürümeli miyim?', c: 'İki yol da olur. Bu yazıdaki kaynaklar oturmakla yürümeyi karşılaştırmıyor. Nefesinizin oturduğu hâli seçin.' },
+  { s: 'Yağ yakmak için kısa mı dinlenmeliyim?', c: 'Kısa dinlenme antrenmanı yoğun hissettirir ama kaldırdığınız kiloyu düşürür. Kilo verirken kası korumak istiyorsanız dinlenmeyi kısmak yerine setlerinizi koruyun.' },
+];
+---
+<p id="cevap">Set arası dinlenme süresi hedefinize göre değişir. Kas büyütmek istiyorsanız 60 saniyenin altına inmeyin; 90 saniye ile 2 dakika iyi bir aralıktır. Tek hedefiniz güçse ve 1-6 tekrarlık ağır setler yapıyorsanız 3 ile 5 dakika dinlenin. Hafif yükle 15 tekrarın üstüne çıktığınız setlerde 90 saniyenin altı yeter.</p>
+<div class="tablo"><table class="yigin"><caption>Hedefe göre set arası dinlenme süresi</caption><thead><tr><th>Hedef</th><th>Tekrar</th><th>Dinlenme</th><th>Dayanak</th></tr></thead><tbody>
+  <tr><th>Güç</th><td data-ad="Tekrar">1-6</td><td data-ad="Dinlenme">3-5 dakika</td><td data-ad="Dayanak">ACSM 2009</td></tr>
+  <tr><th>Kas büyümesi</th><td data-ad="Tekrar">6-12</td><td data-ad="Dinlenme">1-2 dakika</td><td data-ad="Dayanak">ACSM 2009, Singer 2024</td></tr>
+  <tr><th>Kas dayanıklılığı</th><td data-ad="Tekrar">15 üstü</td><td data-ad="Dinlenme">90 saniyenin altı</td><td data-ad="Dayanak">ACSM 2009</td></tr>
+</tbody></table></div>
+<Cubuk baslik="Dinlenme süresine göre kas kazanımı (etki büyüklüğü)" enust={0.8} l={[{ ad: 'Kısa', v: 0.47 }, { ad: 'Orta', v: 0.65, vurgu: true }, { ad: 'Uzun', v: 0.55 }, { ad: 'Çok uzun', v: 0.5 }]} kaynak="Singer ve ark. 2024, 9 çalışma, 19 ölçüm. Aralıklar büyük ölçüde örtüşüyor, yani farklar kesin değil; şekil yalnız orta tahminleri gösterir." />
+<Arac />
+<h2 id="arastirma">Araştırma ne buldu?</h2>
+<p>Singer ve arkadaşları 2024'te, dinlenme süresi dışında her şeyi eşit tutan 9 çalışmayı birleştirdi. Kısa dinlenenler de kas kazandı. Uzun dinlenenlerde kazanım biraz daha yüksekti, fakat fark küçüktü. Yazarların kendi cümlesiyle eşik 60 saniyenin üstü; 90 saniyeden sonrası belirgin bir ek fark göstermedi.</p>
+<p>Olası açıklama basit: az dinlenince sonraki sette tekrar düşer, düşen tekrar toplam işi azaltır. Aynı analizde setin tükenişe kadar götürülüp götürülmemesi bu sonucu değiştirmedi. Yani son tekrarda zorlanıyor olmanız, daha kısa dinlenmeniz için bir gerekçe değil.</p>
+<blockquote class="alinti">60 saniyenin üstü küçük bir yarar sağlıyor, 90 saniyenin üstünde belirgin bir ek fark görünmüyor.<cite>Singer ve ark. 2024 sonuç bölümünün özeti, çeviri bize ait</cite></blockquote>
+<h2 id="ayrilik">Kaynaklar nerede ayrılıyor?</h2>
+<p>ACSM'nin 2009 kılavuzu kas büyümesi için 1-2 dakika diyor ve üst sınırı net çiziyor. 2024 analizi ise üst sınır koymuyor, 2 dakikayı geçmenin zararlı olduğunu da söylemiyor. ACSM'nin 2026'da yenilediği kılavuzun özetinde ise sonucu değiştiren etkenler arasında dinlenme süresi sayılmıyor; öne çıkanlar yük, haftalık set ve haftada en az iki seans.</p>
+<p>Üç metni yan yana koyunca ortak nokta belli oluyor: dinlenme süresi ince ayardır, programın temeli değildir.</p>
+<h2 id="uygulama">Salonda nasıl uygulanır?</h2>
+<p>Süreyi tahmin etmek yerine sayaç kullanmak işin büyük kısmını çözer. Şu sırayla ilerleyin:</p>
+<ol>
+  <li>Hedefinize göre başlangıç süresini tablodan seçin.</li>
+  <li><a href="/araclar/dinlenme-sayaci/">Dinlenme sayacını</a> set biter bitmez başlatın.</li>
+  <li>Sonraki sette tekrarınız ikiden fazla düştüyse süreye 30 saniye ekleyin.</li>
+  <li>Tekrarınız hiç düşmüyorsa ve vaktiniz darsa 15-30 saniye kısaltın.</li>
+  <li>Bulduğunuz süreyi egzersize not edin ve sonraki antrenmanda aynısını kullanın.</li>
+</ol>
+<p>Bazı durumlarda tablodaki süreye takılmadan uzatmak gerekir:</p>
+<ul>
+  <li>Squat, deadlift ve bench press gibi çok eklemli hareketlerin ağır setleri</li>
+  <li>Nefesinizin henüz oturmadığı anlar</li>
+  <li>Aynı kası arka arkaya çalıştıran iki hareket</li>
+  <li>Uykusuz ya da aç geldiğiniz günler</li>
+</ul>
+<p>Vaktiniz azsa dinlenmeyi kısmak yerine karşıt kasları eşleştirin. Örneğin bir <a href="/kas-gruplari/gogus/">göğüs hareketi</a> ile bir <a href="/kas-gruplari/sirt/">sırt hareketini</a> dönüşümlü yaptığınızda biri çalışırken öteki dinlenir.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Çoğu kişi az dinlendiği için değil, ne kadar dinlendiğini bilmediği için aynı sonucu alamıyor. Bir hafta 60, öteki hafta 180 saniye dinlenirseniz artan tekrarın güçten mi dinlenmeden mi geldiğini ayıramazsınız. Biz 90 saniyeyle başlayıp sabit tutmayı öneriyoruz. Olympos'ta <a href="/antrenman-takibi/">dinlenme sayacı</a> da bu yüzden 90 saniyeyle ve set işaretlenir işaretlenmez kendiliğinden başlıyor.</p>

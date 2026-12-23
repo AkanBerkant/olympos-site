@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Taban from '../../layouts/Taban.astro';
+import Iz from '../../components/Iz.astro';
+import Bag from '../../components/Bag.astro';
+import Ikon from '../../components/Ikon.astro';
+import Kaynaklar from '../../components/Kaynaklar.astro';
+import { KASLAR, egzersizler, kas } from '../../data/kaslar.js';
+import { YAZILAR } from '../../data/yazilar.js';
+import { K } from '../../data/kaynaklar.js';
+export function getStaticPaths() { return KASLAR.map((k) => ({ params: { slug: k.slug }, props: { k } })); }
+const { k } = Astro.props;
+const l = egzersizler(k);
+const ek = [...new Set(l.map((e) => e.ekipman))];
+const art = import.meta.glob('../../assets/anatomi/*.webp', { eager: true, import: 'default' });
+const iz = [{ ad: 'Kas grupları', yol: '/kas-gruplari/' }, { ad: k.ad }];
+const kucuk = k.ad.toLocaleLowerCase('tr');
+const liste = { '@type': 'ItemList', name: `${k.ad} egzersizleri`, numberOfItems: l.length, itemListElement: l.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.ad })) };
+const komsu = k.komsu.map(kas).map((x) => ({ ad: `${x.ad} egzersizleri`, yol: `/kas-gruplari/${x.slug}/`, not: `${egzersizler(x).length} hareket` }));
+const yazi = k.yazi.map((s) => YAZILAR.find((y) => y.slug === s)).map((y) => ({ ad: y.baslik, yol: `/blog/${y.slug}/`, not: y.ozet }));
+const aciklama = `${l.length} ${kucuk} egzersizi: ${l.slice(0, 3).map((e) => e.ad.replace(/ \(.*\)/, '')).filter((x, i, a) => a.indexOf(x) === i).join(', ')} ve diğerleri. Ekipmana göre süzün, adımları okuyun.`;
+---
+<Taban baslik={`${k.ad} egzersizleri: ${l.length} hareket | Olympos`} aciklama={aciklama} iz={iz} semalar={[liste]}>
+  <header class="kap ust kasust">
+    <div><Iz iz={iz} /><h1>{k.ad} egzersizleri</h1><p class="giris">{k.ozet}</p></div>
+    <Image src={art[`../../assets/anatomi/${k.gorsel}.webp`]} width={512} height={512} alt={`${k.ad} kasını kırmızıyla gösteren heykel çizimi`} loading="eager" fetchpriority="high" style={`view-transition-name: kas-${k.slug}`} />
+  </header>
+  <div class="kap iki">
+    <section class="metin"><h2>Ne işe yarar?</h2><p>{k.gorev}</p><h2>Hareket nasıl seçilir?</h2><p>{k.secim}</p></section>
+    <section class="parca" aria-label={`${k.ad} bölümleri`}><h2>Bölgeleri</h2><dl>{k.parca.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+  </div>
+  <section class="kap liste" data-liste>
+    <div class="listeust"><h2><span data-say>{l.length}</span> hareket</h2>
+      <div class="haplar" role="group" aria-label="Ekipmana göre süz"><button type="button" class="hap" aria-pressed="true" data-e="">Hepsi</button>{ek.map((e) => <button type="button" class="hap" aria-pressed="false" data-e={e}>{e}</button>)}</div></div>
+    <ul>{l.map((e) => <li data-ek={e.ekipman}><details><summary><span class="ad"><b>{e.ad}</b><i>{e.ekipman}{!e.ana && ', birlikte çalışır'}</i></span><Ikon ad="arti" boy={24} /></summary><div><ol>{e.adim.map((a) => <li>{a}</li>)}</ol></div></details></li>)}</ul>
+    <p class="uyari">Adımlar Olympos egzersiz arşivinden alındı. Yeni bir harekete boş bar ya da hafif ağırlıkla başlayın. Ağrı hissederseniz durun ve bir sağlık uzmanına danışın.</p>
+  </section>
+  <section class="kap kutu"><p><strong>Haftada kaç set?</strong> ACSM'nin 2026 kılavuzu kas büyümesi için kas grubu başına haftada en az 10 set civarını, her kas grubunu haftada en az iki kez çalıştırmayı öneriyor. {k.ad} için kaç set yaptığınızı <a href="/araclar/haftalik-set-hesaplama/">haftalık set hesaplayıcıda</a> toplayabilirsiniz.</p></section>
+  <div class="kap son"><Bag baslik="Yanında çalışan kaslar" l={komsu} /><Bag baslik="İlgili yazılar" l={yazi} /><Kaynaklar l={[K.openstax, K.acsm26, K.acsm26d]} /></div>
+  <script>
+    document.querySelectorAll('[data-liste]').forEach((k) => {
+      const h = [...k.querySelectorAll('[data-e]')], s = [...k.querySelectorAll('[data-ek]')], n = k.querySelector('[data-say]');
+      h.forEach((b) => b.addEventListener('click', () => {
+        const yap = () => { h.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); let c = 0; s.forEach((li) => { li.hidden = !!b.dataset.e && li.dataset.ek !== b.dataset.e; if (!li.hidden) c++; }); n.textContent = c; };
+        yap();
+      }));
+    });
+  </script>
+</Taban>
+<style>
+  .kasust { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 5vw; align-items: center; padding-top: 7rem; }
+  .kasust :global(img) { width: min(100%, 32rem); margin-inline: auto; mask: linear-gradient(#000 80%, transparent); mix-blend-mode: lighten; }
+  .iki { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem 6vw; padding-bottom: clamp(4rem, 8vw, 7rem); }
+  .metin h2:first-child { margin-top: 0; }
+  .parca h2 { font-size: 1.5rem; }
+  dl { margin: 1.2rem 0 0; border-top: 1px solid var(--cizgi); }
+  dl div { padding: 1.1rem 0; border-bottom: 1px solid var(--cizgi); }
+  dt { color: var(--murekkep); font-weight: 680; font-size: 1.1rem; }
+  dd { margin: .25rem 0 0; }
+  .listeust { display: grid; gap: 1.5rem; margin-bottom: 1.8rem; }
+  .haplar { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .liste ul { border-top: 1px solid var(--cizgi); display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: start; }
+  .liste ul > li { border-bottom: 1px solid var(--cizgi); }
+  .liste li[hidden] { display: none; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; color: var(--altin); transition: rotate .4s var(--yay); }
+  details[open] summary :global(svg) { rotate: 135deg; }
+  .ad b { display: block; color: var(--murekkep); font-size: 1.14rem; font-weight: 660; line-height: 1.35; }
+  .ad i { font-style: normal; font-size: .98rem; color: var(--soluk); }
+  details ol { counter-reset: a; padding-bottom: 1.4rem; display: grid; gap: .55rem; }
+  details ol li { counter-increment: a; position: relative; padding-left: 1.8rem; line-height: 1.55; }
+  details ol li::before { content: counter(a) '.'; position: absolute; left: 0; color: var(--altin); font-weight: 700; }
+  .uyari { margin-top: 1.6rem; font-size: 1rem; color: var(--soluk); max-width: 48rem; }
+  .kutu { padding-block: clamp(3rem, 6vw, 5rem); }
+  .kutu p { background: var(--kat2); border-radius: var(--r); padding: 1.7rem 1.8rem; font-size: 1.12rem; max-width: 60rem; }
+  .kutu strong { color: var(--murekkep); }
+  .kutu a { color: var(--murekkep); text-decoration-color: var(--altin); text-underline-offset: .22em; }
+  .son { display: grid; gap: 4rem; padding-bottom: var(--bolum); }
+  @media (max-width: 860px) { .kasust, .iki { grid-template-columns: 1fr; } .kasust :global(img) { width: min(78vw, 24rem); } .liste ul { grid-template-columns: 1fr; } }
+</style>

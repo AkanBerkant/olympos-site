@@ -1,0 +1,23 @@
+---
+import Arac from '../../layouts/Arac.astro';
+import B from '../../components/AracBirRm.astro';
+import { K } from '../../data/kaynaklar.js';
+---
+<Arac ad="1RM hesaplama" baslik="1RM hesaplama" seo="1RM hesaplama: tek tekrar maksimumu bulun | Olympos"
+  aciklama="Kaldırdığınız kilo ve tekrardan 1RM değerinizi hesaplayın. Epley ve Brzycki formülleri, yüzde tablosu ve hesabın ne kadar yanılabileceği."
+  giris="1RM, bir hareketi tek tekrarda kaldırabileceğiniz en yüksek kilodur. Ağır bir deneme yapmadan, bitirdiğiniz bir setten tahmin edebilirsiniz."
+  kaynaklar={[K.reynolds, K.mayhew, K.acsm26]}
+  sorular={[
+    { s: '1RM nasıl hesaplanır?', c: 'Zorlanarak yaptığınız setin kilosunu ve tekrarını formüle yazarsınız. Epley formülünde kilo, 1 artı tekrar bölü 30 ile çarpılır. 80 kg ile 6 tekrar 96 kg eder.' },
+    { s: 'Hesap ne kadar yanılır?', c: 'Tekrar arttıkça hata büyür. Reynolds ve arkadaşlarının 70 kişilik çalışmasında göğüs itişi (chest press) için en doğru tahmin 5 tekrarlık setten çıktı, standart hata yaklaşık 3 kg oldu. Yazarlar 10 tekrarın üstünü önermiyor.' },
+    { s: 'Tek tekrar denemeli miyim?', c: 'Program yazmak için çoğu zaman gerekmez. Deneyecekseniz ısınmadan ve yanınızda sizi kollayan biri olmadan yapmayın.' },
+  ]}
+  baglar={[{ ad: 'Plaka hesaplama', yol: '/araclar/plaka-hesaplama/', not: 'Çıkan kiloyu bara dizin' }, { ad: 'Progressive overload nedir', yol: '/blog/progressive-overload-nedir/', not: '1RM zamanla nasıl artar' }, { ad: 'Gelişim takibi', yol: '/gelisim-takibi/', not: 'Uygulama 1RM grafiğini kendisi çizer' }]}>
+  <B slot="arac" />
+  <h2>Formüller ne diyor?</h2>
+  <p>Araç iki yaygın formülü birlikte kullanır. Epley kiloyu tekrar sayısıyla doğrusal büyütür, Brzycki bölme yoluyla yaklaşır. On tekrarda ikisi aynı sonuca varır, daha az tekrarda Epley birkaç kilo yüksek verir.</p>
+  <div class="tablo"><table><caption>80 kg ile yapılan sette tahmini 1RM</caption><thead><tr><th>Tekrar</th><th>Epley</th><th>Brzycki</th></tr></thead><tbody>{[3, 5, 6, 8, 10].map((r) => <tr><th>{r}</th><td>{(80 * (1 + r / 30)).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} kg</td><td>{(80 / (1.0278 - 0.0278 * r)).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} kg</td></tr>)}</tbody></table></div>
+  <h2>Yüzde tablosu ne işe yarar?</h2>
+  <p>Programlarda ağırlık çoğu zaman 1RM yüzdesiyle yazar. ACSM'nin 2026 kılavuzu güç için 1RM'nin en az yüzde 80'iyle 2-3 set öneriyor. Reynolds'un derlediği verilere göre yüzde 80 yaklaşık 5 tekrara, yüzde 70 yaklaşık 10 tekrara karşılık gelir.</p>
+  <p>Bu eşleşme herkeste ve her harekette aynı değildir. Aynı çalışmada leg press ile chest press farklı eğriler verdi, bu yüzden her hareketin 1RM değerini kendi setinizden hesaplayın.</p>
+</Arac>

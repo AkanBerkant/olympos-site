@@ -1,0 +1,14 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Ikon from '../components/Ikon.astro';
+---
+<Taban baslik="Sayfa bulunamadı | Olympos" aciklama="Aradığınız sayfa taşınmış ya da hiç olmamış olabilir." dizinDisi ayakCagri={false}>
+  <section class="kap yok"><p class="dort" aria-hidden="true">404</p><h1>Bu sayfa yok.</h1><p>Adres değişmiş ya da yanlış yazılmış olabilir. Buradan devam edin.</p>
+    <div class="git"><a class="dugme ana" href="/">Ana sayfa</a><a class="metinbag" href="/kas-gruplari/">Kas grupları <Ikon ad="ok" boy={20} /></a><a class="metinbag" href="/araclar/">Araçlar <Ikon ad="ok" boy={20} /></a><a class="metinbag" href="/blog/">Blog <Ikon ad="ok" boy={20} /></a></div></section>
+</Taban>
+<style>
+  .yok { min-height: 78svh; display: grid; align-content: center; padding-block: 8rem 5rem; }
+  .dort { font-size: clamp(6rem, 30vw, 26rem); font-weight: 900; font-stretch: 125%; line-height: .8; letter-spacing: -.05em; color: transparent; background: linear-gradient(180deg, var(--altin-acik), rgb(199 154 0 / .12)); background-clip: text; -webkit-background-clip: text; margin-left: -.04em; }
+  @media (max-width: 900px) { .dort { font-size: 34vw; font-stretch: 112%; } .yok { min-height: 66svh; } }
+  h1 { font-size: clamp(2.2rem, 5vw, 4rem); margin: 2rem 0 .8rem; } .git { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 2rem; }
+</style>

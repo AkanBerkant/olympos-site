@@ -1,0 +1,51 @@
+---
+import Arac from '../araclar/Sonraki.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Progressive overload, kaslarınıza verdiğiniz işi zamanla artırmaktır. Kiloyu da tekrarı da artırabilirsiniz, 8 haftalık çalışmada ikisi de benzer sonuç verdi. ACSM hedef tekrarı bir iki tekrar aştığınızda kiloyu yüzde 2-10 artırmayı öneriyor.';
+export const bakilan = 'Ne kontrol edildi: Plotkin ve ark. 2022 deneyi, ACSM 2009 ve 2026 kılavuzları. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Nedir?'], ['yollar', 'Artırmanın yolları'], ['arac', 'Sonraki kilo'], ['kilo-tekrar', 'Kilo mu, tekrar mı?'], ['adimlar', 'Adım adım'], ['takilma', 'Takıldığınızda'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['plotkin', 'acsm09', 'acsm26'];
+export const ilgili = ['bench-press-kac-kilo-ile-baslanmali', 'set-arasi-dinlenme-suresi'];
+export const sorular = [
+  { s: 'Her antrenmanda kilo artırmalı mıyım?', c: 'Hayır. Yeni başlayanlarda ilk haftalarda sık artar, sonra yavaşlar. Aynı kiloda bir tekrar fazla yapmak da ilerlemedir.' },
+  { s: 'Progressive overload yalnız kas büyütmek için mi?', c: 'Hayır. Güç, dayanıklılık ve koşu gibi hedeflerde de aynı ilke geçerlidir, artan şey değişir: kilo, tekrar, süre ya da mesafe.' },
+  { s: 'Kilo artınca tekrarım düşüyor, sorun mu?', c: 'Beklenen budur. 12 tekrardan 8 tekrara inmeniz aralığın içinde kaldığınızı gösterir. Birkaç hafta içinde yeniden 12 tekrara yaklaşırsınız.' },
+  { s: 'Evde ağırlık olmadan yapılabilir mi?', c: 'Evet. Tekrarı artırın, hareketi yavaşlatın ya da zorlaştırın. Dizüstü şınavdan normal şınava geçmek de yük artışıdır.' },
+];
+---
+<p id="cevap">Progressive overload, Türkçesiyle kademeli yük artışı, kaslara verdiğiniz işi zamanla büyütmektir. Vücut alıştığı yüke yeni bir cevap vermez, bu yüzden geçen ay sizi zorlayan set bu ay aynı etkiyi yapmaz. İlerlemek için kiloyu, tekrarı ya da haftalık set sayısını küçük adımlarla artırırsınız. Bunun için de bir önceki antrenmanda ne yaptığınızı bilmeniz gerekir.</p>
+<h2 id="yollar">Yükü artırmanın yolları</h2>
+<p>Kilo en görünür yol, ama tek yol değil. Aşağıdaki tablo hangisini ne zaman kullanacağınızı özetler.</p>
+<div class="tablo"><table class="yigin"><caption>Kademeli artışın dört yolu</caption><thead><tr><th>Yol</th><th>Örnek</th><th>Ne zaman?</th></tr></thead><tbody>
+  <tr><th>Tekrar</th><td data-ad="Örnek">60 kg × 8, sonra 60 kg × 9</td><td data-ad="Ne zaman">Aralığın içindeyken</td></tr>
+  <tr><th>Kilo</th><td data-ad="Örnek">60 kg × 12, sonra 62,5 kg × 8</td><td data-ad="Ne zaman">Aralığın üstüne çıkınca</td></tr>
+  <tr><th>Set</th><td data-ad="Örnek">Haftada 8 set, sonra 10 set</td><td data-ad="Ne zaman">Haftalık setiniz 10'un altındaysa</td></tr>
+  <tr><th>Hareket boyu</th><td data-ad="Örnek">Yarım squat, sonra tam squat</td><td data-ad="Ne zaman">Teknik izin verince</td></tr>
+</tbody></table></div>
+<Cubuk baslik="Aynı antrenman, 2,5 kg artışla sekiz hafta" enust={75} l={[60, 60, 62.5, 62.5, 65, 65, 67.5, 70].map((v, i) => ({ ad: `${i + 1}. hafta`, v, vurgu: i === 7, y: v.toLocaleString('tr-TR') + ' kg' }))} kaynak="Örnek bir ilerleme. Gerçek hayatta artış bu kadar düzenli olmaz, bazı haftalar aynı kiloda kalırsınız." />
+<Arac />
+<h2 id="kilo-tekrar">Kilo mu, tekrar mı artırılmalı?</h2>
+<p>Plotkin ve arkadaşları en az bir yıldır bacak çalışan 43 kişiyi iki gruba ayırdı. Bir grup tekrarı sabit tutup kiloyu, öteki kiloyu sabit tutup tekrarı artırdı. Sekiz hafta sonunda kas kalınlığında gruplar arasında çoğu ölçümde 1 milimetreden az fark vardı.</p>
+<p>Ayrıntıda iki küçük eğilim göründü: ön bacağın bir bölümünde tekrar artıranlar, tek tekrar gücünde kilo artıranlar biraz öndeydi. Yazarlar bu farkların pratik öneminin tartışmalı olduğunu yazıyor. Kısa vadede iki yol da çalışıyor.</p>
+<blockquote class="alinti">Belirli bir tekrar aralığında çalışırken, hedefin bir iki tekrar üstüne çıkabildiğinizde yükü yüzde 2-10 artırın.<cite>ACSM 2009 kılavuzunun önerisi, çeviri bize ait</cite></blockquote>
+<h2 id="adimlar">Adım adım nasıl yapılır?</h2>
+<p>En kolay yöntem çift aşamalı ilerlemedir. Önce tekrarı, sonra kiloyu artırırsınız.</p>
+<ol>
+  <li>Her hareket için bir tekrar aralığı seçin, örneğin 8-12.</li>
+  <li>Aralığın altında temiz yapabildiğiniz bir kiloyla başlayın. Bulmakta zorlanıyorsanız <a href="/blog/bench-press-kac-kilo-ile-baslanmali/">başlangıç kilosu yazımıza</a> bakın.</li>
+  <li>Kiloyu değiştirmeden her antrenmanda bir tekrar eklemeye çalışın.</li>
+  <li>Bütün setlerde 12 tekrara ulaşınca kiloyu en küçük plakayla artırın.</li>
+  <li>Tekrarınız 8'e düşer, döngü yeniden başlar.</li>
+</ol>
+<p>Artışın yüzdesine dikkat edin. 100 kg squat için 2,5 kg yüzde 2,5 eder, 10 kg lateral raise için aynı 2,5 kg yüzde 25 eder ve ACSM aralığının çok üstündedir. Küçük kaslarda önce tekrarı artırmanın nedeni budur.</p>
+<h2 id="takilma">Takıldığınızda ne yapmalı?</h2>
+<p>Üç antrenman üst üste aynı yerde kaldıysanız kiloyu zorlamadan önce şunlara bakın:</p>
+<ul>
+  <li>Set arasında aynı süre dinleniyor musunuz?</li>
+  <li>O kasa haftada kaç set düşüyor? <a href="/araclar/haftalik-set-hesaplama/">Haftalık set hesaplayıcıyla</a> sayın.</li>
+  <li>Hareketin boyu kısaldı mı? Yarım tekrar ilerleme değildir.</li>
+  <li>Uykunuz ve yemeğiniz son iki haftada değişti mi?</li>
+</ul>
+<p>Hepsi yerindeyse kiloyu yüzde 5-10 düşürüp yeniden yükselmek işe yarayan bir yoldur. Bir hafta hafif çalışmak kaybetmek demek değildir.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Progressive overload'un zor tarafı kural değil, hafıza. Üç hafta önce üçüncü sette kaç tekrar yaptığınızı kimse aklında tutamaz. Deftere yazın, tabloya yazın, <a href="/antrenman-takibi/">antrenman takip uygulamasına</a> yazın; ama yazın. ACSM'nin 2026 kılavuzunun ilk mesajı da karmaşık planlar değil, düzenli ve giderek artan antrenman.</p>

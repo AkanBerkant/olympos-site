@@ -1,0 +1,20 @@
+---
+import Ozellik from '../layouts/Ozellik.astro';
+import g from '../assets/salon.jpg';
+import { SORULAR } from '../data/sorular.js';
+---
+<Ozellik ad="Salonlar için" baslik="Salonunuz haritada dursun." seo="Spor salonları için Olympos: sayfa ve üyeler"
+  aciklama="Spor salonunuz için Olympos sayfası açın: haritada konum, 10 fotoğrafa kadar galeri, iletişim bilgileri ve üyelerinize doğrudan program gönderme."
+  giris="Salon hesabı açtığınızda Delphi'nin salonlar listesinde ve haritada yer alırsınız. Üyeleriniz sizi Salonum Yap düğmesiyle seçer."
+  gorsel={g} gorselAlt="Mermer sütunların arasında kurulmuş spor salonu" gorselYer="50% 60%"
+  satirlar={[
+    { b: 'Kendi sayfanız', m: ['Salon sayfası bilgi, aktiviteler, programlar ve resimler bölümlerinden oluşur. Logonuzu, adresinizi ve iletişim bilgilerinizi siz girer, istediğiniz zaman değiştirirsiniz.'], l: ['Haritada konum', 'En fazla 10 fotoğraf', 'Salon türü ve iletişim bilgileri', 'Salonun hazırladığı programlar'] },
+    { b: 'Üyenize program gönderin', m: ['Sizi salonu olarak seçen üyeler listenizde görünür. Hazırladığınız programı üyenize bir notla birlikte gönderirsiniz; üye programı kendi antrenman bölümünde açar.'] },
+  ]}
+  maddeler={{ b: 'Nasıl başlanır?', l: [
+    ['salon', 'Hesap türünü seçin', 'Kayıt ekranında Spor Salonu seçin ve salon bilgilerinizi girin.'],
+    ['goz', 'Fotoğraflarınızı koyun', 'Ağırlık alanı, kardiyo bölümü, soyunma odası. Üye gelmeden önce buna bakar.'],
+    ['kisi', 'Üyelerinizi çağırın', 'Üyeleriniz salon sayfanızda Salonum Yap düğmesine basınca listenize eklenir.'],
+  ] }}
+  sorular={[SORULAR.find((s) => s.s.startsWith('Spor salonumu')), { s: 'Üyelik ödemesi uygulamadan alınır mı?', c: 'Hayır. Olympos salon üyelik ödemesi almaz, bu işlemi salonunuzda siz yürütürsünüz.' }]}
+  baglar={[{ ad: 'Antrenörler için', yol: '/antrenorler-icin/', not: 'Bireysel çalışan antrenörler' }, { ad: 'Programlar ve egzersizler', yol: '/programlar/', not: 'Üyenizin gördüğü taraf' }]} />

@@ -1,0 +1,14 @@
+---
+// İlgili sayfalara giden sade liste.
+import Ikon from './Ikon.astro';
+const { baslik, l } = Astro.props;
+---
+<nav class="baglar" aria-label={baslik}><h2>{baslik}</h2><ul>{l.map((x) => <li><a href={x.yol}><span><b>{x.ad}</b>{x.not}</span><Ikon ad="ok" boy={22} /></a></li>)}</ul></nav>
+<style>
+  h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  ul { margin-top: 1.6rem; border-top: 1px solid var(--cizgi); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); column-gap: 3rem; }
+  a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 5rem; padding: 1rem 0; border-bottom: 1px solid var(--cizgi); text-decoration: none; color: var(--soluk); line-height: 1.45; height: 100%; }
+  b { display: block; color: var(--murekkep); font-size: 1.15rem; font-weight: 680; font-stretch: 106%; }
+  a :global(svg) { flex: none; color: var(--altin); transition: translate .4s var(--yay); }
+  a:hover :global(svg) { translate: 6px 0; }
+</style>

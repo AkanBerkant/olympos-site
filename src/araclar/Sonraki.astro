@@ -1,0 +1,28 @@
+---
+---
+<div class="arac" id="arac" data-sonraki>
+  <h2>Bir sonraki antrenmanda kaç kilo?</h2>
+  <p>Son setinizi ve hedef tekrar aralığınızı yazın.</p>
+  <div class="alanlar dort">
+    <div class="alan"><label for="so-k">Kilo (kg)</label><input id="so-k" type="number" inputmode="decimal" min="1" max="500" step="0.5" value="60" /></div>
+    <div class="alan"><label for="so-t">Yaptığınız tekrar</label><input id="so-t" type="number" inputmode="numeric" min="1" max="30" value="12" /></div>
+    <div class="alan"><label for="so-h">Hedef aralık</label><select id="so-h"><option value="5-8">5-8 tekrar</option><option value="8-12" selected>8-12 tekrar</option><option value="12-15">12-15 tekrar</option></select></div>
+    <div class="alan"><label for="so-b">En küçük artış</label><select id="so-b"><option value="1">1 kg</option><option value="2">2 kg</option><option value="2.5" selected>2,5 kg</option><option value="5">5 kg</option></select></div>
+  </div>
+  <div class="sonuc" aria-live="polite"><span class="buyuk" data-s></span><p data-n></p></div>
+</div>
+<style>.dort { grid-template-columns: 1fr 1fr; }</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sonraki]').forEach((k) => {
+    const q = (s: string) => k.querySelector<HTMLInputElement>(s)!; const f = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+    const c = () => {
+      const w = parseFloat(q('#so-k').value), t = parseInt(q('#so-t').value), [a, u] = q('#so-h').value.split('-').map(Number), b = Number(q('#so-b').value); let s = '', n = '';
+      if (!(w > 0 && w <= 500) || !(t > 0 && t <= 30)) { s = '?'; n = 'Kilo ve tekrarı yazın.'; }
+      else if (t >= u) { const y = Math.max(b, Math.round(w * .05 / b) * b); const kucuk = y / w > .1; s = `${f(w + y)} kg × ${a}`; n = kucuk ? `Aralığın üstüne çıktınız. En küçük artış bile bu kilonun yüzde ${Math.round(y / w * 100)}'i ediyor, ACSM'nin yüzde 2-10 aralığından büyük. Kilo artırmadan önce ${u + 2} tekrara çıkmayı deneyin.` : `Aralığın üst sınırına ulaştınız. Kiloyu ${f(y)} kg artırın (yüzde ${f(Math.round(y / w * 1000) / 10)}), tekrar ${a} civarına düşebilir.`; }
+      else if (t >= a) { s = `${f(w)} kg × ${t + 1}`; n = `Kiloyu koruyun, bir tekrar ekleyin. ${u} tekrara ulaşınca kiloyu artırın.`; }
+      else { s = `${f(Math.max(b, Math.round(w * .95 / b) * b))} kg × ${a}`; n = 'Tekrar aralığın altında kaldı. Bir adım hafifletip aralığa dönün.'; }
+      k.querySelector('[data-s]')!.textContent = s; k.querySelector('[data-n]')!.textContent = n;
+    };
+    k.addEventListener('input', c); c();
+  });
+</script>

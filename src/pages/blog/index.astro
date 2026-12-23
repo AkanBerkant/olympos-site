@@ -1,0 +1,21 @@
+---
+import Taban from '../../layouts/Taban.astro';
+import Iz from '../../components/Iz.astro';
+import YaziKart from '../../components/YaziKart.astro';
+import { YAZILAR } from '../../data/yazilar.js';
+const iz = [{ ad: 'Blog' }];
+const sema = { '@type': 'Blog', name: 'Olympos blog', url: new URL('/blog/', Astro.site).href, inLanguage: 'tr', blogPost: YAZILAR.map((y) => ({ '@type': 'BlogPosting', headline: y.baslik, url: new URL(`/blog/${y.slug}/`, Astro.site).href, datePublished: y.tarih })) };
+---
+<Taban baslik="Blog: kaynaklı antrenman yazıları | Olympos" aciklama="Dinlenme süresi, progressive overload, haftalık gün sayısı, split ve başlangıç kilosu. Her yazıda araştırma kaynağı ve küçük bir hesap aracı var." iz={iz} semalar={[sema]}>
+  <header class="kap ust"><Iz iz={iz} /><h1>Blog</h1><p class="giris">Her yazı bir soruya cevap verir, cevabı ilk paragrafta yazar ve dayandığı araştırmayı gösterir. İçinde o soruya özel küçük bir araç bulursunuz.</p></header>
+  <div class="kap kartlar">{YAZILAR.map((y) => <YaziKart y={y} seviye="h2" />)}</div>
+</Taban>
+<style>
+  /* 6 sütun: 4+2, 3+3, 2+4. Aynı satırdaki görseller eşit yükseklikte. */
+  .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3.8rem 1.8rem; padding-bottom: var(--bolum); }
+  .kartlar > :global(*) { grid-column: span 3; }
+  .kartlar > :global(* .foto) { aspect-ratio: auto; height: clamp(15rem, 29vw, 27rem); }
+  .kartlar > :global(:is(:nth-child(6n + 1), :nth-child(6n + 6))) { grid-column: span 4; }
+  .kartlar > :global(:is(:nth-child(6n + 2), :nth-child(6n + 5))) { grid-column: span 2; }
+  @media (max-width: 760px) { .kartlar { grid-template-columns: 1fr; gap: 2.8rem; } .kartlar > :global(*) { grid-column: auto !important; } .kartlar > :global(* .foto) { height: auto; aspect-ratio: 16 / 10; } }
+</style>

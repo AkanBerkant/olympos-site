@@ -1,0 +1,30 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Iz from '../components/Iz.astro';
+import Ikon from '../components/Ikon.astro';
+import Bag from '../components/Bag.astro';
+import { SITE } from '../data/site.js';
+const iz = [{ ad: 'İletişim' }];
+const yol = [
+  { ikon: 'instagram', ad: 'Instagram', d: SITE.instagramAd, not: 'Soru, öneri ve hata bildirimi için mesaj atın.', url: SITE.instagram },
+  SITE.eposta && { ikon: 'mesaj', ad: 'E-posta', d: SITE.eposta, not: 'Hesap ve kişisel veri talepleri için.', url: `mailto:${SITE.eposta}` },
+  SITE.telefon && { ikon: 'mesaj', ad: 'Telefon', d: SITE.telefon, not: '', url: `tel:${SITE.telefon.replace(/\s/g, '')}` },
+].filter(Boolean);
+const kunye = [['Unvan', SITE.unvan], ['Adres', SITE.adres], ['Vergi', SITE.vergi]].filter((x) => x[1]);
+---
+<Taban baslik="İletişim | Olympos" aciklama="Olympos ekibine ulaşın. Uygulama soruları, hata bildirimi, antrenör ve salon hesapları için iletişim yolları." iz={iz} semalar={[{ '@type': 'ContactPage', name: 'İletişim', url: new URL('/iletisim/', Astro.site).href }]}>
+  <header class="kap ust"><Iz iz={iz} /><h1>İletişim</h1><p class="giris">Bir hata gördüyseniz telefon modelinizi ve hangi ekranda olduğunuzu da yazın, daha çabuk çözeriz.</p></header>
+  <div class="kap yollar">{yol.map((y) => <a href={y.url} target={y.url.startsWith('http') ? '_blank' : undefined} rel="noopener"><Ikon ad={y.ikon} boy={36} /><span><b>{y.ad}</b><strong>{y.d}</strong><em>{y.not}</em></span><Ikon ad="ok" boy={26} /></a>)}</div>
+  {kunye.length > 0 && <dl class="kap kunye">{kunye.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+  <div class="kap son"><Bag baslik="Yazmadan önce bakın" l={[{ ad: 'Sık sorulan sorular', yol: '/sss/', not: 'Kayıt, gizlilik, hesap türleri' }, { ad: 'Antrenörler için', yol: '/antrenorler-icin/', not: 'Profil nasıl açılır' }, { ad: 'Salonlar için', yol: '/salonlar-icin/', not: 'Haritada nasıl görünürsünüz' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/', not: 'Hangi verileri tutuyoruz' }]} /></div>
+</Taban>
+<style>
+  .yollar { display: grid; gap: 1rem; }
+  .yollar a { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; padding: clamp(1.5rem, 3vw, 2.4rem); border: 1px solid var(--cizgi); border-radius: 1.5rem; background: var(--kat1); text-decoration: none; transition: border-color .3s, background-color .3s; }
+  .yollar a:hover { border-color: rgb(253 198 0 / .6); background: var(--kat2); }
+  .yollar :global(svg) { color: var(--altin); }
+  span { display: grid; gap: .2rem; } b { font-weight: 600; color: var(--soluk); } strong { color: var(--murekkep); font-size: clamp(1.25rem, 3vw, 2.2rem); font-weight: 720; font-stretch: 106%; line-height: 1.2; overflow-wrap: anywhere; } em { font-style: normal; }
+  .kunye { margin-top: 3rem; } .kunye div { display: grid; grid-template-columns: 8rem 1fr; padding: .9rem 0; border-top: 1px solid var(--cizgi); } dt { color: var(--soluk); } dd { margin: 0; color: var(--murekkep); }
+  .son { padding-block: clamp(3.5rem, 7vw, 6rem) var(--bolum); }
+  @media (max-width: 560px) { .yollar a { grid-template-columns: auto 1fr; gap: 1.1rem; } .yollar a > :global(svg:last-child) { display: none; } }
+</style>

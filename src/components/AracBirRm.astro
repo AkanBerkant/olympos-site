@@ -1,0 +1,42 @@
+---
+const { baslik = '1RM hesaplayıcı', seviye = 'h2', kisa = false } = Astro.props;
+const B = seviye;
+const t = kisa ? [95, 90, 85, 80, 75, 70] : [95, 90, 85, 80, 75, 70, 65, 60];
+---
+<div class="arac birrm" data-birrm>
+  <B>{baslik}</B>
+  <p>Zorlanarak tamamladığınız bir seti yazın. En doğru tahmin 1 ile 10 tekrar arasında çıkar.</p>
+  <div class="alanlar">
+    <div class="alan"><label for="rm-kg">Kaldırdığınız kilo (kg)</label><input id="rm-kg" inputmode="decimal" type="number" min="1" max="600" step="0.5" value="80" /></div>
+    <div class="alan"><label for="rm-tk">Tekrar</label><input id="rm-tk" inputmode="numeric" type="number" min="1" max="12" step="1" value="6" /></div>
+  </div>
+  <div class="sonuc" aria-live="polite">
+    <span class="buyuk"><b data-s></b> <small>kg tahmini 1RM</small></span>
+    <p data-n></p>
+    <ul class="oran">{t.map((x) => <li data-o={x}><span>%{x}</span><i style={`--w:${x}%`}></i><b></b></li>)}</ul>
+  </div>
+</div>
+<style>
+  b { font-weight: inherit; }
+  .sonuc p { margin-top: .6rem; }
+  .oran { margin-top: 1.3rem; display: grid; gap: .5rem; }
+  .oran li { display: grid; grid-template-columns: 3.2rem 1fr 5.6rem; align-items: center; gap: .9rem; font-variant-numeric: tabular-nums; }
+  .oran i { height: .5rem; border-radius: 99px; background: linear-gradient(90deg, var(--altin-koyu), var(--altin)); width: var(--w); transform-origin: left; }
+  .oran b { text-align: right; color: var(--murekkep); font-weight: 650; }
+</style>
+<script>
+  const bicim = (n: number) => n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  document.querySelectorAll<HTMLElement>('[data-birrm]').forEach((k) => {
+    const [kg, tk] = k.querySelectorAll('input');
+    const hesap = () => {
+      const w = parseFloat(kg.value), r = Math.round(parseFloat(tk.value));
+      const s = k.querySelector('[data-s]')!, n = k.querySelector('[data-n]')!;
+      const uygun = w > 0 && w <= 600 && r >= 1 && r <= 12;
+      const e = r === 1 ? w : w * (1 + r / 30), b = r === 1 ? w : w / (1.0278 - 0.0278 * r), o = (e + b) / 2;
+      s.textContent = uygun ? bicim(o) : '?';
+      n.textContent = !uygun ? 'Kiloyu 1-600, tekrarı 1-12 arasında yazın.' : r === 1 ? 'Tek tekrar zaten sizin 1RM değerinizdir.' : `Epley formülü ${bicim(e)} kg, Brzycki formülü ${bicim(b)} kg veriyor. Yazan değer ikisinin ortalaması.`;
+      k.querySelectorAll<HTMLElement>('[data-o]').forEach((l) => { l.querySelector('b')!.textContent = uygun ? bicim(Math.round(o * Number(l.dataset.o) / 100 / 0.5) * 0.5) + ' kg' : '?'; });
+    };
+    k.addEventListener('input', hesap); hesap();
+  });
+</script>

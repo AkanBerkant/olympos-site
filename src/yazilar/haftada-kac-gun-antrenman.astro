@@ -1,0 +1,46 @@
+---
+import Arac from '../araclar/Gun.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Yeni başlıyorsanız haftada 2-3 gün, birkaç aydır düzenli çalışıyorsanız 3-4 gün yeterli. Asıl ölçü gün sayısı değil: her büyük kas grubu haftada en az iki kez çalışsın.';
+export const bakilan = 'Ne kontrol edildi: ACSM 2009, 2011 ve 2026 metinleri, CDC yetişkin önerisi, Schoenfeld ve ark. 2019 meta-analizi. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Kaç gün?'], ['arac', 'Plan önerisi'], ['sayilar', 'Sayılar nereden geliyor?'], ['siklik', 'Daha çok gün daha çok kas mı?'], ['secim', 'Gün sayınızı seçin'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['acsm09', 'acsm11', 'acsm26', 'acsm26d', 'cdc', 'siklik'];
+export const ilgili = ['split-mi-full-body-mi', 'kas-gruplari-kac-gun-dinlenmeli'];
+export const sorular = [
+  { s: 'Haftada 2 gün antrenman yeterli mi?', c: 'Evet. CDC de ACSM de alt sınırı haftada iki gün olarak veriyor. İki günde bütün büyük kasları çalıştırmanız gerekir, bu yüzden tüm vücut programı seçin.' },
+  { s: 'Her gün ağırlık çalışılır mı?', c: 'Farklı kasları çalıştırırsanız olabilir, ama kazanım gün sayısıyla değil haftalık setle artar. Dinlenme günü olmayan bir programı uzun süre sürdürmek zordur.' },
+  { s: 'Haftada bir gün hiç işe yaramaz mı?', c: 'Yarar. ACSM en büyük kazancın hiç çalışmamaktan herhangi bir düzene geçince geldiğini söylüyor. İkinci günü ekleyebildiğinizde ekleyin.' },
+  { s: 'Kardiyo bu günlere dahil mi?', c: 'Hayır. CDC ağırlık günlerine ek olarak haftada 150 dakika orta tempolu hareket öneriyor. Yürüyüş de buna sayılır.' },
+];
+---
+<p id="cevap">Haftada kaç gün antrenman yapmanız gerektiği deneyiminize bağlı. Yeni başlayanlar için 2-3 gün, yaklaşık altı aydır düzenli çalışanlar için 3-4 gün, yıllardır çalışanlar için 4-5 gün öneriliyor. Bu sayılar ACSM'nin kılavuzundan. Hangi sayıyı seçerseniz seçin, bacak, sırt, göğüs, omuz ve kol gibi her büyük kas grubuna haftada en az iki kez sıra gelmeli.</p>
+<div class="tablo"><table class="yigin"><caption>Deneyime göre haftalık ağırlık günü (ACSM 2009)</caption><thead><tr><th>Seviye</th><th>Gün</th><th>Uygun düzen</th></tr></thead><tbody>
+  <tr><th>Yeni başlayan</th><td data-ad="Gün">2-3</td><td data-ad="Düzen">Tüm vücut</td></tr>
+  <tr><th>Yaklaşık 6 ay düzenli</th><td data-ad="Gün">3-4</td><td data-ad="Düzen">Tüm vücut ya da üst ve alt</td></tr>
+  <tr><th>Yıllardır çalışan</th><td data-ad="Gün">4-5</td><td data-ad="Düzen">Üst ve alt ya da itiş, çekiş, bacak</td></tr>
+</tbody></table></div>
+<Cubuk baslik="Haftada 10 set için seans başına düşen iş" enust={10} birim=" set" l={[{ ad: 'Haftada 1 kez', v: 10 }, { ad: 'Haftada 2 kez', v: 5, vurgu: true }, { ad: 'Haftada 3 kez', v: 3.3, y: '3-4 set' }]} kaynak="Bir kas grubu için basit bölme. İki kez çalışınca tek günde 10 set yapmanız gerekmez." />
+<Arac />
+<h2 id="sayilar">Bu sayılar nereden geliyor?</h2>
+<p>ACSM'nin 2009 metni gün sayısını deneyime göre ayırıyor. 2011'deki genel sağlık metni daha yalın: her büyük kas grubunu haftada 2-3 gün çalıştırın. CDC'nin yetişkinler sayfası da haftada 2 gün kas güçlendirme öneriyor ve bacak, kalça, sırt, karın, göğüs, omuz ve kolları tek tek sayıyor.</p>
+<p>ACSM 2026'da kılavuzunu yeniledi. 137 derlemeyi tarayan yeni metinde haftada en az iki seans, güç kazanımını artıran etkenler arasında. Kurumun duyurusundaki ana mesaj ise şu: bütün büyük kasları haftada en az iki kez çalıştırmak, kusursuz program aramaktan çok daha önemli.</p>
+<blockquote class="alinti">En iyi program, gerçekten sürdürebildiğiniz programdır.<cite>Stuart M. Phillips, ACSM 2026 duyurusu, çeviri bize ait</cite></blockquote>
+<h2 id="siklik">Daha çok gün, daha çok kas demek mi?</h2>
+<p>Tek başına hayır. Schoenfeld, Grgic ve Krieger 25 çalışmayı inceledi. Haftalık toplam set eşit olduğunda kası haftada bir ya da üç kez çalıştırmak arasında anlamlı fark çıkmadı. Set eşitlenmeyen çalışmalarda sık çalışanlar öndeydi, çünkü toplamda daha çok set yapmışlardı.</p>
+<p>Burada kaynaklar görünürde ayrılıyor: ACSM ileri seviyeye 4-5 gün derken bu analiz sıklığın kendisini önemsiz buluyor. İkisi birlikte okununca anlam oturuyor. Fazla gün, haftalık seti sığdırmak için gereken yerdir, kendisi bir kazanç değildir.</p>
+<h2 id="secim">Gün sayınızı nasıl seçersiniz?</h2>
+<p>Takviminizden başlayın, hedefinizden değil. Üç adım yeter:</p>
+<ol>
+  <li>Son dört haftaya bakın ve gerçekten kaç gün gidebildiğinizi sayın.</li>
+  <li>O sayıya uyan düzeni yukarıdaki araçtan seçin.</li>
+  <li>Her kas için haftalık seti <a href="/araclar/haftalik-set-hesaplama/">set hesaplayıcıda</a> toplayın, 10'un altında kalanlara set ekleyin.</li>
+</ol>
+<p>Şu işaretler gün sayınızın fazla geldiğini gösterir:</p>
+<ul>
+  <li>Isınma setlerinde bile önceki kilonuz ağır geliyor</li>
+  <li>Haftada bir günü sürekli atlıyorsunuz</li>
+  <li>Aynı kasta ağrı geçmeden sıra yine ona geliyor</li>
+</ul>
+<p>Bu durumda bir gün eksiltip setleri kalan günlere dağıtın. Toplam set aynı kalırsa kaybınız olmaz.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Dört gün planlayıp iki gün gitmek, iki gün planlayıp iki gün gitmekten kötüdür. Birincisinde kasların yarısı hiç çalışmaz. Kararsızsanız üç tam vücut günüyle başlayın; <a href="/programlar/">programlar bölümünde</a> evde ve salonda yapılabilecek düzenler var. Üç günü iki ay aksatmadan sürdürürseniz dördüncüyü o zaman ekleyin.</p>

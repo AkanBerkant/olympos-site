@@ -1,0 +1,29 @@
+---
+import Belge from '../layouts/Belge.astro';
+import { SITE } from '../data/site.js';
+const b = [['giris', 'Giriş'], ['veriler', 'Toplanan veriler'], ['amac', 'Kullanım amaçları'], ['paylasim', 'Paylaşım'], ['sure', 'Saklama süresi'], ['guvenlik', 'Güvenlik'], ['haklar', 'Haklarınız'], ['cerez', 'Çerezler ve analitik'], ['site', 'Bu web sitesi'], ['degisiklik', 'Değişiklikler']];
+---
+<Belge baslik="Gizlilik politikası" seo="Gizlilik politikası | Olympos" aciklama="Olympos uygulamasının ve bu web sitesinin hangi verileri işlediği, neden işlediği ve haklarınızı nasıl kullanacağınız." giris="İlk sekiz bölüm Olympos uygulaması, dokuzuncu bölüm bu web sitesi içindir." bolumler={b} guncel={SITE.guncelleme}>
+  <h2 id="giris">1. Giriş</h2>
+  <p>Bu metin, Olympos mobil uygulamasını kullananların kişisel verilerinin toplanması, işlenmesi, saklanması ve korunmasıyla ilgili esasları belirler.</p>
+  <h2 id="veriler">2. Toplanan veriler</h2>
+  <p>Uygulamayı kullanırken aşağıdaki kişisel veriler toplanabilir:</p>
+  <ul><li>Ad, soyad, e-posta adresi, profil fotoğrafı</li><li>Antrenman geçmişi, program ayrıntıları, kullanıcı tercihleri</li><li>Girdiğiniz vücut ölçümleri ve yüklediğiniz gelişim fotoğrafları</li><li>Satın alınan ürün bilgileri ve ödeme geçmişi (kart bilgileri hariç)</li><li>Cihaz bilgileri, IP adresi, işletim sistemi ve uygulama kullanım istatistikleri</li></ul>
+  <p>Ölçümlerinizi kimin göreceğini siz seçersiniz. Yeni ölçüm, siz değiştirmedikçe yalnız size görünür.</p>
+  <h2 id="amac">3. Verilerin kullanım amaçları</h2>
+  <ul><li>Antrenman programlarını sunmak ve uygulama deneyimini iyileştirmek</li><li>Sipariş süreçlerini yönetmek</li><li>Kullanıcı hesaplarını oluşturmak ve güvenliğini sağlamak</li><li>Destek taleplerini yanıtlamak</li><li>Yasal yükümlülükleri yerine getirmek</li></ul>
+  <h2 id="paylasim">4. Verilerin paylaşımı</h2>
+  <p>Kişisel veriler şu durumlar dışında üçüncü kişilerle paylaşılmaz: açık rızanızın bulunması, yasal zorunluluk ve hizmetin yürütülmesi için anlaşmalı iş ortakları (örneğin kargo ve ödeme altyapısı sağlayıcıları).</p>
+  <h2 id="sure">5. Veri saklama süresi</h2>
+  <p>Veriler, ilgili yasal sürelere ve uygulama amaçlarına uygun şekilde saklanır. Gerektiğinde anonim hâle getirilerek analiz için kullanılabilir.</p>
+  <h2 id="guvenlik">6. Güvenlik</h2>
+  <p>Kullanıcı verileri yetkisiz erişime karşı şifrelenmiş veri tabanlarında saklanır. Veri iletimi güvenli bağlantılar üzerinden yapılır.</p>
+  <h2 id="haklar">7. Haklarınız</h2>
+  <p>Kişisel verilerinize erişme, düzeltme, silme ve işlenmesine itiraz etme hakkınız vardır. Talebinizi {SITE.eposta ? <a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a> : <a href="/iletisim/">iletişim sayfasındaki</a>} {SITE.eposta ? 'adresine' : 'yoldan'} iletebilirsiniz.</p>
+  <h2 id="cerez">8. Çerezler ve analitik</h2>
+  <p>Uygulama içinde kullanımı analiz etmek amacıyla çerez benzeri teknolojiler kullanılabilir. Bu veriler kimlik bilgileriyle ilişkilendirilmez.</p>
+  <h2 id="site">9. Bu web sitesi</h2>
+  <p>Bu site çerez kullanmaz, ziyaretçi izleme kodu çalıştırmaz ve form içermez. Hesaplama araçlarına yazdığınız sayılar tarayıcınızda kalır. Sitenin barındırıldığı sunucu, güvenlik için IP adresi içeren erişim kaydı tutabilir. Instagram ya da yapay zekâ bağlantılarına tıkladığınızda o hizmetlerin kendi gizlilik koşulları geçerli olur.</p>
+  <h2 id="degisiklik">10. Değişiklikler</h2>
+  <p>Bu metin zaman zaman güncellenebilir. Güncel sürüm uygulamada ve bu sayfada yayımlanır.</p>
+</Belge>

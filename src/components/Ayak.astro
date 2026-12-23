@@ -1,0 +1,53 @@
+---
+import Yazi from './Yazi.astro';
+import Ikon from './Ikon.astro';
+import Indir from './Indir.astro';
+import { SITE, MENU } from '../data/site.js';
+import { ARACLAR } from '../data/araclar.js';
+import { YAZILAR } from '../data/yazilar.js';
+const { cagri } = Astro.props;
+const sutunlar = [
+  { ad: 'Uygulama', l: MENU.uygulama.concat({ ad: 'Sık sorulan sorular', yol: '/sss/' }) },
+  { ad: 'Kas grupları', l: [['Göğüs', 'gogus'], ['Sırt', 'sirt'], ['Omuz', 'omuz'], ['Pazu', 'pazu'], ['Karın', 'karin']].map(([ad, s]) => ({ ad: ad + ' egzersizleri', yol: `/kas-gruplari/${s}/` })).concat({ ad: 'Bütün kas grupları', yol: '/kas-gruplari/' }) },
+  { ad: 'Araçlar', l: ARACLAR.map((a) => ({ ad: a.ad, yol: `/araclar/${a.slug}/` })).concat({ ad: 'Bütün araçlar', yol: '/araclar/' }) },
+  { ad: 'Blog', l: YAZILAR.map((y) => ({ ad: y.kisa, yol: `/blog/${y.slug}/` })) },
+  { ad: 'Olympos', l: [{ ad: 'Hakkımızda', yol: '/hakkinda/' }, { ad: 'İletişim', yol: '/iletisim/' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/' }, { ad: 'Kullanım şartları', yol: '/kullanim-sartlari/' }, { ad: 'Yayın ilkeleri', yol: '/yayin-ilkeleri/' }] },
+];
+const kunye = [SITE.unvan, SITE.adres, SITE.telefon, SITE.eposta, SITE.vergi].filter(Boolean);
+---
+<footer class="ayak">
+  {cagri && <div class="kap cagri">
+    <h2 class="genis">Bir sonraki seti<br />boşa yazmayın.</h2>
+    <div class="yan"><p>{SITE.appStore ? 'Olympos App Store\'da. İndirin, ilk antrenmanınızı bugün kaydedin.' : 'Olympos yakında App Store\'da. Yayın haberini Instagram hesabımızdan alın.'}</p><Indir /></div>
+  </div>}
+  <nav class="kap sutunlar" aria-label="Alt menü">
+    {sutunlar.map((s) => <div><h2>{s.ad}</h2><ul>{s.l.map((x) => <li><a href={x.yol}>{x.ad}</a></li>)}</ul></div>)}
+  </nav>
+  <div class="devyazi" data-mesale aria-hidden="true"><Yazi /></div>
+  <div class="kap alt">
+    <p>© 2026 {SITE.unvan || SITE.ad}</p>
+    {kunye.length > 0 && <p class="kunye">{kunye.join(' · ')}</p>}
+    <a href={SITE.instagram} target="_blank" rel="noopener"><Ikon ad="instagram" boy={20} />{SITE.instagramAd}</a>
+  </div>
+</footer>
+<style>
+  .ayak { position: relative; border-top: 1px solid var(--cizgi); background: linear-gradient(var(--kat1), var(--zemin) 45%); overflow: clip; }
+  .cagri { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem 4rem; align-items: end; padding-block: clamp(4.5rem, 9vw, 8.5rem) clamp(3.5rem, 6vw, 6rem); }
+  .cagri h2 { font-size: clamp(2.3rem, 5.4vw, 5rem); white-space: nowrap; }
+  .yan p { margin-bottom: 1.6rem; max-width: 27rem; font-size: 1.12rem; }
+  .sutunlar { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 2.5rem 2rem; padding-block: clamp(2.8rem, 5vw, 4.5rem); border-top: 1px solid var(--cizgi); }
+  .sutunlar h2 { font-size: 1.02rem; font-weight: 700; font-stretch: 106%; margin-bottom: .9rem; letter-spacing: 0; }
+  .sutunlar a { display: inline-block; padding: .34rem 0; text-decoration: none; font-size: 1rem; line-height: 1.45; color: var(--orta); transition: color .25s; }
+  .sutunlar a:hover { color: var(--altin); }
+  .devyazi { --x: 50%; --y: 30%; --g: 0; width: min(100% - 2 * var(--kenar), 110rem); margin: 1rem auto 0; position: relative; color: #171920; }
+  .devyazi :global(svg) { width: 100%; height: auto; }
+  .devyazi::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle 24rem at var(--x) var(--y), var(--altin-acik), rgb(253 198 0 / .55) 35%, transparent 72%); mask: url(/doku/yazi.svg) 0 0 / 100% 100% no-repeat; -webkit-mask: url(/doku/yazi.svg) 0 0 / 100% 100% no-repeat; opacity: var(--g); transition: opacity .6s; pointer-events: none; }
+  @media (hover: none) { .devyazi::after { background: radial-gradient(circle max(24rem, 82vw) at var(--x) var(--y), var(--altin-acik), rgb(253 198 0 / .55) 35%, transparent 100%); } }
+  .alt { display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; align-items: center; padding-block: 1.8rem 2rem; font-size: .96rem; color: var(--soluk); }
+  .alt a { display: inline-flex; gap: .5rem; align-items: center; text-decoration: none; min-height: 2.75rem; }
+  .alt a:hover { color: var(--altin); }
+  .kunye { flex-basis: 100%; order: 3; }
+  @media (max-width: 1000px) { .cagri { grid-template-columns: 1fr; } .sutunlar { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 641px) and (max-width: 1000px) { .sutunlar > div:last-child { grid-column: span 2; } .sutunlar > div:last-child ul { columns: 2; column-gap: 2rem; } }
+  @media (max-width: 640px) { .sutunlar { grid-template-columns: 1fr 1fr; gap: 2.2rem 1.4rem; } .sutunlar > div:last-child { grid-column: 1 / -1; } .sutunlar > div:last-child ul { columns: 2; column-gap: 1.4rem; } .sutunlar a { padding: .45rem 0; } .cagri h2 { font-size: clamp(2rem, 9.4vw, 3.4rem); } }
+</style>

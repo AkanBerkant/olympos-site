@@ -1,0 +1,25 @@
+---
+---
+<div class="arac" id="arac" data-sure>
+  <h2>Kaç saniye dinlenmelisiniz?</h2>
+  <p>İki seçim yapın, başlangıç süreniz çıksın.</p>
+  <div class="alanlar">
+    <div class="alan"><span class="ad">Hedefiniz</span><div class="secim" role="radiogroup" aria-label="Hedef"><label><input type="radio" name="su-h" value="kas" checked /><span>Kas</span></label><label><input type="radio" name="su-h" value="guc" /><span>Güç</span></label><label><input type="radio" name="su-h" value="day" /><span>Dayanıklılık</span></label></div></div>
+    <div class="alan"><span class="ad">Hareket</span><div class="secim" role="radiogroup" aria-label="Hareket"><label><input type="radio" name="su-t" value="cok" checked /><span>Squat, bench, row</span></label><label><input type="radio" name="su-t" value="tek" /><span>Curl, fly, extension</span></label></div></div>
+  </div>
+  <div class="sonuc" aria-live="polite"><span class="buyuk" data-s></span><p data-n></p></div>
+</div>
+<script>
+  const T: Record<string, [string, string]> = {
+    'kas-cok': ['2 dakika', 'ACSM aralığının üst ucu. Çok eklemli harekette tekrarların düşmemesi için yer bırakır.'],
+    'kas-tek': ['90 saniye', '60 saniyenin üstünde kalır. Araştırmada 90 saniyeden sonrası belirgin ek yarar göstermedi.'],
+    'guc-cok': ['3-5 dakika', 'ACSM 2009 kılavuzunun 1-6 tekrarlık ağır setler için verdiği aralık.'],
+    'guc-tek': ['2-3 dakika', 'Ağırlık daha küçük olduğu için alt sınırdan başlayın, tekrarınız düşerse uzatın.'],
+    'day-cok': ['60-90 saniye', 'ACSM 15 tekrar üstü hafif setlerde 90 saniyenin altını öneriyor.'],
+    'day-tek': ['45-60 saniye', 'Hafif yük ve küçük kas. Nefesiniz oturunca devam edin.'],
+  };
+  document.querySelectorAll<HTMLElement>('[data-sure]').forEach((k) => {
+    const c = () => { const [s, n] = T[[...k.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value).join('-')]; k.querySelector('[data-s]')!.textContent = s; k.querySelector('[data-n]')!.textContent = n; };
+    k.addEventListener('change', c); c();
+  });
+</script>

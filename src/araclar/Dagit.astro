@@ -1,0 +1,32 @@
+---
+---
+<div class="arac" id="arac" data-dagit>
+  <h2>Haftalık seti günlere bölün</h2>
+  <p>Bir kas grubu için hedeflediğiniz seti yazın. Her düzende seans başına kaç set düştüğünü görün.</p>
+  <div class="alanlar"><div class="alan"><label for="da-s">Haftalık set</label><input id="da-s" type="number" inputmode="numeric" min="2" max="30" value="12" /></div></div>
+  <div class="sonuc" aria-live="polite"><ul data-l></ul><p data-n></p></div>
+</div>
+<style>
+  ul { display: grid; gap: 1rem; }
+  ul :global(li) { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .4rem 1.2rem; align-items: center; }
+  ul :global(b) { color: var(--murekkep); font-weight: 640; }
+  ul :global(small) { display: block; font-weight: 400; color: var(--soluk); font-size: .95rem; }
+  ul :global(span) { display: flex; gap: .4rem; }
+  ul :global(i) { flex: 1; font-style: normal; display: grid; place-items: center; height: 2.8rem; border-radius: .7rem; background: var(--altin); color: var(--altin-ustu); font-weight: 750; font-variant-numeric: tabular-nums; }
+  ul :global(i.cok) { background: var(--kat3); color: var(--altin-acik); box-shadow: inset 0 0 0 1px var(--altin); }
+  .sonuc p { margin-top: 1.3rem; }
+  @media (max-width: 560px) { ul :global(li) { grid-template-columns: 1fr; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dagit]').forEach((k) => {
+    const i = k.querySelector('input')!;
+    const c = () => {
+      const s = Math.round(Number(i.value)), l = k.querySelector('[data-l]')!, n = k.querySelector('[data-n]')!;
+      if (!(s >= 2 && s <= 30)) { l.innerHTML = ''; n.textContent = 'Haftalık seti 2 ile 30 arasında yazın.'; return; }
+      const bol = (g: number) => Array.from({ length: g }, (_, x) => Math.floor(s / g) + (x < s % g ? 1 : 0));
+      l.innerHTML = [['Bölgesel', 'haftada 1 kez', 1], ['Üst ve alt', 'haftada 2 kez', 2], ['Tüm vücut', 'haftada 3 kez', 3]].map(([a, b, g]) => `<li><b>${a}<small>${b}</small></b><span>${bol(g as number).map((x) => `<i class="${x > 10 ? 'cok' : ''}">${x}</i>`).join('')}</span></li>`).join('');
+      n.textContent = s > 10 ? 'Tek günde 10 setin üstü (çerçeveli kutu) uzun bir seans demektir. İkiye bölmek son setlerin kalitesini korur.' : 'Bu set sayısı üç düzene de rahat sığar. Gün sayınıza göre seçin.';
+    };
+    i.addEventListener('input', c); c();
+  });
+</script>

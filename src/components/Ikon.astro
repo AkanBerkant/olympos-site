@@ -1,0 +1,33 @@
+---
+const { ad, boy = 22 } = Astro.props;
+const Y = {
+  ok: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  asagi: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  acilir: '<path d="m6 9 6 6 6-6"/>',
+  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',
+  saat: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5M12 2.5v3"/>',
+  kilitekran: '<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M9.5 9.5h5M9.5 12.5h3"/>',
+  cevrimdisi: '<path d="M7 18.5h9.5a4 4 0 0 0 1.6-7.7M15.9 7.4A6 6 0 0 0 6.6 11 3.9 3.9 0 0 0 5 18M3.5 3.5l17 17"/>',
+  not: '<path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.5L12 16.5l-6.5 4V5A1.5 1.5 0 0 1 7 3.5z"/>',
+  takvim: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/>',
+  kupa: '<path d="M8 3.5h8v5.5a4 4 0 0 1-8 0zM8 5H4.5v1.5A3.5 3.5 0 0 0 8 10M16 5h3.5v1.5A3.5 3.5 0 0 1 16 10M12 13v4M8.5 20.5h7M9.5 17h5v3.5h-5z"/>',
+  grafik: '<path d="M4 4v16h16M8 15v-3M12 15V8M16 15v-5"/>',
+  zirve: '<path d="M2.5 19.5 9.5 6l3.6 6.6L15.5 9l6 10.5zM7.3 10.3l2.2 1.6 1.8-1.4"/>',
+  plaka: '<path d="M2 12h3M19 12h3M8.5 12h7"/><rect x="5" y="5.5" width="3.5" height="13" rx="1.2"/><rect x="15.5" y="5.5" width="3.5" height="13" rx="1.2"/>',
+  goz: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  liste: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  kisi: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>',
+  salon: '<path d="M3.5 20.5h17M5 20.5V9l7-5 7 5v11.5M9 20.5v-7M12 20.5v-7M15 20.5v-7"/>',
+  mesaj: '<path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/>',
+  menu: '<path d="M4 8h16M4 16h16"/>',
+  kapat: '<path d="M6 6l12 12M18 6 6 18"/>',
+  arti: '<path d="M12 5v14M5 12h14"/>',
+  eksi: '<path d="M5 12h14"/>',
+  onay: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  soru: '<path d="M4.5 12a7.5 7.5 0 1 1 3.2 6.1L4.5 19l1-3A7.4 7.4 0 0 1 4.5 12z"/><path d="M12 8.5v3.5M12 15v.01"/>',
+  dis: '<path d="M8 6h10v10M18 6 6 18"/>',
+  yildirim: '<path d="M13.5 2.5 5 13.5h6L10 21.5l9-11.5h-6z"/>',
+  geri: '<path d="M4 5v5h5M4.7 10A8 8 0 1 1 4 13"/>',
+};
+---
+<svg width={boy} height={boy} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={Y[ad]} />

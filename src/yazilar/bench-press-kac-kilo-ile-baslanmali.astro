@@ -1,0 +1,52 @@
+---
+import Arac from '../araclar/Baslangic.astro';
+import Plaka from '../components/AracPlaka.astro';
+import Cubuk from '../components/Cubuk.astro';
+export const kisaca = 'Boş barla (20 kg) başlayın. 10 tekrarı rahat yaptıkça 5 kg ekleyin; 8-12 tekrarı zorlanarak ama temiz yaptığınız kilo başlangıcınızdır. Boş bar ağırsa dambılla ya da şınavla başlamak doğru karardır.';
+export const bakilan = 'Ne kontrol edildi: ACSM 2009 ve 2026 kılavuzları, IPF 2026 teknik kuralları, Reynolds ve ark. 2006. 23 Aralık 2026 tarihinde okundu.';
+export const bolumler = [['cevap', 'Kaç kilo?'], ['arac', 'Kilonuzu bulun'], ['neden', 'Neden 8-12 tekrar?'], ['adimlar', 'İlk gün adım adım'], ['plaka', 'Plakaları dizin'], ['hatalar', 'Sık yapılan hatalar'], ['gorus', 'Bizim görüşümüz'], ['sorular', 'Sorular']];
+export const kaynaklar = ['acsm09', 'acsm26', 'ipf', 'reynolds'];
+export const ilgili = ['progressive-overload-nedir', 'set-arasi-dinlenme-suresi'];
+export const sorular = [
+  { s: 'Bench press barı kaç kilo?', c: 'Olimpik bar 20 kg. Bazı salonlarda 15 ve 10 kg barlar da bulunur, ucundaki yazıyı okuyun ya da görevliye sorun.' },
+  { s: 'Kadınlar bench press\'e kaç kilo ile başlamalı?', c: 'Yöntem aynıdır: 8-12 tekrarı temiz yaptığınız kilo. Boş bar ağır gelirse 10 ya da 15 kg bar veya dambıl kullanın. Başlangıç gücü kişiden kişiye çok değiştiği için tek bir sayı vermek yanıltır.' },
+  { s: 'Vücut ağırlığıma göre kaç kilo basmalıyım?', c: 'Bu yazıdaki kılavuzlar vücut ağırlığına göre bir oran vermiyor, yapabildiğiniz tekrara göre kilo seçiyor. İlerlerken en iyi ölçü kendi önceki kilonuzdur.' },
+  { s: 'Ne zaman kilo artırmalıyım?', c: 'Bütün setlerde 12 tekrara ulaştığınızda. Toplamda 2,5 kg, yani iki uca birer 1,25 kg plaka yeterli bir artıştır.' },
+];
+---
+<p id="cevap">Bench press'e boş barla başlanır. Olimpik bar 20 kg'dır ve yeni başlayan pek çok kişi için ilk çalışma ağırlığı da budur. 10 tekrarı rahat yaptıysanız 5 kg ekleyip iki dakika sonra yeniden deneyin. 8 ile 12 tekrar arasında zorlandığınız, ama barı titretmeden ve kalçanızı kaldırmadan bitirdiğiniz kilo sizin başlangıç kilonuzdur.</p>
+<div class="tablo"><table class="yigin"><caption>Boş barla 10 tekrardan sonra ne yapmalı?</caption><thead><tr><th>Ne oldu?</th><th>Sonraki adım</th><th>Örnek</th></tr></thead><tbody>
+  <tr><th>Çok kolaydı</th><td data-ad="Adım">5 kg ekleyin</td><td data-ad="Örnek">20 kg, sonra 25 kg</td></tr>
+  <tr><th>Zorladı, temizdi</th><td data-ad="Adım">Burada kalın</td><td data-ad="Örnek">3 set × 10 tekrar</td></tr>
+  <tr><th>8 tekrara ulaşamadınız</th><td data-ad="Adım">Bir adım geri dönün</td><td data-ad="Örnek">10-15 kg bar ya da dambıl</td></tr>
+</tbody></table></div>
+<Cubuk baslik="Bir uca takılan plaka, toplamı ikiye katlayarak artırır" enust={60} l={[{ ad: 'Boş bar', v: 20, y: '20 kg' }, { ad: '2,5 kg plaka', v: 25, y: '25 kg' }, { ad: '5 kg plaka', v: 30, y: '30 kg' }, { ad: '10 kg plaka', v: 40, vurgu: true, y: '40 kg' }, { ad: '15 kg plaka', v: 50, y: '50 kg' }]} kaynak="20 kg bar, iki uca da aynı plaka takılı. IPF 2026 kurallarındaki bar ve plaka ölçüleri." />
+<Arac />
+<h2 id="neden">Neden 8-12 tekrar?</h2>
+<p>ACSM yeni başlayanlara 8-12 tekrar yapabilecekleri yükü öneriyor. Bu aralık iki işi birden görür: ağırlık tekniği bozacak kadar yüksek olmaz, sizi zorlamayacak kadar düşük de kalmaz. İlk günden tek tekrar denemek ise ne kadar güçlü olduğunuzu değil, hareketi ne kadar bildiğinizi ölçer.</p>
+<p>Tek tekrar değerinizi merak ediyorsanız denemeniz gerekmez. Reynolds ve arkadaşlarının 70 kişilik çalışmasında 5 tekrarlık bir set, göğüs itişindeki (chest press) maksimumu yaklaşık 3 kg standart hatayla tahmin etti. <a href="/araclar/1rm-hesaplama/">1RM hesaplama aracı</a> aynı işi yapar.</p>
+<blockquote class="alinti">Yeni başlayanlarda yük, 8-12 tekrar maksimumuna karşılık gelmelidir.<cite>ACSM 2009 kılavuzunun önerisi, çeviri bize ait</cite></blockquote>
+<h2 id="adimlar">İlk gün adım adım</h2>
+<ol>
+  <li>Sehpaya uzanın, gözleriniz barın hizasında olsun. Ayaklarınızı yere düz basın.</li>
+  <li>Barı omuz genişliğinden biraz geniş kavrayın, başparmağınız barı sarsın.</li>
+  <li>Barı göğsünüze yavaş indirin, dirsekleriniz gövdenizle yaklaşık 45 derece yapsın.</li>
+  <li>Nefes vererek itin. 10 tekrar yapın ve iki dakika dinlenin.</li>
+  <li>Yukarıdaki araçla sonraki kiloyu belirleyin, en fazla dört beş deneme yapın.</li>
+  <li>Bulduğunuz kiloyla üç set yapın ve kaydedin.</li>
+</ol>
+<p>Güvenlik kollarını göğsünüzün hemen altına ayarlayın. Kol yoksa ağır setleri yanınızda sizi kollayan biri olmadan yapmayın.</p>
+<h2 id="plaka">Plakaları doğru dizin</h2>
+<p>Toplam kiloya bar da dahildir. 40 kg için iki uca birer 10 kg takarsınız. Hedefinizi yazın, araç dizsin.</p>
+<Plaka seviye="h3" baslangic={40} onek="bp" />
+<h2 id="hatalar">Sık yapılan hatalar</h2>
+<p>İlk aylarda ilerlemeyi yavaşlatan şey genellikle kilo seçimi değil, şu alışkanlıklardır:</p>
+<ul>
+  <li>Barı göğüste zıplatmak ya da yarı yoldan döndürmek</li>
+  <li>Kalçayı sehpadan kaldırarak son tekrarı kurtarmak</li>
+  <li>Yandaki kişinin kilosuyla başlamak</li>
+  <li>Her antrenmanda farklı kiloyla başlayıp kaydetmemek</li>
+</ul>
+<p>Dördüncüsü en pahalı olanıdır, çünkü geri kalanını düzeltip düzeltmediğinizi de göremezsiniz. <a href="/kas-gruplari/gogus/">Göğüs egzersizleri sayfasında</a> bench press'in ve dambıl seçeneğinin yapılış adımları var.</p>
+<h2 id="gorus">Bizim görüşümüz</h2>
+<p>Hafif başlamak kayıp değil, avanstır. İlk ay 2,5 kg'lık adımlarla ilerleyen biri teknik oturduğunda hızını kesmez; ağır başlayan ise çoğu zaman üçüncü haftada takılır. Başlangıç kilonuzu bulduktan sonra bundan sonrası <a href="/blog/progressive-overload-nedir/">kademeli artış</a> işidir.</p>

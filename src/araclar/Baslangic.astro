@@ -1,0 +1,36 @@
+---
+---
+<div class="arac" id="arac" data-bas>
+  <h2>Başlangıç kilonuzu bulun</h2>
+  <p>Boş barla 10 tekrar yapın, sonra ne hissettiğinizi seçin. Bar 20 kg kabul edildi.</p>
+  <ol class="basamak" data-l></ol>
+  <div class="secim" data-s role="group" aria-label="Son set nasıldı?"><button type="button" class="hap" data-v="kolay">Çok kolaydı</button><button type="button" class="hap" data-v="iyi">Zorladı ama temizdi</button><button type="button" class="hap" data-v="zor">Tamamlayamadım</button><button type="button" class="hap" data-v="bas">Baştan</button></div>
+  <div class="sonuc" aria-live="polite"><span class="buyuk" data-k></span><p data-n></p></div>
+</div>
+<style>
+  .basamak { display: flex; align-items: flex-end; gap: .4rem; min-height: 4.5rem; margin: 1.4rem 0; flex-wrap: wrap; }
+  .basamak :global(li) { padding: .5rem .8rem; border-radius: .7rem; background: var(--kat3); color: var(--murekkep); font-weight: 650; font-variant-numeric: tabular-nums; display: flex; align-items: flex-end; height: calc(2.8rem + var(--b) * .85rem); }
+  .basamak :global(li:last-child) { background: var(--altin); color: var(--altin-ustu); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bas]').forEach((k) => {
+    let l = [20], son = '';
+    const f = (n: number) => n.toLocaleString('tr-TR');
+    const c = () => {
+      const w = l[l.length - 1]; k.querySelector('[data-l]')!.innerHTML = l.map((x, i) => `<li style="--b:${Math.min(i, 7)}">${f(x)} kg</li>`).join('');
+      k.querySelector('[data-k]')!.textContent = `${f(w)} kg × 10`;
+      k.querySelector('[data-n]')!.textContent = son === 'iyi' ? 'Başlangıç kilonuz bu. Üç set yapın ve kaydedin; 12 tekrara ulaşınca 2,5 kg artırın.' : son === 'zor' ? 'Bir adım geri döndük. 8-12 tekrarı temiz yapabiliyorsanız başlangıcınız budur.' : l.length === 1 ? 'Boş barla 10 tekrar yapın, iki dakika dinlenip düğmelerden birini seçin.' : 'Bu kiloyu deneyin, iki dakika dinlenip yeniden seçin.';
+      k.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => { b.disabled = b.dataset.v !== 'bas' && (son === 'iyi' || son === 'zor'); b.style.opacity = b.disabled ? '.4' : ''; });
+    };
+    k.addEventListener('click', (e) => {
+      const v = (e.target as HTMLElement).closest<HTMLElement>('[data-v]')?.dataset.v; if (!v) return;
+      if (v === 'bas') { l = [20]; son = ''; }
+      else if (v === 'kolay') { l.push(l[l.length - 1] + (l[l.length - 1] < 40 ? 5 : 2.5)); son = ''; }
+      else if (v === 'iyi') son = 'iyi';
+      else if (l.length > 1) { l.pop(); son = 'zor'; }
+      else { k.querySelector('[data-k]')!.textContent = 'Dambılla başlayın'; k.querySelector('[data-n]')!.textContent = 'Boş bar ağır geldiyse sorun yok. Hafif dambıllarla ya da şınavla başlayın, birkaç hafta sonra bara dönün.'; return; }
+      c();
+    });
+    c();
+  });
+</script>

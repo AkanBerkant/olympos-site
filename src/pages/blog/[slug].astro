@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import Taban from '../../layouts/Taban.astro';
+import Iz from '../../components/Iz.astro';
+import Sorular from '../../components/Sorular.astro';
+import Kaynaklar from '../../components/Kaynaklar.astro';
+import Bag from '../../components/Bag.astro';
+import YaziKart from '../../components/YaziKart.astro';
+import Ikon from '../../components/Ikon.astro';
+import { YAZILAR } from '../../data/yazilar.js';
+import { K } from '../../data/kaynaklar.js';
+export function getStaticPaths() { return YAZILAR.map((y) => ({ params: { slug: y.slug }, props: { y } })); }
+const { y } = Astro.props;
+const m = import.meta.glob('../../yazilar/*.astro', { eager: true })[`../../yazilar/${y.slug}.astro`];
+const g = import.meta.glob('../../assets/blog/*.jpg', { eager: true, import: 'default' })[`../../assets/blog/${y.gorsel}.jpg`];
+const Icerik = m.default;
+const iz = [{ ad: 'Blog', yol: '/blog/' }, { ad: y.kisa }];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const tarih = new Date(y.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const soru = encodeURIComponent(`${url} adresindeki "${y.baslik}" yazısını özetle ve benim antrenman durumuma göre ne yapmam gerektiğini açıkla.`);
+const yz = [['ChatGPT', `https://chatgpt.com/?q=${soru}`], ['Claude', `https://claude.ai/new?q=${soru}`], ['Perplexity', `https://www.perplexity.ai/search?q=${soru}`], ['Google', `https://www.google.com/search?udm=50&q=${soru}`]];
+const diger = m.ilgili.map((s) => YAZILAR.find((x) => x.slug === s));
+const kurum = { '@id': new URL('/#kurum', Astro.site).href };
+const sema = { '@type': 'BlogPosting', headline: y.baslik, description: y.aciklama, image: new URL(`/og/${y.gorsel}.jpg`, Astro.site).href, datePublished: y.tarih, dateModified: y.guncel ?? y.tarih, author: kurum, publisher: kurum, mainEntityOfPage: url, inLanguage: 'tr', citation: m.kaynaklar.map((k) => K[k].url).filter(Boolean) };
+---
+<Taban baslik={`${y.seo.length > 48 ? y.seo : y.seo + ' | Olympos'}`} aciklama={y.aciklama} iz={iz} tip="article" tarih={y.tarih} guncel={y.guncel ?? y.tarih} gorsel={`/og/${y.gorsel}.jpg`} semalar={[sema]}>
+  <div class="okuma" aria-hidden="true"></div>
+  <header class="kap ust yust"><Iz iz={iz} /><h1>{y.baslik}</h1><p class="bilgi">Olympos ekibi, <time datetime={y.tarih}>{tarih}</time></p></header>
+  <div class="kap foto"><Picture src={g} formats={['avif', 'webp']} widths={[640, 1000, 1376]} sizes="(max-width: 1440px) 92vw, 1376px" alt={y.alt} loading="eager" fetchpriority="high" style={`view-transition-name: yazi-${y.gorsel}`} /></div>
+  <div class="kap govde">
+    <aside><div class="yapis">
+      <nav aria-label="Yazıda neler var"><b>Bu yazıda</b><ul>{m.bolumler.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}</ul></nav>
+      <div class="yz"><b>Yapay zekâya sorun</b><ul>{yz.map(([a, u]) => <li><a class="hap" href={u} target="_blank" rel="noopener nofollow">{a}</a></li>)}</ul></div>
+    </div></aside>
+    <article class="metin">
+      <div class="kisaca"><b>Kısaca</b><p set:html={m.kisaca} /><p class="bakilan">{m.bakilan}</p></div>
+      <Icerik />
+      <h2 id="sorular">Sık sorulan sorular</h2>
+      <Sorular l={m.sorular} />
+      <Kaynaklar l={m.kaynaklar.map((k) => K[k])} />
+      <div class="yz alt"><b>Yazıyı yapay zekâya sorun</b><ul>{yz.map(([a, u]) => <li><a class="hap" href={u} target="_blank" rel="noopener nofollow">{a}</a></li>)}</ul></div>
+      <aside class="guven"><Ikon ad="soru" boy={26} /><p>Bu yazı genel bilgi içindir, tıbbi öneri değildir. Bir hastalığınız ya da sakatlığınız varsa programa başlamadan hekiminize danışın. Nasıl yazdığımızı <a href="/yayin-ilkeleri/">yayın ilkelerinde</a>, bize ulaşma yolunu <a href="/iletisim/">iletişim</a> sayfasında bulursunuz.</p></aside>
+    </article>
+  </div>
+  <section class="kap diger"><h2>Sonraki okuma</h2><div>{diger.map((d) => <YaziKart y={d} />)}</div></section>
+</Taban>
+<style>
+  .yust { padding-bottom: 2.2rem; } .yust h1 { font-size: clamp(2.3rem, 5.6vw, 5rem); max-width: 17em; }
+  .bilgi { margin-top: 1.3rem; color: var(--soluk); }
+  .foto :global(img) { width: 100%; aspect-ratio: 16 / 7.6; object-fit: cover; border-radius: 1.5rem; }
+  .govde { display: grid; grid-template-columns: 15.5rem minmax(0, 48rem); justify-content: space-between; gap: 3rem 5vw; padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--bolum); }
+  .yapis { position: sticky; top: 6.5rem; display: grid; gap: 2.2rem; }
+  .yapis b, .yz b { display: block; color: var(--murekkep); font-weight: 680; margin-bottom: .7rem; font-size: 1.02rem; }
+  .yapis nav a { display: block; text-decoration: none; padding: .4rem 0; font-size: 1rem; line-height: 1.4; color: var(--soluk); transition: color .25s; }
+  .yapis nav a:hover { color: var(--altin); }
+  .yz ul > li { padding: 0 !important; margin: 0 !important; } .yz ul > li::before { content: none !important; }
+  .yz ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .yz .hap { text-decoration: none; min-height: 2.75rem; padding: .3rem .95rem; font-size: .97rem; color: var(--murekkep) !important; }
+  .yz.alt { margin-top: 3rem; display: none; }
+  .kisaca { background: var(--kat2); border-radius: var(--r); padding: 1.6rem 1.8rem; }
+  .kisaca b { color: var(--altin); font-size: 1.1rem; font-weight: 720; }
+  .kisaca p { margin-top: .6rem; color: var(--murekkep); } .kisaca .bakilan { color: var(--soluk); font-size: 1rem; line-height: 1.55; }
+  .metin :global(.kaynaklar) { margin-top: 3.8rem; }
+  .guven { display: flex; gap: 1rem; margin-top: 2.8rem; padding-top: 1.8rem; border-top: 1px solid var(--cizgi); font-size: 1rem; line-height: 1.6; color: var(--soluk); }
+  .guven :global(svg) { flex: none; color: var(--altin); margin-top: .1rem; }
+  .diger { padding-bottom: var(--bolum); } .diger > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.8rem; margin-top: 2rem; }
+  .okuma { position: fixed; inset: 0 0 auto; height: 3px; background: var(--altin); z-index: 60; transform-origin: 0 50%; scale: 0 1; }
+  @supports (animation-timeline: scroll()) { .okuma { animation: oku linear both; animation-timeline: scroll(root); } @keyframes oku { to { scale: 1 1; } } }
+  @media (max-width: 1000px) { .govde { grid-template-columns: minmax(0, 1fr); } .govde > aside { display: none; } .yz.alt { display: block; } .foto :global(img) { aspect-ratio: 16 / 10; border-radius: 1.1rem; } .diger > div { grid-template-columns: 1fr; } }
+</style>

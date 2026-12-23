@@ -1,0 +1,56 @@
+---
+import '../styles/genel.css';
+import Kafa from '../components/Kafa.astro';
+import Ayak from '../components/Ayak.astro';
+import { SITE } from '../data/site.js';
+const { baslik, aciklama, gorsel = '/og/olympos.jpg', tip = 'website', semalar = [], iz = [], dizinDisi = false, tarih, guncel, ayakCagri = true } = Astro.props;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(gorsel, Astro.site).href;
+const kapali = dizinDisi || !SITE.yayinda;
+const kurum = { '@type': 'Organization', '@id': new URL('/#kurum', Astro.site).href, name: SITE.ad, url: new URL('/', Astro.site).href, logo: new URL('/simge-512.png', Astro.site).href, sameAs: [SITE.instagram] };
+const site = { '@type': 'WebSite', '@id': new URL('/#site', Astro.site).href, name: SITE.ad, url: new URL('/', Astro.site).href, inLanguage: 'tr-TR', publisher: { '@id': kurum['@id'] } };
+const kirinti = iz.length ? [{ '@type': 'BreadcrumbList', itemListElement: [{ ad: 'Ana sayfa', yol: '/' }, ...iz].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.ad, item: new URL(x.yol ?? Astro.url.pathname, Astro.site).href })) }] : [];
+const graf = { '@context': 'https://schema.org', '@graph': [kurum, site, ...kirinti, ...semalar] };
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    <link rel="canonical" href={kanonik} />
+    <meta name="robots" content={kapali ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#08090c" />
+    <meta property="og:site_name" content={SITE.ad} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:type" content={tip} />
+    <meta property="og:title" content={baslik} />
+    <meta property="og:description" content={aciklama} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {tarih && <meta property="article:published_time" content={tarih} />}
+    {guncel && <meta property="article:modified_time" content={guncel} />}
+    <link rel="icon" href="/simge.svg" type="image/svg+xml" />
+    <link rel="icon" href="/simge-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/simge-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Olympos blog" href="/rss.xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-tr.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="bas" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graf).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <Kafa />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <Ayak cagri={ayakCagri} />
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>
+<style>main:focus { outline: none; }</style>

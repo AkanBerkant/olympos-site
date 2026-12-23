@@ -1,0 +1,56 @@
+---
+import { KASLAR } from '../data/kaslar.js';
+const { baslik = 'Haftalık set hesaplayıcı', seviye = 'h2' } = Astro.props;
+const B = seviye;
+const ilk = { gogus: [4, 2], sirt: [4, 2], omuz: [3, 2], pazu: [3, 1], 'arka-kol': [3, 1], karin: [3, 2], kalca: [3, 2], 'on-bacak': [4, 2], 'arka-bacak': [3, 1], baldir: [3, 1] };
+const l = KASLAR.filter((k) => ilk[k.slug]);
+---
+<div class="arac setarac" data-setarac>
+  <B>{baslik}</B>
+  <p>Her kas için bir antrenmanda yaptığınız seti ve haftada kaç kez çalıştırdığınızı seçin. Çizgi haftada 10 seti gösterir.</p>
+  <ul>{l.map((k) => (
+    <li data-kas={k.ad}>
+      <span class="ad">{k.ad}</span>
+      <span class="ayar"><button type="button" data-d="-1" data-h="s" aria-label={`${k.ad}: antrenman başına seti azalt`}>−</button><b data-s>{ilk[k.slug][0]}</b><button type="button" data-d="1" data-h="s" aria-label={`${k.ad}: antrenman başına seti artır`}>+</button><small>set</small></span>
+      <span class="ayar"><button type="button" data-d="-1" data-h="g" aria-label={`${k.ad}: haftalık günü azalt`}>−</button><b data-g>{ilk[k.slug][1]}</b><button type="button" data-d="1" data-h="g" aria-label={`${k.ad}: haftalık günü artır`}>+</button><small>gün</small></span>
+      <span class="cubuk"><i></i></span><b class="top" data-t></b>
+    </li>))}</ul>
+  <div class="sonuc" aria-live="polite"><p data-o></p></div>
+</div>
+<style>
+  ul { margin-top: 1.4rem; }
+  li { display: grid; grid-template-columns: 6.2rem auto auto 1fr 2.4rem; align-items: center; gap: .5rem 1.4rem; padding: .55rem 0; border-top: 1px solid var(--cizgi); }
+  .ad { color: var(--murekkep); font-weight: 620; }
+  .ayar { display: inline-flex; align-items: center; gap: .3rem; }
+  .ayar button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--cizgi2); color: var(--murekkep); font-size: 1.25rem; line-height: 1; transition: background-color .2s, color .2s; }
+  .ayar button:hover { background: var(--altin); color: var(--altin-ustu); }
+  .ayar b { min-width: 1.6rem; text-align: center; color: var(--murekkep); font-variant-numeric: tabular-nums; }
+  .ayar small { color: var(--soluk); font-size: .92rem; }
+  .cubuk { position: relative; height: .6rem; border-radius: 99px; background: var(--kat3); }
+  .cubuk::after { content: ''; position: absolute; left: 50%; top: -.35rem; bottom: -.35rem; width: 2px; background: rgb(255 255 255 / .55); }
+  .cubuk i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 99px; background: #6d7485; transition: width .5s var(--yay), background-color .3s; }
+  li.tamam .cubuk i { background: var(--altin); }
+  .top { text-align: right; color: var(--murekkep); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .6rem; padding: .9rem 0; } .ayar { gap: .1rem; } .ayar button { width: 2.6rem; height: 2.6rem; flex: none; } .ayar b { min-width: 1.4rem; } .ayar small { font-size: .88rem; margin-left: .15rem; } .ad { grid-column: 1; } .top { grid-row: 1; grid-column: 2; } .top::after { content: ' set'; font-weight: 400; color: var(--soluk); } .cubuk { grid-column: 1 / -1; order: 5; } .ayar { justify-self: start; } .ayar small { display: inline; } }
+  @media (max-width: 359px) { .ayar { grid-column: 1 / -1; } .ayar small { font-size: 1rem; margin-left: .5rem; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-setarac]').forEach((k) => {
+    const ciz = () => {
+      const az: string[] = [];
+      k.querySelectorAll<HTMLElement>('li').forEach((l) => {
+        const t = Number(l.querySelector('[data-s]')!.textContent) * Number(l.querySelector('[data-g]')!.textContent);
+        l.querySelector('[data-t]')!.textContent = String(t); l.classList.toggle('tamam', t >= 10);
+        l.querySelector<HTMLElement>('i')!.style.setProperty('--w', Math.min(100, t * 5) + '%');
+        if (t < 10) az.push(`${l.dataset.kas!.toLocaleLowerCase('tr')} (${10 - t})`);
+      });
+      k.querySelector('[data-o]')!.textContent = az.length ? `10 sete ulaşmak için eksik kalanlar: ${az.join(', ')}. Birden çok kası çalıştıran hareketleri iki kasa da sayabilirsiniz.` : 'Bütün kas grupları haftada 10 set ve üzerinde.';
+    };
+    k.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-d]'); if (!b) return;
+      const h = b.dataset.h!, s = b.parentElement!.querySelector('b')!, ust = h === 's' ? 12 : 6;
+      s.textContent = String(Math.max(h === 's' ? 0 : 1, Math.min(ust, Number(s.textContent) + Number(b.dataset.d)))); ciz();
+    });
+    ciz();
+  });
+</script>

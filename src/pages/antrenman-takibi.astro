@@ -1,0 +1,26 @@
+---
+import Ozellik from '../layouts/Ozellik.astro';
+import e from '../assets/app/antrenman.png';
+import r from '../assets/app/arete.png';
+import b from '../assets/app/bitti.png';
+import { SORULAR } from '../data/sorular.js';
+---
+<Ozellik ad="Antrenman takibi" baslik="Her set, bir öncekinin yanında." seo="Antrenman takibi: set, kilo ve tekrar kaydı | Olympos"
+  aciklama="Olympos'ta her setin yanında önceki kilonuz ve tekrarınız durur. Dinlenme sayacı, kişisel rekor, yapışkan not ve kilit ekranı takibi nasıl çalışır?"
+  giris="Olympos'un Arete bölümünde antrenmanı başlatır, kilonuzu ve tekrarınızı yazar, seti işaretlersiniz. Önceki antrenmandaki değer hep aynı satırdadır."
+  ekran={e} ekranAlt="Olympos antrenman kayıt ekranı, örnek bench press setleri"
+  satirlar={[
+    { b: 'Önceki sütunu işin yarısını yapar', m: ['Salona girdiğinizde en çok unutulan bilgi geçen haftaki kilodur. Olympos o egzersizi son yaptığınız antrenmanı bulur, kilo ve tekrarı set set yanınıza yazar.', 'Bugün aynı kiloda bir tekrar fazla mı, yoksa bir üst plaka mı? Karar için gereken sayı ekrandadır. Mantığını <a href="/blog/progressive-overload-nedir/">progressive overload yazımızda</a> anlattık.'], g: e, yer: 34, alt: 'Önceki, kilo ve tekrar sütunları', l: ['Kilo ve tekrar', 'Süre ya da mesafe', 'Vücut ağırlığı, ek ağırlık ve destekli hareketler'] },
+    { b: 'Rutininizi kurun ya da boş başlayın', m: ['Sık yaptığınız günü rutin olarak kaydedin. Oynat düğmesine bastığınızda egzersizler ve setler hazır gelir. Plansız bir günse boş antrenman başlatıp egzersizleri tek tek ekleyin.', 'Antrenman sırasında rutini değiştirdiyseniz bitirirken sorulur: rutini güncelle ya da özgün hâlini koru.'], g: r, yer: 28, alt: 'Rutin listesi ve başlat düğmeleri' },
+    { b: 'Bitirince özet', m: ['Süre, toplam hacim ve set sayısı tek kartta toplanır. Antrenmana fotoğraf ve not ekleyebilir, Herkese Açık ya da Sadece Ben seçeneğiyle kaydedersiniz.'], g: b, yer: 0, alt: 'Antrenman özeti: süre, hacim ve set' },
+  ]}
+  maddeler={{ b: 'Antrenman sırasında', l: [
+    ['saat', 'Dinlenme sayacı', 'Seti işaretleyince başlar. 30 saniyeden 3 dakikaya kadar seçilir, 15 saniye eklenip çıkarılır, bitince titreşim ve ses verir.'],
+    ['kupa', 'Kişisel rekor', 'Rekor elle girilmez, geçmiş kayıtlarınızdan bulunur. Yeni rekor kırdığınız set işaretlenince ekranda kutlanır.'],
+    ['not', 'Yapışkan not', 'Sehpa ayarı ya da tutuş gibi hep geçerli bilgiler egzersize yapışır. O güne özel notlar ayrı tutulur.'],
+    ['kilitekran', 'Kilit ekranı', 'iOS 16.2 ve sonrasında geçen süre, egzersiz ve set bilgisi kilit ekranında ve Dynamic Island\'da görünür.'],
+    ['geri', 'Kaldığınız yerden', 'Telefonunuz kapansa da egzersizler, setler, notlar ve başlangıç saati korunur.'],
+    ['takvim', 'Takvim', 'Çalıştığınız günler ay görünümünde işaretlenir. Güne dokununca o antrenman açılır.'],
+  ] }}
+  sorular={SORULAR.filter((s) => s.g === 'Antrenman')}
+  baglar={[{ ad: 'Dinlenme sayacı', yol: '/araclar/dinlenme-sayaci/', not: 'Tarayıcıda hemen kullanın' }, { ad: 'Set arası dinlenme süresi', yol: '/blog/set-arasi-dinlenme-suresi/', not: 'Hedefe göre kaç saniye' }, { ad: 'Gelişim takibi', yol: '/gelisim-takibi/', not: 'Kayıtlar grafiğe nasıl dönüşür' }, { ad: 'Programlar ve egzersizler', yol: '/programlar/', not: 'Ne çalışacağınızı seçin' }]} />
