@@ -1,6 +1,6 @@
 ---
 import Yazi from './Yazi.astro';
-import Simsek from './Simsek.astro';
+import Sutun from './Sutun.astro';
 import Ikon from './Ikon.astro';
 import { SITE, MENU } from '../data/site.js';
 const y = Astro.url.pathname;
@@ -8,7 +8,7 @@ const uyg = MENU.uygulama.some((m) => y.startsWith(m.yol));
 ---
 <header class="kafa" id="kafa">
   <div class="ic">
-    <a class="marka" href="/" aria-label="Olympos ana sayfa"><Simsek /><Yazi /></a>
+    <a class="marka" href="/" aria-label="Olympos ana sayfa"><Sutun /><Yazi /></a>
     <nav class="genisnav" aria-label="Ana menü">
       <div class="acilir">
         <button type="button" aria-expanded="false" aria-controls="uyg-menu" class:list={[uyg && 'secili']}>Uygulama <Ikon ad="acilir" boy={18} /></button>
@@ -21,7 +21,7 @@ const uyg = MENU.uygulama.some((m) => y.startsWith(m.yol));
   </div>
 </header>
 <dialog id="menu" class="menu" aria-label="Menü">
-  <div class="menuust"><a class="marka" href="/" aria-label="Olympos ana sayfa"><Simsek /><Yazi /></a><button type="button" id="menu-kapat" aria-label="Menüyü kapatın"><Ikon ad="kapat" boy={28} /></button></div>
+  <div class="menuust"><a class="marka" href="/" aria-label="Olympos ana sayfa"><Sutun /><Yazi /></a><button type="button" id="menu-kapat" aria-label="Menüyü kapatın"><Ikon ad="kapat" boy={28} /></button></div>
   <nav aria-label="Telefon menüsü">
     <ul class="buyukler">{MENU.ana.map((m, i) => <li style={`--i:${i}`}><a href={m.yol}>{m.ad}</a></li>)}</ul>
     <ul class="kucukler">{MENU.uygulama.map((m, i) => <li style={`--i:${i + 4}`}><a href={m.yol}>{m.ad}</a></li>)}</ul>
@@ -35,7 +35,7 @@ const uyg = MENU.uygulama.some((m) => y.startsWith(m.yol));
   .kafa.sakla:not(:focus-within) { translate: 0 -102%; }
   .ic { position: relative; width: min(100% - 2 * var(--kenar), 90rem); margin-inline: auto; height: 5rem; display: flex; align-items: center; gap: 1.5rem; }
   .marka { display: flex; align-items: center; gap: .55rem; color: var(--altin); padding-block: .6rem; }
-  .marka :global(svg:first-child) { height: 1.75rem; width: auto; }
+  .marka :global(svg:first-child) { height: 1.6rem; width: auto; }
   .marka :global(svg:last-child) { height: 1.12rem; width: auto; }
   .genisnav { display: flex; align-items: center; gap: .2rem; margin-inline: auto; }
   .genisnav > a, .acilir > button { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; text-decoration: none; color: var(--murekkep); font-weight: 560; font-size: 1rem; transition: background-color .25s; }

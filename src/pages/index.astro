@@ -51,7 +51,7 @@ const alanlar = [
   { ad: 'Ben', g: aBen, m: 'İstatistikleriniz, ölçüleriniz ve geçmiş antrenmanlarınız.', yol: '/gelisim-takibi/', alt: 'Kubbeden inen ışığın altında duran mermer büst' },
 ];
 const kaslar = KASLAR.map((k) => ({ ...k, egz: egzersizler(k) }));
-const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SITE.aciklama, applicationCategory: 'HealthApplication', operatingSystem: 'iOS', inLanguage: 'tr', publisher: { '@id': new URL('/#kurum', Astro.site).href } }];
+const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SITE.aciklama, applicationCategory: 'HealthApplication', operatingSystem: 'iOS, Android', inLanguage: 'tr', publisher: { '@id': new URL('/#kurum', Astro.site).href } }];
 ---
 <Taban baslik="Olympos | Antrenman takip uygulaması" aciklama="Olympos ağırlık antrenmanınızı kaydeder, önceki kilonuzu setin yanında gösterir, gelişiminizi grafiğe döker. Egzersiz arşivi ve hesaplama araçları burada." semalar={semalar}>
   <Fragment slot="bas"><link rel="preload" as="image" href="/doku/heykel-1106.webp" imagesrcset="/doku/heykel-664.webp 664w, /doku/heykel-1106.webp 1106w" imagesizes="(max-width: 900px) 110vw, 50vw" fetchpriority="high" /></Fragment>
@@ -65,7 +65,7 @@ const semalar = [{ '@type': 'MobileApplication', name: SITE.ad, description: SIT
       <h1><span>Zirveye</span> <span>set set</span> <span>çıkılır.</span></h1>
       <p class="giris">Olympos, ağırlık antrenmanınızı kaydeden, önceki kilonuzu yanınızda gösteren ve gelişiminizi grafiğe döken antrenman takip uygulaması.</p>
       <Indir ikinci={{ ad: 'Uygulamayı görün', yol: '#uygulama' }} />
-      {!SITE.appStore && <p class="not">iPhone için yakında App Store'da.</p>}
+      {!SITE.appStore && !SITE.googlePlay && <p class="not">Yakında App Store ve Google Play'de.</p>}
     </div>
   </section>
 

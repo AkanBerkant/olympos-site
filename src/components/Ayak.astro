@@ -18,7 +18,7 @@ const kunye = [SITE.unvan, SITE.adres, SITE.telefon, SITE.eposta, SITE.vergi].fi
 <footer class="ayak">
   {cagri && <div class="kap cagri">
     <h2 class="genis">Bir sonraki seti<br />boşa yazmayın.</h2>
-    <div class="yan"><p>{SITE.appStore ? 'Olympos App Store\'da. İndirin, ilk antrenmanınızı bugün kaydedin.' : 'Olympos yakında App Store\'da. Yayın haberini Instagram hesabımızdan alın.'}</p><Indir /></div>
+    <div class="yan"><p>{SITE.appStore ? 'Olympos App Store\'da. İndirin, ilk antrenmanınızı bugün kaydedin.' : 'Olympos yakında App Store ve Google Play\'de. Yayın haberini Instagram hesabımızdan alın.'}</p><Indir /></div>
   </div>}
   <nav class="kap sutunlar" aria-label="Alt menü">
     {sutunlar.map((s) => <div><h2>{s.ad}</h2><ul>{s.l.map((x) => <li><a href={x.yol}>{x.ad}</a></li>)}</ul></div>)}

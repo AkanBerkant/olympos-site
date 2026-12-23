@@ -1,8 +1,8 @@
 import { TOPLAM } from './kaslar.js';
 export const SORULAR = [
   { g: 'Uygulama', s: 'Olympos nedir?', c: 'Olympos bir antrenman takip uygulamasıdır. Ağırlık antrenmanınızı set, kilo ve tekrar olarak kaydeder, önceki antrenmandaki değerleri yanınızda gösterir, ölçü ve istatistiklerinizi grafiğe döker.' },
-  { g: 'Uygulama', s: 'Olympos ne zaman indirilebilir?', c: 'iPhone sürümü yayına hazırlanıyor. App Store bağlantısı bu sitede ve <a href="https://www.instagram.com/olymposappofficial" target="_blank" rel="noopener">Instagram hesabımızda</a> paylaşılacak.' },
-  { g: 'Uygulama', s: 'Android sürümü var mı?', c: 'Şu an yok. İlk sürüm iPhone için hazırlanıyor.' },
+  { g: 'Uygulama', s: 'Olympos ne zaman indirilebilir?', c: 'Yakında App Store ve Google Play\'de. İndirme bağlantıları bu sitede ve <a href="https://www.instagram.com/olymposappofficial" target="_blank" rel="noopener">Instagram hesabımızda</a> paylaşılacak.' },
+  { g: 'Uygulama', s: 'Android sürümü var mı?', c: 'Hazırlanıyor. Olympos iPhone ve Android telefonlarda kullanılacak.' },
   { g: 'Antrenman', s: 'Önceki antrenmandaki kilomu nasıl görürüm?', c: 'Antrenmanı başlattığınızda her setin yanında Önceki sütunu açılır ve o egzersizde geçen sefer kaldırdığınız kilo ile tekrarı yazar. Ayrıntısı <a href="/antrenman-takibi/">antrenman takibi</a> sayfasında.' },
   { g: 'Antrenman', s: 'Uygulama kapanırsa antrenmanım silinir mi?', c: 'Hayır. Devam eden antrenmandaki egzersizler, setler ve notlar telefonunuzda saklanır; uygulamayı yeniden açınca kaldığınız yerden sürdürürsünüz.' },
   { g: 'Antrenman', s: 'Olympos internetsiz çalışır mı?', c: 'Hayır, uygulamayı kullanmak için internet bağlantısı gerekir.' },
