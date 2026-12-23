@@ -4,7 +4,7 @@
 
 :root {
   --altin: #fdc600; --altin-acik: #ffdd5c; --altin-koyu: #c79a00; --altin-ustu: #0a0b0e;
-  --mermer: #eceae5;
+  --mermer: #101218;
   --kenar: clamp(1.25rem, 4.5vw, 4.5rem); --en: 90rem;
   --bolum: clamp(5rem, 11vw, 10rem);
   --yay: cubic-bezier(.2, .8, .2, 1);
