@@ -204,6 +204,31 @@ dialog .uyari { padding: 0 1.6rem .9rem; }
 .penalt { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: .6rem; padding: 1rem 1.6rem; border-top: 1px solid var(--cizgi); background: var(--kat); }
 .it { flex: 1; }
 
+/* Egzersizler */
+.egzersizler { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: var(--bosluk); margin-top: 1.2rem; }
+.egzersiz { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: .15rem .6rem; padding: .7rem .7rem 1rem; transition: border-color .2s; }
+.egzersiz:hover { border-color: var(--cizgi2); }
+.egzersiz b { grid-column: 1 / -1; padding-inline: .3rem; overflow-wrap: anywhere; }
+.egzersiz small { padding-inline: .3rem; }
+.kare { grid-column: 1 / -1; display: grid; place-items: center; aspect-ratio: 1; margin-bottom: .65rem; border-radius: 1rem; overflow: hidden; background: #fff; color: #8b8f99; }
+.kare img { width: 100%; height: 100%; object-fit: contain; }
+.durum::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; border: 1.5px solid var(--soluk); vertical-align: .04em; }
+.durum.yayinda::before { border-color: var(--veri-secili); background: var(--veri-secili); }
+.egzersizyani { position: sticky; top: 5rem; align-self: start; }
+.gif { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 1.4rem; overflow: hidden; background: #fff; color: #5d616c; border: 1.5px dashed transparent; cursor: pointer; }
+.gif:has(span:not([hidden])) { background: var(--zemin); color: var(--soluk); border-color: var(--cizgi2); }
+.gif.ustunde, .gif:hover { border-color: var(--veri-secili); }
+.gif:focus-within { outline: 2px solid var(--veri-secili); outline-offset: 3px; }
+.gif input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.gif img { width: 100%; height: 100%; object-fit: contain; }
+.gif span { display: grid; justify-items: center; gap: .3rem; }
+.ozet { padding: 1rem .3rem 0; }
+.ozet > b, .ozet > small { display: block; overflow-wrap: anywhere; }
+.ozet ol { margin: .8rem 0 0; padding-left: 1.2rem; font-size: .92rem; overflow-wrap: anywhere; }
+.ozet li::marker { color: var(--soluk); }
+.alan > p { grid-column: 1 / -1; font-size: .9rem; }
+.dugme[aria-busy] { animation: nefes .7s ease-in-out infinite alternate; }
+
 /* Öneriler */
 .notlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--bosluk); }
 .notlar li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-content: space-between; }
@@ -225,8 +250,11 @@ dialog .uyari { padding: 0 1.6rem .9rem; }
   .ray { position: static; height: auto; flex-direction: row; align-items: center; gap: 0; padding: max(.9rem, env(safe-area-inset-top)) 1rem 0; }
   .ray > img { margin: 0; }
   .rayalt { margin: 0 0 0 auto; }
-  .ray nav { position: fixed; z-index: 5; inset: auto .8rem max(.8rem, env(safe-area-inset-bottom)); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .15rem; padding: .35rem; border-radius: 1.5rem; border: 1px solid var(--cizgi); background: color-mix(in srgb, var(--kat) 88%, transparent); backdrop-filter: blur(18px); box-shadow: 0 1rem 3rem var(--golge); }
-  .ray nav a { flex-direction: column; justify-content: center; gap: .2rem; min-height: 3.5rem; padding: 0; font-size: .78rem; border-radius: 1.2rem; }
+  .egzersizyani { position: static; order: -1; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }
+  .egzersizyani .ozet { padding-top: .2rem; }
+  .egzersizyani ol { display: none; }
+  .ray nav { position: fixed; z-index: 5; inset: auto .8rem max(.8rem, env(safe-area-inset-bottom)); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: .35rem; border-radius: 1.5rem; border: 1px solid var(--cizgi); background: color-mix(in srgb, var(--kat) 88%, transparent); backdrop-filter: blur(18px); box-shadow: 0 1rem 3rem var(--golge); }
+  .ray nav a { flex-direction: column; justify-content: center; gap: .2rem; min-height: 3.5rem; padding: 0; font-size: .72rem; letter-spacing: -.01em; border-radius: 1.2rem; }
   .ray nav a[aria-current] { background: var(--kat2); box-shadow: none; }
   #govde { padding: 1.2rem 1rem 7.5rem; }
   #haber { bottom: 6.5rem; }
@@ -245,6 +273,7 @@ dialog .uyari { padding: 0 1.6rem .9rem; }
   .kartust .secici { width: 100%; }
   .cizim { height: 11rem; }
   .gunler span:nth-child(3) { display: none; }
+  .egzersizler { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
   .tablo { padding: 0 1.1rem; }
   .tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tablo tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .7rem 1rem; padding: 1rem 0; }
