@@ -7,23 +7,26 @@ const b = [['giris', 'Giriş'], ['veriler', 'Toplanan veriler'], ['amac', 'Kulla
   <h2 id="giris">1. Giriş</h2>
   <p>Bu metin, Olympos mobil uygulamasını kullananların kişisel verilerinin toplanması, işlenmesi, saklanması ve korunmasıyla ilgili esasları belirler.</p>
   <h2 id="veriler">2. Toplanan veriler</h2>
-  <p>Uygulamayı kullanırken aşağıdaki kişisel veriler toplanabilir:</p>
-  <ul><li>Ad, soyad, e-posta adresi, profil fotoğrafı</li><li>Antrenman geçmişi, program ayrıntıları, kullanıcı tercihleri</li><li>Girdiğiniz vücut ölçümleri ve yüklediğiniz gelişim fotoğrafları</li><li>Satın alınan ürün bilgileri ve ödeme geçmişi (kart bilgileri hariç)</li><li>Cihaz bilgileri, IP adresi, işletim sistemi ve uygulama kullanım istatistikleri</li></ul>
+  <p>Uygulama yalnız sizin girdiğiniz bilgileri ve hizmetin çalışması için gereken teknik bilgileri tutar:</p>
+  <ul><li>Ad, kullanıcı adı, e-posta adresi, profil fotoğrafı</li><li>Antrenör ve salon hesaplarında telefon, adres ve haritada gösterilen salon konumu</li><li>Antrenmanlar, programlar ve uygulama tercihleri</li><li>Girdiğiniz vücut ölçümleri ve yüklediğiniz gelişim fotoğrafları</li><li>Paylaşımlar, yorumlar ve uygulama içi mesajlar</li><li>Olympos Pro abonelik durumu; kart bilgileri App Store ve Google Play'de kalır, bize ulaşmaz</li><li>Bildirim gönderebilmek için cihazın bildirim kimliği</li><li>Güvenlik için IP adresi</li></ul>
   <p>Ölçümlerinizi kimin göreceğini siz seçersiniz. Yeni ölçüm, siz değiştirmedikçe yalnız size görünür.</p>
+  <p>Konum izni verirseniz bulunduğunuz yer yalnız haritayı size yakın salonlara getirmek için telefonunuzda kullanılır, sunucumuza gönderilmez.</p>
   <h2 id="amac">3. Verilerin kullanım amaçları</h2>
-  <ul><li>Antrenman programlarını sunmak ve uygulama deneyimini iyileştirmek</li><li>Sipariş süreçlerini yönetmek</li><li>Kullanıcı hesaplarını oluşturmak ve güvenliğini sağlamak</li><li>Destek taleplerini yanıtlamak</li><li>Yasal yükümlülükleri yerine getirmek</li></ul>
+  <ul><li>Antrenman kaydı, program ve gelişim takibini sunmak</li><li>Kullanıcı hesaplarını oluşturmak ve güvenliğini sağlamak</li><li>Aboneliği doğrulamak</li><li>İzin verdiğiniz bildirimleri göndermek</li><li>Şikayetleri ve destek taleplerini yanıtlamak</li><li>Yasal yükümlülükleri yerine getirmek</li></ul>
   <h2 id="paylasim">4. Verilerin paylaşımı</h2>
-  <p>Kişisel veriler şu durumlar dışında üçüncü kişilerle paylaşılmaz: açık rızanızın bulunması, yasal zorunluluk ve hizmetin yürütülmesi için anlaşmalı iş ortakları (örneğin kargo ve ödeme altyapısı sağlayıcıları).</p>
+  <p>Kişisel verileriniz satılmaz ve reklam için kullanılmaz. Açık rızanız ve yasal zorunluluk dışında yalnız hizmeti yürüten altyapı sağlayıcılarıyla, işleri için gerektiği kadar paylaşılır:</p>
+  <ul><li>DigitalOcean: sunucu barındırma</li><li>Google Firebase: bildirim gönderimi</li><li>RevenueCat: abonelik doğrulama</li><li>Apple Haritalar ve OpenStreetMap: salon haritasında açtığınız bölgenin çizilmesi</li><li>Resend: şifre yenileme ve bilgilendirme e-postaları</li></ul>
+  <p>Profiliniz ve herkese açık paylaşımlarınız diğer kullanıcılara görünür. Engellediğiniz kişi içeriğinizi göremez.</p>
   <h2 id="sure">5. Veri saklama süresi</h2>
-  <p>Veriler, ilgili yasal sürelere ve uygulama amaçlarına uygun şekilde saklanır. Gerektiğinde anonim hâle getirilerek analiz için kullanılabilir.</p>
+  <p>Verileriniz hesabınız açık kaldığı sürece saklanır. Hesabınızı sildiğinizde verileriniz hemen silinir; gecelik yedeklerdeki kopyalar en geç 7 gün içinde kaybolur.</p>
   <h2 id="guvenlik">6. Güvenlik</h2>
-  <p>Kullanıcı verileri yetkisiz erişime karşı şifrelenmiş veri tabanlarında saklanır. Veri iletimi güvenli bağlantılar üzerinden yapılır.</p>
+  <p>Veriler telefonunuzla sunucu arasında şifreli bağlantıyla taşınır. Şifreniz okunamayacak biçimde, özetlenerek saklanır. Sunucuya yalnız yetkili kişiler erişebilir.</p>
   <h2 id="haklar">7. Haklarınız</h2>
-  <p>Kişisel verilerinize erişme, düzeltme, silme ve işlenmesine itiraz etme hakkınız vardır. Talebinizi {SITE.eposta ? <a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a> : <a href="/iletisim/">iletişim sayfasındaki</a>} {SITE.eposta ? 'adresine' : 'yoldan'} iletebilirsiniz.</p>
+  <p>Kişisel verilerinize erişme, düzeltme, silme ve işlenmesine itiraz etme hakkınız vardır. Bilgilerinizi uygulamadan düzeltebilir, hesabınızı ve bütün verilerinizi uygulamadaki ayarlardan ya da <a href="/hesap-silme/">hesap silme sayfasından</a> silebilirsiniz. Diğer talepleriniz için {SITE.eposta ? <a href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a> : <a href="/iletisim/">iletişim sayfasındaki</a>} {SITE.eposta ? 'adresine' : 'yoldan'} yazabilirsiniz.</p>
   <h2 id="cerez">8. Çerezler ve analitik</h2>
-  <p>Uygulama içinde kullanımı analiz etmek amacıyla çerez benzeri teknolojiler kullanılabilir. Bu veriler kimlik bilgileriyle ilişkilendirilmez.</p>
+  <p>Uygulamada reklam ya da kullanım izleme aracı yoktur, sizi başka uygulama ve sitelerde takip etmez.</p>
   <h2 id="site">9. Bu web sitesi</h2>
-  <p>Bu site çerez kullanmaz, ziyaretçi izleme kodu çalıştırmaz ve form içermez. Hesaplama araçlarına yazdığınız sayılar tarayıcınızda kalır. Sitenin barındırıldığı sunucu, güvenlik için IP adresi içeren erişim kaydı tutabilir. Instagram ya da yapay zekâ bağlantılarına tıkladığınızda o hizmetlerin kendi gizlilik koşulları geçerli olur.</p>
+  <p>Bu site çerez kullanmaz ve ziyaretçi izleme kodu çalıştırmaz. Hesaplama araçlarına yazdığınız sayılar tarayıcınızda kalır. Hesap silme sayfasındaki form dışında bizden bilgi isteyen bir form yoktur; o form da yalnız silme işlemi için kullanılır. Sitenin barındırıldığı sunucu, güvenlik için IP adresi içeren erişim kaydı tutabilir. Instagram ya da yapay zekâ bağlantılarına tıkladığınızda o hizmetlerin kendi gizlilik koşulları geçerli olur.</p>
   <h2 id="degisiklik">10. Değişiklikler</h2>
   <p>Bu metin zaman zaman güncellenebilir. Güncel sürüm uygulamada ve bu sayfada yayımlanır.</p>
 </Belge>

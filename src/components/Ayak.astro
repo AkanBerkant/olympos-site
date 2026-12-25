@@ -11,7 +11,7 @@ const sutunlar = [
   { ad: 'Kas grupları', l: [['Göğüs', 'gogus'], ['Sırt', 'sirt'], ['Omuz', 'omuz'], ['Pazu', 'pazu'], ['Karın', 'karin']].map(([ad, s]) => ({ ad: ad + ' egzersizleri', yol: `/kas-gruplari/${s}/` })).concat({ ad: 'Bütün kas grupları', yol: '/kas-gruplari/' }) },
   { ad: 'Araçlar', l: ARACLAR.map((a) => ({ ad: a.ad, yol: `/araclar/${a.slug}/` })).concat({ ad: 'Bütün araçlar', yol: '/araclar/' }) },
   { ad: 'Blog', l: YAZILAR.map((y) => ({ ad: y.kisa, yol: `/blog/${y.slug}/` })) },
-  { ad: 'Olympos', l: [{ ad: 'Hakkımızda', yol: '/hakkinda/' }, { ad: 'İletişim', yol: '/iletisim/' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/' }, { ad: 'Kullanım şartları', yol: '/kullanim-sartlari/' }, { ad: 'Yayın ilkeleri', yol: '/yayin-ilkeleri/' }] },
+  { ad: 'Olympos', l: [{ ad: 'Hakkımızda', yol: '/hakkinda/' }, { ad: 'İletişim', yol: '/iletisim/' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/' }, { ad: 'Kullanım şartları', yol: '/kullanim-sartlari/' }, { ad: 'Hesap silme', yol: '/hesap-silme/' }, { ad: 'Yayın ilkeleri', yol: '/yayin-ilkeleri/' }] },
 ];
 const kunye = [SITE.unvan, SITE.adres, SITE.telefon, SITE.eposta, SITE.vergi].filter(Boolean);
 ---

@@ -16,7 +16,7 @@ const kunye = [['Unvan', SITE.unvan], ['Adres', SITE.adres], ['Vergi', SITE.verg
   <header class="kap ust"><Iz iz={iz} /><h1>İletişim</h1><p class="giris">Bir hata gördüyseniz telefon modelinizi ve hangi ekranda olduğunuzu da yazın, daha çabuk çözeriz.</p></header>
   <div class="kap yollar">{yol.map((y) => <a href={y.url} target={y.url.startsWith('http') ? '_blank' : undefined} rel="noopener"><Ikon ad={y.ikon} boy={36} /><span><b>{y.ad}</b><strong>{y.d}</strong><em>{y.not}</em></span><Ikon ad="ok" boy={26} /></a>)}</div>
   {kunye.length > 0 && <dl class="kap kunye">{kunye.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
-  <div class="kap son"><Bag baslik="Yazmadan önce bakın" l={[{ ad: 'Sık sorulan sorular', yol: '/sss/', not: 'Kayıt, gizlilik, hesap türleri' }, { ad: 'Antrenörler için', yol: '/antrenorler-icin/', not: 'Profil nasıl açılır' }, { ad: 'Salonlar için', yol: '/salonlar-icin/', not: 'Haritada nasıl görünürsünüz' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/', not: 'Hangi verileri tutuyoruz' }]} /></div>
+  <div class="kap son"><Bag baslik="Yazmadan önce bakın" l={[{ ad: 'Sık sorulan sorular', yol: '/sss/', not: 'Kayıt, gizlilik, hesap türleri' }, { ad: 'Antrenörler için', yol: '/antrenorler-icin/', not: 'Profil nasıl açılır' }, { ad: 'Salonlar için', yol: '/salonlar-icin/', not: 'Haritada nasıl görünürsünüz' }, { ad: 'Gizlilik politikası', yol: '/gizlilik/', not: 'Hangi verileri tutuyoruz' }, { ad: 'Hesap silme', yol: '/hesap-silme/', not: 'Hesabınızı ve verilerinizi silin' }]} /></div>
 </Taban>
 <style>
   .yollar { display: grid; gap: 1rem; }

@@ -157,7 +157,7 @@ const temaDegistir = () => {
 let govde;
 const cerceve = () => {
   govde = el('main', { id: 'govde', tabIndex: -1 });
-  const bag = ([ad, { baslik }]) => el('a', { href: `#${ad}`, 'data-ekran': ad }, simge(ad, 23), el('span', {}, baslik));
+  const bag = ([ad, { baslik, kisa = baslik }]) => el('a', { href: `#${ad}`, 'data-ekran': ad, 'aria-label': baslik }, simge(ad, 23), el('span', { className: 'uzun' }, baslik), el('span', { className: 'kisa' }, kisa));
   kok.replaceChildren(
     el('div', { className: 'cerceve' },
       el('header', { className: 'ray' },
@@ -658,12 +658,83 @@ const oneriler = async () => {
   return [ust('Öneriler'), liste.children.length ? liste : el('div', { className: 'kart bos' }, el('p', {}, 'Uygulamadan gönderilen hareket önerileri ve geri bildirimler burada görünür.')), el('div', { className: 'ortala' }, daha)];
 };
 
+// ── Şikayetler ────────────────────────────────────────
+
+const ICERIK = { user: 'Profil', workout: 'Antrenman', program: 'Program', message: 'Mesaj', workout_comment: 'Antrenman yorumu', program_comment: 'Program yorumu', post_comment: 'Gönderi yorumu' };
+const NEDEN = { spam: 'Spam ya da dolandırıcılık', harassment: 'Taciz ya da zorbalık', hate: 'Nefret söylemi', sexual: 'Müstehcen içerik', violence: 'Şiddet ya da tehlikeli davranış', false: 'Yanlış ya da yanıltıcı bilgi', other: 'Başka bir neden' };
+const KARAR = { removed: 'İçerik kaldırıldı', suspended: 'Hesap askıya alındı', dismissed: 'İşlem gerekmedi' };
+
+const sikayetler = async () => {
+  const liste = el('ul', { className: 'notlar sikayetler' });
+  const bos = el('p', { className: 'kart' });
+  let sayfa = 0;
+  let kapali = false;
+  const kisi = (k) => (k ? k.username : 'Silinmiş hesap');
+
+  const satir = (n) => {
+    const uyari = el('p', { className: 'uyari', role: 'alert' });
+    const karar = (action, yazi, soru, sonuc, sinif = '') => {
+      const dugme = el('button', { type: 'button', className: `dugme ${sinif}`, onclick: () => {
+        if (soru && !dugme.dataset.emin) {
+          dugme.dataset.emin = '1';
+          dugme.textContent = soru;
+          return;
+        }
+        void calistir(dugme, async () => {
+          await iste('POST', `/admin/reports/${n._id}`, { action });
+          haber(sonuc);
+          await getir(0);
+        }, uyari);
+      } }, yazi);
+      return dugme;
+    };
+    const ac = el('button', { type: 'button', className: 'dugme', onclick: () => calistir(ac, async () => {
+      await iste('DELETE', `/admin/users/${n.owner._id}/suspend`);
+      haber('Hesap yeniden açıldı.');
+      await getir(0);
+    }, uyari) }, 'Hesabı yeniden aç');
+    return el('li', { className: 'kart' },
+      el('div', { className: 'sikayetust' }, el('b', {}, NEDEN[n.reason] ?? n.reason), el('small', {}, `${ICERIK[n.kind] ?? n.kind}, sahibi ${kisi(n.owner)}`)),
+      n.photo && el('img', { src: n.photo, alt: 'Şikayet edilen görsel', loading: 'lazy' }),
+      n.excerpt && el('p', {}, n.excerpt),
+      n.note && el('p', { className: 'soluk' }, `Not: ${n.note}`),
+      el('small', {}, `Şikayet eden ${kisi(n.reporter)}`), el('small', { className: 'sag' }, gunSaat(n.updatedAt)),
+      uyari,
+      n.status === 'open'
+        ? el('div', { className: 'kararlar' },
+            n.kind !== 'user' && karar('remove', 'İçeriği kaldır', 'Kaldırılsın mı?', 'İçerik kaldırıldı.', 'tehlike'),
+            n.owner && karar('suspend', 'Hesabı askıya al', 'Askıya alınsın mı?', 'Hesap askıya alındı.', 'tehlike'),
+            karar('dismiss', 'Sorun yok', null, 'Şikayet kapatıldı.'))
+        : el('div', { className: 'kararlar' }, el('small', {}, KARAR[n.status]), n.owner?.suspended && ac));
+  };
+
+  const daha = el('button', { type: 'button', className: 'dugme', onclick: () => calistir(daha, () => getir(sayfa + 1)) }, 'Daha fazla');
+  const getir = async (yeni) => {
+    const { rows, more } = await iste('GET', `/admin/reports?page=${yeni}${kapali ? '&closed=true' : ''}`);
+    sayfa = yeni;
+    if (!yeni) liste.replaceChildren();
+    liste.append(...rows.map(satir));
+    daha.hidden = !more;
+    bos.hidden = liste.children.length > 0;
+    bos.textContent = kapali ? 'Karara bağlanan şikayetler burada listelenir.' : 'Bekleyen şikayet yok.';
+  };
+  const turler = [[false, 'Bekleyen'], [true, 'Kapanan']].map(([deger, yazi]) =>
+    el('button', { type: 'button', 'aria-pressed': String(deger === kapali), onclick: ({ currentTarget }) => {
+      kapali = deger;
+      turler.forEach((d) => d.setAttribute('aria-pressed', String(d === currentTarget)));
+      void calistir(currentTarget, () => getir(0));
+    } }, yazi));
+  await getir(0);
+  return [ust('Şikayetler', el('div', { className: 'secici', role: 'group', 'aria-label': 'Durum' }, turler)), bos, liste, el('div', { className: 'ortala' }, daha)];
+};
+
 const EKRANLAR = {
   genel: { baslik: 'Genel', ciz: genel },
-  kisiler: { baslik: 'Kullanıcılar', ciz: kisiler },
-  egzersizler: { baslik: 'Egzersizler', ciz: egzersizler },
-  bildirimler: { baslik: 'Bildirimler', ciz: bildirimler },
-  oneriler: { baslik: 'Öneriler', ciz: oneriler },
+  kisiler: { baslik: 'Kullanıcılar', kisa: 'Üyeler', ciz: kisiler },
+  egzersizler: { baslik: 'Egzersizler', kisa: 'Egzersiz', ciz: egzersizler },
+  bildirimler: { baslik: 'Bildirimler', kisa: 'Bildirim', ciz: bildirimler },
+  sikayetler: { baslik: 'Şikayetler', kisa: 'Şikayet', ciz: sikayetler },
+  oneriler: { baslik: 'Öneriler', kisa: 'Öneri', ciz: oneriler },
 };
 
 const tema = localStorage.getItem('tema');

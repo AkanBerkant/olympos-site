@@ -1,0 +1,57 @@
+---
+import Belge from '../layouts/Belge.astro';
+const api = import.meta.env.PUBLIC_API_URL || 'https://api.theolympos.com';
+---
+<Belge baslik="Hesap silme" seo="Hesap silme | Olympos" aciklama="Olympos hesabınızı ve bütün verilerinizi uygulamadan ya da bu sayfadan nasıl sileceğiniz, nelerin silindiği." giris="Olympos hesabınızı uygulamadan ya da bu sayfadan silebilirsiniz.">
+  <h2>Uygulamadan</h2>
+  <p>Profil sekmesinde ayarları açın, en alttaki "Hesabı sil" satırına dokunun ve onaylayın.</p>
+  <h2>Bu sayfadan</h2>
+  <form class="arac" data-sil data-api={api}>
+    <div class="alanlar">
+      <div class="alan"><label for="hs-ad">Kullanıcı adı ya da e-posta</label><input id="hs-ad" name="username" autocomplete="username" autocapitalize="none" required /></div>
+      <div class="alan"><label for="hs-sifre">Şifre</label><input id="hs-sifre" name="password" type="password" autocomplete="current-password" required /></div>
+    </div>
+    <label class="onay"><input type="checkbox" name="onay" required /><span>Hesabımın ve bütün verilerimin geri dönüşü olmadan silineceğini anladım.</span></label>
+    <button class="dugme ana" type="submit">Hesabımı sil</button>
+    <p class="durum" role="status" aria-live="polite"></p>
+  </form>
+  <p>Şifrenizi hatırlamıyorsanız uygulamanın giriş ekranından yenileyebilirsiniz.</p>
+  <h2>Neler silinir</h2>
+  <ul><li>Profiliniz, e-posta adresiniz ve fotoğraflarınız</li><li>Antrenmanlarınız, programlarınız, rutinleriniz ve ölçümleriniz</li><li>Paylaşımlarınız, yorumlarınız, beğenileriniz ve mesajlarınız</li><li>Takip bağlarınız, bildirimleriniz ve geri bildirimleriniz</li></ul>
+  <p>Silme hemen gerçekleşir. Gecelik yedeklerdeki kopyalar en geç 7 gün içinde kaybolur.</p>
+  <p>Olympos Pro aboneliğiniz varsa hesabı silmek aboneliği durdurmaz; App Store ya da Google Play'deki abonelikler bölümünden ayrıca iptal edin.</p>
+</Belge>
+<style>
+  form { margin-top: 1.4rem; }
+  .onay { display: flex; gap: .8rem; align-items: flex-start; margin: 1.3rem 0; cursor: pointer; }
+  .onay input { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; accent-color: var(--altin); }
+  .durum { margin-top: 1rem; color: var(--murekkep); font-weight: 600; } .durum:empty { display: none; }
+</style>
+<script>
+  const form = document.querySelector('[data-sil]') as HTMLFormElement;
+  const durum = form.querySelector('.durum') as HTMLElement;
+  const dugme = form.querySelector('button') as HTMLButtonElement;
+  const iste = async (yontem: string, yol: string, secenek: RequestInit) => {
+    const yanit = await fetch(form.dataset.api + yol, { method: yontem, ...secenek }).catch(() => null);
+    if (!yanit) throw new Error('Sunucuya bağlanılamadı. Bağlantınızı kontrol edip tekrar deneyin.');
+    const veri = await yanit.json().catch(() => null);
+    if (yanit.ok) return veri;
+    throw new Error(yanit.status === 400 && typeof veri?.message === 'string' ? veri.message : 'İşlem yapılamadı. Biraz sonra tekrar deneyin.');
+  };
+  form.addEventListener('submit', async (olay) => {
+    olay.preventDefault();
+    const { username, password } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    dugme.disabled = true;
+    durum.textContent = 'Siliniyor';
+    try {
+      const { accessToken } = await iste('POST', '/auth/login', { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: username.trim(), password }) });
+      await iste('DELETE', '/user', { headers: { authorization: `Bearer ${accessToken}` } });
+      form.reset();
+      durum.textContent = 'Hesabınız ve bütün verileriniz silindi.';
+    } catch (hata) {
+      durum.textContent = (hata as Error).message;
+    } finally {
+      dugme.disabled = false;
+    }
+  });
+</script>

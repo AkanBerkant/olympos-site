@@ -12,7 +12,7 @@ export const SITE = {
   unvan: '',
   adres: '',
   vergi: '',
-  guncelleme: '2026-12-23',
+  guncelleme: '2026-12-25',
 };
 
 export const MENU = {
