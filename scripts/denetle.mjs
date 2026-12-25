@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const K = 'dist'; const h = []; const uy = [];
 const gez = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? gez(join(d, e.name)) : [join(d, e.name)]);
-const dosya = gez(K); const html = dosya.filter((f) => f.endsWith('.html'));
+const dosya = gez(K); const html = dosya.filter((f) => f.endsWith('.html') && f !== join(K, 'panel', 'index.html')); // panel: aramaya kapalı, siteden bağlantısız
 const coz = (s) => s.replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/&amp;/g, '&');
 const kimlik = {}; const oku = {};
 for (const f of html) { oku[f] = readFileSync(f, 'utf8'); kimlik['/' + f.slice(K.length + 1).replace(/index\.html$/, '')] = new Set([...oku[f].matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])); }

@@ -1,0 +1,538 @@
+// Yönetim paneli. Sunucudan gelen her metin düz metin olarak yazılır (textContent), HTML olarak değil.
+const API = document.body.dataset.api;
+const OTURUM = 'panel-oturum';
+const kok = document.getElementById('panel');
+
+const TURLER = { user: 'Sporcu', trainer: 'Antrenör', gym: 'Salon' };
+const HEDEFLER = { all: 'Herkes', user: 'Sporcular', trainer: 'Antrenörler', gym: 'Salonlar' };
+const SEKMELER = { Home: 'Home', Arete: 'Arete', Delphi: 'Delphi' };
+const GUNLER = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+// ── Araçlar ───────────────────────────────────────────
+
+const el = (ad, ozellik = {}, ...icerik) => {
+  const dugum = document.createElement(ad);
+  for (const [anahtar, deger] of Object.entries(ozellik ?? {})) {
+    if (deger === undefined || deger === null || deger === false) continue;
+    if (anahtar.startsWith('on')) dugum.addEventListener(anahtar.slice(2), deger);
+    else if (anahtar in dugum && !['list', 'form'].includes(anahtar)) dugum[anahtar] = deger;
+    else dugum.setAttribute(anahtar, deger === true ? '' : deger);
+  }
+  dugum.append(...icerik.flat(3).filter((x) => x !== undefined && x !== null && x !== false));
+  return dugum;
+};
+
+const simge = (ad, boy = 22) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  for (const [k, v] of Object.entries({ width: boy, height: boy, 'aria-hidden': 'true', class: 'simge' })) svg.setAttribute(k, v);
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', `#s-${ad}`);
+  svg.append(use);
+  return svg;
+};
+
+const sayi = new Intl.NumberFormat('tr-TR').format;
+const tarih = (secenek) => {
+  const bicim = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', ...secenek });
+  return (deger) => bicim.format(new Date(deger));
+};
+const gunAy = tarih({ day: 'numeric', month: 'long' });
+const gunAyYil = tarih({ day: 'numeric', month: 'short', year: 'numeric' });
+const gunSaat = tarih({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+/** Türkiye saatiyle şu an: haftanın günü (pazartesi 1) ve gün içindeki dakika. */
+const simdi = () => {
+  const an = new Date(Date.now() + 3 * 60 * 60 * 1000);
+  return { gun: an.getUTCDay() || 7, dakika: an.getUTCHours() * 60 + an.getUTCMinutes() };
+};
+const dakikaOf = (saat) => Number(saat.slice(0, 2)) * 60 + Number(saat.slice(3));
+
+const gunMetni = (gunler) => {
+  const s = gunler.join('');
+  if (s === '1234567') return 'Her gün';
+  if (s === '12345') return 'Hafta içi';
+  if (s === '67') return 'Hafta sonu';
+  return gunler.map((g) => GUNLER[g - 1]).join(', ');
+};
+
+let haberSaati;
+const haber = (metin, hata = false) => {
+  const kutu = document.getElementById('haber');
+  // Popover en üst katmandadır: açık pencerenin arkasında kalmaz
+  kutu.hidePopover?.();
+  kutu.textContent = metin;
+  kutu.classList.toggle('hata', hata);
+  kutu.showPopover?.();
+  clearTimeout(haberSaati);
+  haberSaati = setTimeout(() => kutu.hidePopover?.(), 4500);
+};
+
+// ── Sunucu ────────────────────────────────────────────
+
+class Hata extends Error {}
+
+const iste = async (yontem, yol, govde) => {
+  const anahtar = sessionStorage.getItem(OTURUM);
+  let yanit;
+  try {
+    yanit = await fetch(API + yol, {
+      method: yontem,
+      headers: { ...(anahtar && { authorization: `Bearer ${anahtar}` }), ...(govde && { 'content-type': 'application/json' }) },
+      body: govde && JSON.stringify(govde),
+    });
+  } catch {
+    throw new Hata('Sunucuya bağlanılamadı. İnternetini kontrol edip tekrar dene.');
+  }
+  const veri = await yanit.json().catch(() => null);
+  if (yanit.ok) return veri;
+  if (yanit.status === 401 || yanit.status === 403) {
+    cik();
+    throw new Hata(yanit.status === 403 ? 'Bu hesabın panel yetkisi yok.' : 'Oturum kapandı, tekrar giriş yap.');
+  }
+  const metin = veri?.message;
+  throw new Hata(typeof metin === 'string' && /\s/.test(metin) && metin !== 'Bad Request' ? metin : 'İşlem yapılamadı. Tekrar dene.');
+};
+
+const cik = () => {
+  sessionStorage.removeItem(OTURUM);
+  document.querySelector('dialog[open]')?.close();
+  girisEkrani();
+};
+
+/** Düğme iş bitene kadar kilitlenir; hata ekranda söylenir. */
+const calistir = async (dugme, is, hataYeri) => {
+  dugme.disabled = true;
+  dugme.setAttribute('aria-busy', 'true');
+  if (hataYeri) hataYeri.textContent = '';
+  try {
+    await is();
+  } catch (hata) {
+    const metin = hata instanceof Hata ? hata.message : 'Beklenmeyen bir sorun oldu.';
+    if (hataYeri?.isConnected) hataYeri.textContent = metin;
+    else haber(metin, true);
+    if (!(hata instanceof Hata)) console.error(hata);
+  } finally {
+    dugme.disabled = false;
+    dugme.removeAttribute('aria-busy');
+  }
+};
+
+// ── Giriş ─────────────────────────────────────────────
+
+const girisEkrani = () => {
+  const ad = el('input', { id: 'ad', name: 'username', autocomplete: 'username', autocapitalize: 'none', required: true });
+  const sifre = el('input', { id: 'sifre', name: 'password', type: 'password', autocomplete: 'current-password', required: true });
+  const uyari = el('p', { className: 'uyari', role: 'alert' });
+  const dugme = el('button', { className: 'dugme ana genis', type: 'submit' }, 'Giriş yap');
+  const gonder = (olay) => {
+    olay.preventDefault();
+    calistir(dugme, async () => {
+      const { accessToken, user } = await iste('POST', '/auth/login', { username: ad.value.trim(), password: sifre.value });
+      if (!user.isAdmin) throw new Hata('Bu hesabın panel yetkisi yok.');
+      sessionStorage.setItem(OTURUM, accessToken);
+      cerceve();
+    }, uyari);
+  };
+  kok.replaceChildren(
+    el('main', { className: 'giris' },
+      el('form', { className: 'kart', onsubmit: gonder },
+        el('img', { src: '/simge.svg', alt: '', width: 56, height: 56 }),
+        el('h1', {}, 'Olympos Panel'),
+        el('p', { className: 'soluk' }, 'Uygulamadaki hesabınla giriş yap.'),
+        el('label', { htmlFor: 'ad' }, 'Kullanıcı adı ya da e-posta'), ad,
+        el('label', { htmlFor: 'sifre' }, 'Şifre'), sifre,
+        uyari, dugme)));
+  ad.focus();
+};
+
+// ── Çerçeve ───────────────────────────────────────────
+
+const temaDegistir = () => {
+  const koyu = (document.documentElement.dataset.tema || (matchMedia('(prefers-color-scheme: light)').matches ? 'acik' : 'koyu')) === 'koyu';
+  document.documentElement.dataset.tema = koyu ? 'acik' : 'koyu';
+  localStorage.setItem('tema', koyu ? 'acik' : 'koyu');
+};
+
+let govde;
+const cerceve = () => {
+  govde = el('main', { id: 'govde', tabIndex: -1 });
+  const bag = ([ad, { baslik }]) => el('a', { href: `#${ad}`, 'data-ekran': ad }, simge(ad, 23), el('span', {}, baslik));
+  kok.replaceChildren(
+    el('div', { className: 'cerceve' },
+      el('header', { className: 'ray' },
+        el('img', { src: '/simge.svg', alt: 'Olympos', width: 44, height: 44 }),
+        el('nav', { 'aria-label': 'Panel' }, Object.entries(EKRANLAR).map(bag)),
+        el('div', { className: 'rayalt' },
+          el('button', { type: 'button', 'aria-label': 'Açık ya da koyu tema', title: 'Tema', onclick: temaDegistir }, simge('tema')),
+          el('button', { type: 'button', 'aria-label': 'Çıkış yap', title: 'Çıkış yap', onclick: cik }, simge('cikis')))),
+      govde));
+  goster();
+};
+
+let sira = 0;
+const goster = async () => {
+  if (!sessionStorage.getItem(OTURUM)) return;
+  const ad = EKRANLAR[location.hash.slice(1)] ? location.hash.slice(1) : 'genel';
+  const { baslik, ciz } = EKRANLAR[ad];
+  const bu = ++sira;
+  document.title = `${baslik} | Olympos Panel`;
+  for (const bag of document.querySelectorAll('[data-ekran]')) {
+    if (bag.dataset.ekran === ad) bag.setAttribute('aria-current', 'page');
+    else bag.removeAttribute('aria-current');
+  }
+  govde.replaceChildren(el('div', { className: 'ustbilgi' }, el('h1', {}, baslik)), el('div', { className: 'bekle', 'aria-label': 'Yükleniyor' }));
+  scrollTo(0, 0);
+  try {
+    const icerik = await ciz();
+    if (bu === sira) govde.replaceChildren(...icerik.filter(Boolean));
+  } catch (hata) {
+    if (!(hata instanceof Hata)) console.error(hata);
+    if (bu !== sira) return;
+    if (!sessionStorage.getItem(OTURUM)) return haber(hata.message, true);
+    govde.replaceChildren(
+      el('div', { className: 'ustbilgi' }, el('h1', {}, baslik)),
+      el('div', { className: 'kart bos' }, el('p', {}, hata instanceof Hata ? hata.message : 'Sayfa açılamadı.'),
+        el('button', { type: 'button', className: 'dugme', onclick: goster }, 'Tekrar dene')));
+  }
+};
+
+const ust = (baslik, ...sag) => el('div', { className: 'ustbilgi' }, el('h1', {}, baslik), sag.length > 0 && el('div', { className: 'islemler' }, sag));
+
+// ── Genel ─────────────────────────────────────────────
+
+const topla = (gunler, alan) => gunler.reduce((t, g) => t + g[alan], 0);
+
+/** Eksen üst sınırı: 4'e bölünen yuvarlak sayı. */
+const tavan = (enCok) => {
+  if (enCok <= 4) return 4;
+  const us = 10 ** Math.floor(Math.log10(enCok));
+  return [1, 2, 4, 8, 10].map((k) => k * us).find((k) => k >= enCok && k % 4 === 0) ?? Math.ceil(enCok / 4) * 4;
+};
+
+const sutunlar = (gunler, alan, birim) => {
+  const sinir = tavan(Math.max(...gunler.map((g) => g[alan])));
+  const ipucu = el('div', { className: 'ipucu', hidden: true });
+  const cubuklar = gunler.map((g) => el('i', { style: `--b:${g[alan] / sinir}`, className: g[alan] ? 'dolu' : '' }));
+  const alanEl = el('div', { className: 'cubuklar' }, cubuklar);
+  const sec = (olay) => {
+    const kutu = alanEl.getBoundingClientRect();
+    const n = Math.min(gunler.length - 1, Math.max(0, Math.floor(((olay.clientX - kutu.left) / kutu.width) * gunler.length)));
+    cubuklar.forEach((c, i) => c.classList.toggle('secili', i === n));
+    ipucu.hidden = false;
+    ipucu.replaceChildren(el('b', {}, `${sayi(gunler[n][alan])} ${birim}`), gunAy(gunler[n].date));
+    ipucu.style.left = `clamp(3.6rem, ${((n + 0.5) / gunler.length) * 100}%, 100% - 3.6rem)`;
+  };
+  const birak = () => { ipucu.hidden = true; cubuklar.forEach((c) => c.classList.remove('secili')); };
+  alanEl.addEventListener('pointermove', sec);
+  alanEl.addEventListener('pointerdown', sec);
+  alanEl.addEventListener('pointerleave', birak);
+  return el('figure', { className: 'grafik' },
+    el('div', { className: 'cizim', 'aria-hidden': 'true' },
+      el('div', { className: 'eksen' }, [sinir, sinir / 2, 0].map((d) => el('span', {}, sayi(d)))),
+      el('div', { className: 'tuval' }, alanEl, ipucu)),
+    el('div', { className: 'gunler', 'aria-hidden': 'true' }, [0, 10, 19, 29].map((i) => el('span', {}, gunAy(gunler[i].date)))),
+    el('table', { className: 'gizli' }, el('caption', {}, `Son 30 gün, ${birim}`),
+      el('tbody', {}, gunler.map((g) => el('tr', {}, el('th', { scope: 'row' }, gunAy(g.date)), el('td', {}, sayi(g[alan])))))));
+};
+
+const cubukListe = (satirlar) => {
+  const enCok = Math.max(1, ...satirlar.map(([, n]) => n));
+  return el('ul', { className: 'yatay' }, satirlar.map(([ad, n]) =>
+    el('li', {}, el('span', {}, ad), el('b', {}, sayi(n)), el('i', { style: `--b:${n / enCok}`, className: n ? 'dolu' : '' }))));
+};
+
+const siradaki = (liste) => {
+  const { gun, dakika } = simdi();
+  const adaylar = liste.filter((h) => h.active).flatMap((h) => h.days.map((g) => {
+    const uzak = ((g - gun + 7) % 7) * 1440 + dakikaOf(h.time) - dakika;
+    return { ...h, uzak: uzak <= 0 ? uzak + 7 * 1440 : uzak };
+  }));
+  return adaylar.sort((a, b) => a.uzak - b.uzak)[0];
+};
+
+const genel = async () => {
+  const [veri, liste] = await Promise.all([iste('GET', '/admin/overview'), iste('GET', '/admin/reminders')]);
+  const { kinds, phones, pro, workouts, active, days } = veri;
+  const hafta = days.slice(-7);
+  const kutu = (ad, deger, alt) => el('div', { className: 'kart sayi' }, el('h2', {}, ad), el('strong', {}, sayi(deger)), alt && el('p', {}, alt));
+  const grafikYeri = el('div', {});
+  const OLCU = { users: ['Yeni üye', 'yeni üye'], workouts: ['Antrenman', 'antrenman'] };
+  const secim = Object.entries(OLCU).map(([alan, [ad]]) => el('button', { type: 'button', onclick: () => cizGrafik(alan), 'data-alan': alan }, ad));
+  const toplam = el('p', { className: 'buyuk' });
+  const cizGrafik = (alan) => {
+    secim.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.alan === alan)));
+    toplam.replaceChildren(el('strong', {}, sayi(topla(days, alan))), ` ${OLCU[alan][1]}`);
+    grafikYeri.replaceChildren(sutunlar(days, alan, OLCU[alan][1]));
+  };
+  cizGrafik('users');
+  const sonraki = siradaki(liste);
+  return [
+    ust('Genel'),
+    el('div', { className: 'izgara' },
+      kutu('Kullanıcı', Object.values(kinds).reduce((a, b) => a + b, 0), `Son 7 günde ${sayi(topla(hafta, 'users'))} yeni üye`),
+      kutu('Antrenman yapan', active, 'Son 7 günde'),
+      kutu('Biten antrenman', workouts, `Son 7 günde ${sayi(topla(hafta, 'workouts'))}`),
+      kutu('Pro üye', pro),
+      el('section', { className: 'kart genisk' },
+        el('div', { className: 'kartust' }, el('h2', {}, 'Son 30 gün'), el('div', { className: 'secici', role: 'group', 'aria-label': 'Ölçü' }, secim)),
+        toplam, grafikYeri),
+      el('a', { className: 'kart sonraki', href: '#bildirimler' },
+        el('h2', {}, 'Sıradaki hatırlatma'),
+        sonraki
+          ? [el('strong', {}, sonraki.time), el('p', {}, el('b', {}, sonraki.tr.title), sonraki.tr.body), el('small', {}, gunMetni(sonraki.days))]
+          : el('p', {}, 'Kurulu hatırlatma yok.')),
+      el('section', { className: 'kart' }, el('h2', {}, 'Hesap türleri'), cubukListe(Object.entries(TURLER).map(([k, ad]) => [ad, kinds[k] || 0]))),
+      el('section', { className: 'kart' }, el('h2', {}, 'Bildirim alan telefonlar'), cubukListe([['iPhone', phones.ios || 0], ['Android', phones.android || 0]]))),
+  ];
+};
+
+// ── Kullanıcılar ──────────────────────────────────────
+
+const bulunan = { search: '', kind: 'all' };
+
+const kisiler = async () => {
+  const govdeSatir = el('tbody', {});
+  const adet = el('p', { className: 'soluk adet', role: 'status' });
+  const daha = el('button', { type: 'button', className: 'dugme', onclick: () => calistir(daha, () => getir(sayfa + 1)) }, 'Daha fazla');
+  const bos = el('p', { className: 'bosluk', hidden: true }, 'Aramana uyan kullanıcı yok.');
+  let sayfa = 0;
+  let tur = 0;
+
+  const satir = (k) => el('tr', {},
+    el('td', {}, el('div', { className: 'kisi' },
+      k.photo?.startsWith(API) ? el('img', { src: k.photo, alt: '', width: 40, height: 40, loading: 'lazy' }) : el('span', { className: 'harf', 'aria-hidden': 'true' }, (k.name || k.username)[0].toLocaleUpperCase('tr')),
+      el('div', {}, el('b', {}, k.name || k.username), el('small', {}, `${k.username}, ${k.email}`)))),
+    el('td', { 'data-ad': 'Tür' }, TURLER[k.accountType] + (k.isPremium ? ', Pro' : '')),
+    el('td', { 'data-ad': 'Antrenman', className: 'sag' }, sayi(k.workoutCount)),
+    el('td', { 'data-ad': 'Katılım', className: 'sag' }, gunAyYil(k.createdAt)));
+
+  const getir = async (yeni) => {
+    const bu = ++tur;
+    const veri = await iste('GET', `/admin/users?${new URLSearchParams({ ...bulunan, page: yeni })}`);
+    if (bu !== tur) return;
+    sayfa = yeni;
+    if (!yeni) govdeSatir.replaceChildren();
+    govdeSatir.append(...veri.rows.map(satir));
+    adet.textContent = `${sayi(veri.total)} kullanıcı`;
+    daha.hidden = !veri.more;
+    bos.hidden = veri.total > 0;
+  };
+  const yenile = () => getir(0).catch((hata) => haber(hata.message, true));
+
+  let bekle;
+  const ara = el('input', {
+    type: 'search', value: bulunan.search, placeholder: 'Ad, kullanıcı adı ya da e-posta', 'aria-label': 'Kullanıcı ara', maxLength: 60,
+    oninput: () => { bulunan.search = ara.value.trim(); clearTimeout(bekle); bekle = setTimeout(yenile, 250); },
+  });
+  const turler = Object.entries({ all: 'Hepsi', user: 'Sporcu', trainer: 'Antrenör', gym: 'Salon', pro: 'Pro' }).map(([k, ad]) =>
+    el('button', { type: 'button', 'aria-pressed': String(bulunan.kind === k), onclick: ({ currentTarget }) => {
+      bulunan.kind = k;
+      turler.forEach((d) => d.setAttribute('aria-pressed', String(d === currentTarget)));
+      yenile();
+    } }, ad));
+
+  await getir(0);
+  return [
+    ust('Kullanıcılar'),
+    el('div', { className: 'suzgec' }, el('label', { className: 'arama' }, simge('ara', 20), ara), el('div', { className: 'secici', role: 'group', 'aria-label': 'Hesap türü' }, turler)),
+    adet,
+    el('div', { className: 'kart tablo' },
+      el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Kişi'), el('th', { scope: 'col' }, 'Tür'), el('th', { scope: 'col', className: 'sag' }, 'Antrenman'), el('th', { scope: 'col', className: 'sag' }, 'Katılım'))), govdeSatir), bos),
+    el('div', { className: 'ortala' }, daha),
+  ];
+};
+
+// ── Bildirimler ───────────────────────────────────────
+
+const secimler = (ad, etiket, secenek, secili, coklu = false) =>
+  el('fieldset', {}, el('legend', {}, etiket), el('div', { className: 'haplar' }, secenek.map(([deger, yazi]) =>
+    el('label', {}, el('input', { type: coklu ? 'checkbox' : 'radio', name: ad, value: deger, checked: coklu ? secili.includes(deger) : secili === deger }), el('span', {}, yazi)))));
+
+/** Hatırlatma kurma, düzenleme ve elle gönderme aynı pencereyi kullanır. */
+const pencere = ({ elle, kayit, bitince }) => {
+  const h = kayit ?? { tr: {}, screen: 'Home', audience: 'all', time: '09:00', days: [1, 2, 3, 4, 5, 6, 7], active: true };
+  const alan = (ad, etiket, deger, sinir, uzun) => {
+    const kalan = el('small', {});
+    const giris = el(uzun ? 'textarea' : 'input', { name: ad, id: ad, maxLength: sinir, value: deger ?? '', rows: uzun ? 3 : undefined, oninput: () => guncelle() });
+    giris.kalan = () => (kalan.textContent = `${giris.value.length}/${sinir}`);
+    return el('div', { className: 'alan' }, el('label', { htmlFor: ad }, etiket), kalan, giris);
+  };
+  const uyari = el('p', { className: 'uyari', role: 'alert' });
+  const onizleme = { baslik: el('b', {}), metin: el('p', {}), saat: el('span', {}) };
+  const kaydet = el('button', { type: 'submit', className: 'dugme ana' });
+  const dene = el('button', { type: 'button', className: 'dugme' }, simge('telefon', 20), 'Telefonumda dene');
+  const sil = kayit && el('button', { type: 'button', className: 'dugme tehlike' }, simge('sil', 20), 'Sil');
+  const form = el('form', { noValidate: true },
+    el('div', { className: 'penust' }, el('h2', {}, elle ? 'Bildirim gönder' : kayit ? 'Hatırlatmayı düzenle' : 'Yeni hatırlatma'),
+      el('button', { type: 'button', className: 'yuvarlak', 'aria-label': 'Kapat', onclick: () => kutu.close() }, simge('kapat'))),
+    el('div', { className: 'pengovde' },
+      el('div', { className: 'alanlar' },
+        alan('baslik', 'Başlık', h.tr.title, 60),
+        alan('metin', 'Metin', h.tr.body, 180, true),
+        el('details', { open: !!h.en }, el('summary', {}, 'İngilizce metin'),
+          el('p', { className: 'soluk' }, 'Boş bırakırsan bildirim yalnız Türkçe kullanan telefonlara gider.'),
+          alan('enBaslik', 'İngilizce başlık', h.en?.title, 60),
+          alan('enMetin', 'İngilizce metin', h.en?.body, 180, true)),
+        !elle && el('div', { className: 'alan kisa' }, el('label', { htmlFor: 'saat' }, 'Saat (Türkiye)'), el('input', { type: 'time', id: 'saat', name: 'saat', value: h.time, required: true, oninput: () => guncelle() })),
+        !elle && secimler('gun', 'Günler', GUNLER.map((g, i) => [i + 1, g]), h.days, true),
+        secimler('hedef', 'Kime', Object.entries(HEDEFLER), h.audience),
+        secimler('sekme', 'Dokununca açılsın', Object.entries(SEKMELER), h.screen)),
+      el('div', { className: 'ekran', 'aria-hidden': 'true' },
+        el('div', { className: 'ekransaat' }, onizleme.saat),
+        el('div', { className: 'balon' }, el('img', { src: '/simge.svg', alt: '', width: 38, height: 38 }), el('div', {}, onizleme.baslik, onizleme.metin)))),
+    uyari,
+    el('div', { className: 'penalt' }, sil, el('span', { className: 'it' }), dene, kaydet));
+  const kutu = el('dialog', { onclose: () => kutu.remove() }, form);
+  const deger = (ad) => form.elements[ad].value.trim();
+  const isaretli = (ad) => [...form.querySelectorAll(`[name=${ad}]:checked`)].map((g) => g.value);
+
+  const oku = () => ({
+    tr: { title: deger('baslik'), body: deger('metin') },
+    ...((deger('enBaslik') || deger('enMetin')) && { en: { title: deger('enBaslik'), body: deger('enMetin') } }),
+    audience: isaretli('hedef')[0],
+    screen: isaretli('sekme')[0],
+  });
+
+  let erisim;
+  let hazir = 0;
+  const guncelle = () => {
+    form.querySelectorAll('input[maxlength], textarea').forEach((g) => g.kalan?.());
+    onizleme.baslik.textContent = deger('baslik') || 'Başlık';
+    onizleme.metin.textContent = deger('metin') || 'Bildirim metni burada görünür.';
+    onizleme.saat.textContent = elle ? tarih({ hour: '2-digit', minute: '2-digit' })(Date.now()) : form.elements.saat.value || '09:00';
+    hazir = 0;
+    uyari.textContent = '';
+    if (!elle) kaydet.replaceChildren('Kaydet');
+    else {
+      const n = erisim && erisim.tr + (oku().en ? erisim.en : 0);
+      kaydet.disabled = !n;
+      kaydet.replaceChildren(simge('gonder', 20), n === undefined ? 'Gönder' : n ? `${sayi(n)} telefona gönder` : 'Gidecek telefon yok');
+    }
+  };
+  const erisimAl = async () => {
+    const hedef = isaretli('hedef')[0];
+    erisim = undefined;
+    guncelle();
+    try {
+      const sonuc = await iste('GET', `/admin/pushes/reach?audience=${hedef}`);
+      if (isaretli('hedef')[0] === hedef) { erisim = sonuc; guncelle(); }
+    } catch (hata) { uyari.textContent = hata.message; }
+  };
+  form.addEventListener('change', (olay) => (elle && olay.target.name === 'hedef' ? erisimAl() : guncelle()));
+
+  dene.addEventListener('click', () => calistir(dene, async () => {
+    const { targeted, sent } = await iste('POST', '/admin/pushes/test', oku());
+    if (!targeted) throw new Hata('Bu hesapla uygulamaya giriş yapılmış, bildirimi açık bir telefon yok.');
+    if (!sent) throw new Hata('Bildirim telefona gönderilemedi.');
+    haber('Telefonuna gönderildi.');
+  }, uyari));
+  sil?.addEventListener('click', () => {
+    if (!sil.dataset.emin) { sil.dataset.emin = '1'; sil.lastChild.textContent = 'Silinsin mi?'; return; }
+    calistir(sil, async () => { await iste('DELETE', `/admin/reminders/${kayit._id}`); kutu.close(); haber('Hatırlatma silindi.'); bitince(); }, uyari);
+  });
+  const anahtar = crypto.randomUUID();
+  form.addEventListener('submit', (olay) => {
+    olay.preventDefault();
+    if (elle && !hazir) {
+      if (!deger('baslik') || !deger('metin')) { uyari.textContent = 'Başlık ve metin yazılmalı.'; return; }
+      hazir = Date.now();
+      uyari.textContent = '';
+      kaydet.replaceChildren('Eminim, gönder');
+      return;
+    }
+    // Çift tıklama onayı atlamasın
+    if (elle && Date.now() - hazir < 600) return;
+    calistir(kaydet, async () => {
+      if (elle) {
+        const { targeted, sent } = await iste('POST', '/admin/pushes', { ...oku(), key: anahtar });
+        haber(sent === targeted ? `${sayi(sent)} telefona gönderildi.` : `${sayi(targeted)} telefondan ${sayi(sent)} tanesine ulaştı.`);
+      } else {
+        const govdesi = { ...oku(), time: form.elements.saat.value, days: isaretli('gun').map(Number), active: h.active };
+        await iste(kayit ? 'PUT' : 'POST', `/admin/reminders${kayit ? `/${kayit._id}` : ''}`, govdesi);
+        haber('Hatırlatma kaydedildi.');
+      }
+      kutu.close();
+      bitince();
+    }, uyari);
+  });
+
+  document.body.append(kutu);
+  kutu.showModal();
+  if (!kayit && matchMedia('(hover: hover)').matches) form.elements.baslik.focus();
+  if (elle) erisimAl(); else guncelle();
+};
+
+const gunCizgisi = (liste) => {
+  const { gun, dakika } = simdi();
+  const yer = (d) => `left:${(d / 1440) * 100}%`;
+  const bugun = liste.filter((h) => h.active && h.days.includes(gun));
+  return el('section', { className: 'kart cizgi' },
+    el('div', { className: 'kartust' }, el('h2', {}, 'Bugün'), el('p', { className: 'soluk' }, bugun.length ? `${bugun.length} hatırlatma` : 'Bugün hatırlatma yok')),
+    el('div', { className: 'gun', 'aria-hidden': 'true' },
+      el('i', { className: 'gecen', style: `width:${(dakika / 1440) * 100}%` }),
+      bugun.map((h) => el('span', { className: dakikaOf(h.time) <= dakika ? 'nokta gitti' : 'nokta', style: yer(dakikaOf(h.time)), title: `${h.time} ${h.tr.title}` })),
+      el('span', { className: 'simdi', style: yer(dakika) })),
+    el('div', { className: 'saatler', 'aria-hidden': 'true' }, ['00', '06', '12', '18', '24'].map((s) => el('span', {}, s))));
+};
+
+const bildirimler = async () => {
+  const [liste, gecmis] = await Promise.all([iste('GET', '/admin/reminders'), iste('GET', '/admin/pushes')]);
+  const bitince = () => goster();
+  const satir = (h) => {
+    const anahtar = el('button', { type: 'button', role: 'switch', className: 'anahtar', 'aria-checked': String(h.active), 'aria-label': `${h.time} ${h.tr.title}`, onclick: () => calistir(anahtar, async () => {
+      const { _id, createdAt, updatedAt, ...alanlar } = h;
+      await iste('PUT', `/admin/reminders/${_id}`, { ...alanlar, active: !h.active });
+      goster();
+    }) }, el('i', {}));
+    return el('li', { className: h.active ? '' : 'kapali' },
+      el('button', { type: 'button', className: 'hatirlatma', onclick: () => pencere({ kayit: h, bitince }) },
+        el('strong', {}, h.time),
+        el('span', {}, el('b', {}, h.tr.title), el('span', {}, h.tr.body), el('small', {}, `${gunMetni(h.days)}, ${HEDEFLER[h.audience].toLocaleLowerCase('tr')}`))),
+      anahtar);
+  };
+  return [
+    ust('Bildirimler',
+      el('button', { type: 'button', className: 'dugme', onclick: () => pencere({ bitince }) }, simge('arti', 20), 'Yeni hatırlatma'),
+      el('button', { type: 'button', className: 'dugme ana', onclick: () => pencere({ elle: true, bitince }) }, simge('gonder', 20), 'Şimdi gönder')),
+    gunCizgisi(liste),
+    el('div', { className: 'ikili' },
+      el('section', { className: 'kart' }, el('h2', {}, 'Hatırlatma takvimi'),
+        liste.length ? el('ul', { className: 'takvim' }, liste.map(satir)) : el('p', { className: 'bosluk' }, 'Kurulu hatırlatma yok. Yeni hatırlatma ile ilkini ekleyebilirsin.')),
+      el('section', { className: 'kart' }, el('h2', {}, 'Gönderilenler'),
+        gecmis.length
+          ? el('ul', { className: 'gecmis' }, gecmis.map((g) => el('li', {}, el('div', {}, el('b', {}, g.tr.title), el('span', {}, g.tr.body)),
+            el('small', {}, `${gunSaat(g.createdAt)}, ${g.manual ? 'elle' : 'takvim'}`),
+            el('small', { className: 'sag' }, g.targeted === undefined ? 'Gönderiliyor' : `${sayi(g.sent)}/${sayi(g.targeted)} telefon`))))
+          : el('p', { className: 'bosluk' }, 'Gönderilen bildirimler burada listelenir.'))),
+  ];
+};
+
+// ── Öneriler ──────────────────────────────────────────
+
+const oneriler = async () => {
+  const liste = el('ul', { className: 'notlar' });
+  let sayfa = 0;
+  const daha = el('button', { type: 'button', className: 'dugme', onclick: () => calistir(daha, () => getir(sayfa + 1)) }, 'Daha fazla');
+  const getir = async (yeni) => {
+    const { rows, more } = await iste('GET', `/admin/feedback?page=${yeni}`);
+    sayfa = yeni;
+    liste.append(...rows.map((n) => el('li', { className: 'kart' }, el('p', {}, n.content),
+      el('small', {}, `${n.user ? `${n.user.username}, ${n.user.email}` : 'Silinmiş hesap'}`), el('small', { className: 'sag' }, gunSaat(n.createdAt)))));
+    daha.hidden = !more;
+  };
+  await getir(0);
+  return [ust('Öneriler'), liste.children.length ? liste : el('div', { className: 'kart bos' }, el('p', {}, 'Uygulamadan gönderilen hareket önerileri ve geri bildirimler burada görünür.')), el('div', { className: 'ortala' }, daha)];
+};
+
+const EKRANLAR = {
+  genel: { baslik: 'Genel', ciz: genel },
+  kisiler: { baslik: 'Kullanıcılar', ciz: kisiler },
+  bildirimler: { baslik: 'Bildirimler', ciz: bildirimler },
+  oneriler: { baslik: 'Öneriler', ciz: oneriler },
+};
+
+const tema = localStorage.getItem('tema');
+if (tema === 'acik' || tema === 'koyu') document.documentElement.dataset.tema = tema;
+addEventListener('hashchange', goster);
+if (sessionStorage.getItem(OTURUM)) cerceve();
+else girisEkrani();
