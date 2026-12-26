@@ -22,14 +22,13 @@ const el = (ad, ozellik = {}, ...icerik) => {
   return dugum;
 };
 
-const simge = (ad, boy = 22) => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  for (const [k, v] of Object.entries({ width: boy, height: boy, 'aria-hidden': 'true', class: 'simge' })) svg.setAttribute(k, v);
-  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  use.setAttribute('href', `#s-${ad}`);
-  svg.append(use);
-  return svg;
+const sekil = (ad, ozellik, ...icerik) => {
+  const dugum = document.createElementNS('http://www.w3.org/2000/svg', ad);
+  for (const [anahtar, deger] of Object.entries(ozellik)) dugum.setAttribute(anahtar, deger);
+  dugum.append(...icerik);
+  return dugum;
 };
+const simge = (ad, boy = 22) => sekil('svg', { width: boy, height: boy, 'aria-hidden': 'true', class: 'simge' }, sekil('use', { href: `#s-${ad}` }));
 
 const sayi = new Intl.NumberFormat('tr-TR').format;
 const tarih = (secenek) => {
@@ -39,6 +38,7 @@ const tarih = (secenek) => {
 const gunAy = tarih({ day: 'numeric', month: 'long' });
 const gunAyYil = tarih({ day: 'numeric', month: 'short', year: 'numeric' });
 const gunSaat = tarih({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const gunAdi = tarih({ day: 'numeric', month: 'long', weekday: 'long' });
 
 /** Türkiye saatiyle şu an: haftanın günü (pazartesi 1) ve gün içindeki dakika. */
 const simdi = () => {
@@ -53,6 +53,34 @@ const gunMetni = (gunler) => {
   if (s === '12345') return 'Hafta içi';
   if (s === '67') return 'Hafta sonu';
   return gunler.map((g) => GUNLER[g - 1]).join(', ');
+};
+
+/** 104 → "1 saat 44 dk sonra" */
+const sureMetni = (dakika) => {
+  if (dakika >= 1440) return `${Math.floor(dakika / 1440)} gün sonra`;
+  const [saat, dk] = [Math.floor(dakika / 60), dakika % 60];
+  return `${[saat && `${saat} saat`, dk && `${dk} dk`].filter(Boolean).join(' ')} sonra`;
+};
+
+/** Yan yana seçenekler; seçilinin arkasındaki zemin kayarak yer değiştirir. */
+const secici = (etiket, secenekler, secili, sec) => {
+  const kap = el('div', { className: 'secici', role: 'group', 'aria-label': etiket }, el('i', {}));
+  const yerles = () => {
+    const d = kap.querySelector('[aria-pressed=true]');
+    if (!d?.offsetWidth) return;
+    kap.style.setProperty('--x', `${d.offsetLeft}px`);
+    kap.style.setProperty('--w', `${d.offsetWidth}px`);
+    requestAnimationFrame(() => kap.classList.add('hazir'));
+  };
+  const dugmeler = secenekler.map(([deger, ad]) => el('button', { type: 'button', 'aria-pressed': String(deger === secili), onclick: ({ currentTarget }) => {
+    dugmeler.forEach((d) => d.setAttribute('aria-pressed', String(d === currentTarget)));
+    yerles();
+    currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    sec(deger, currentTarget);
+  } }, ad));
+  kap.append(...dugmeler);
+  new ResizeObserver(yerles).observe(kap);
+  return kap;
 };
 
 let haberSaati;
@@ -135,7 +163,7 @@ const girisEkrani = () => {
     }, uyari);
   };
   kok.replaceChildren(
-    el('main', { className: 'giris' },
+    el('main', { className: 'giris gece' },
       el('form', { className: 'kart', onsubmit: gonder },
         el('img', { src: '/simge.svg', alt: '', width: 56, height: 56 }),
         el('h1', {}, 'Olympos Panel'),
@@ -161,39 +189,48 @@ const cerceve = () => {
   kok.replaceChildren(
     el('div', { className: 'cerceve' },
       el('header', { className: 'ray' },
-        el('img', { src: '/simge.svg', alt: 'Olympos', width: 44, height: 44 }),
+        el('div', { className: 'marka' }, el('img', { src: '/simge.svg', alt: '', width: 42, height: 42 }), el('b', { className: 'uzun' }, 'Olympos')),
         el('nav', { 'aria-label': 'Panel' }, Object.entries(EKRANLAR).map(bag)),
         el('div', { className: 'rayalt' },
-          el('button', { type: 'button', 'aria-label': 'Açık ya da koyu tema', title: 'Tema', onclick: temaDegistir }, simge('tema')),
-          el('button', { type: 'button', 'aria-label': 'Çıkış yap', title: 'Çıkış yap', onclick: cik }, simge('cikis')))),
+          el('button', { type: 'button', 'aria-label': 'Açık ya da koyu tema', title: 'Tema', onclick: temaDegistir }, simge('tema'), el('span', { className: 'uzun' }, 'Tema')),
+          el('button', { type: 'button', 'aria-label': 'Çıkış yap', title: 'Çıkış yap', onclick: cik }, simge('cikis'), el('span', { className: 'uzun' }, 'Çıkış yap')))),
       govde));
   goster();
 };
 
 let sira = 0;
-const goster = async () => {
+/** Adresteki ekranı açar. sakin: aynı ekran yenilenir; yer ve kaydırma korunur. */
+const goster = async (sakin = false) => {
   if (!sessionStorage.getItem(OTURUM)) return;
   const ad = EKRANLAR[location.hash.slice(1)] ? location.hash.slice(1) : 'genel';
   const { baslik, ciz } = EKRANLAR[ad];
   const bu = ++sira;
   document.title = `${baslik} | Olympos Panel`;
-  for (const bag of document.querySelectorAll('[data-ekran]')) {
-    if (bag.dataset.ekran === ad) bag.setAttribute('aria-current', 'page');
-    else bag.removeAttribute('aria-current');
-  }
-  govde.replaceChildren(el('div', { className: 'ustbilgi' }, el('h1', {}, baslik)), el('div', { className: 'bekle', 'aria-label': 'Yükleniyor' }));
-  scrollTo(0, 0);
+  document.querySelectorAll('[data-ekran]').forEach((bag, n) => {
+    if (bag.dataset.ekran === ad) {
+      bag.setAttribute('aria-current', 'page');
+      bag.parentElement.style.setProperty('--n', n);
+    } else bag.removeAttribute('aria-current');
+  });
+  const koy = (...icerik) => {
+    govde.classList.toggle('sakin', sakin);
+    govde.replaceChildren(...icerik);
+    if (!sakin) scrollTo(0, 0);
+  };
+  // Yanıt hemen gelirse bekleme görünümü hiç çıkmaz
+  const bekle = !sakin && setTimeout(() => koy(ust(baslik), el('div', { className: 'bekle', role: 'status', 'aria-label': 'Yükleniyor' }, el('i', {}), el('i', {}), el('i', {}))), govde.children.length ? 180 : 0);
   try {
     const icerik = await ciz();
-    if (bu === sira) govde.replaceChildren(...icerik.filter(Boolean));
+    clearTimeout(bekle);
+    if (bu === sira) koy(...icerik.filter(Boolean));
   } catch (hata) {
+    clearTimeout(bekle);
     if (!(hata instanceof Hata)) console.error(hata);
     if (bu !== sira) return;
     if (!sessionStorage.getItem(OTURUM)) return haber(hata.message, true);
-    govde.replaceChildren(
-      el('div', { className: 'ustbilgi' }, el('h1', {}, baslik)),
+    koy(ust(baslik),
       el('div', { className: 'kart bos' }, el('p', {}, hata instanceof Hata ? hata.message : 'Sayfa açılamadı.'),
-        el('button', { type: 'button', className: 'dugme', onclick: goster }, 'Tekrar dene')));
+        el('button', { type: 'button', className: 'dugme', onclick: () => goster() }, 'Tekrar dene')));
   }
 };
 
@@ -213,7 +250,7 @@ const tavan = (enCok) => {
 const sutunlar = (gunler, alan, birim) => {
   const sinir = tavan(Math.max(...gunler.map((g) => g[alan])));
   const ipucu = el('div', { className: 'ipucu', hidden: true });
-  const cubuklar = gunler.map((g) => el('i', { style: `--b:${g[alan] / sinir}`, className: g[alan] ? 'dolu' : '' }));
+  const cubuklar = gunler.map((g, i) => el('i', { style: `--b:${g[alan] / sinir};--i:${i}`, className: g[alan] ? 'dolu' : '' }));
   const alanEl = el('div', { className: 'cubuklar' }, cubuklar);
   const sec = (olay) => {
     const kutu = alanEl.getBoundingClientRect();
@@ -232,8 +269,9 @@ const sutunlar = (gunler, alan, birim) => {
       el('div', { className: 'eksen' }, [sinir, sinir / 2, 0].map((d) => el('span', {}, sayi(d)))),
       el('div', { className: 'tuval' }, alanEl, ipucu)),
     el('div', { className: 'gunler', 'aria-hidden': 'true' }, [0, 10, 19, 29].map((i) => el('span', {}, gunAy(gunler[i].date)))),
-    el('table', { className: 'gizli' }, el('caption', {}, `Son 30 gün, ${birim}`),
-      el('tbody', {}, gunler.map((g) => el('tr', {}, el('th', { scope: 'row' }, gunAy(g.date)), el('td', {}, sayi(g[alan])))))));
+    // Gizleme kutuda: tablo kendi boyunu küçültmez, sayfanın altında boşluk bırakır
+    el('div', { className: 'gizli' }, el('table', {}, el('caption', {}, `Son 30 gün, ${birim}`),
+      el('tbody', {}, gunler.map((g) => el('tr', {}, el('th', { scope: 'row' }, gunAy(g.date)), el('td', {}, sayi(g[alan]))))))));
 };
 
 const cubukListe = (satirlar) => {
@@ -251,39 +289,59 @@ const siradaki = (liste) => {
   return adaylar.sort((a, b) => a.uzak - b.uzak)[0];
 };
 
+/** 24 saatlik kadran: geçen süre dolu, bugünün hatırlatmaları uzun çizgi. */
+const kadran = (liste) => {
+  const { gun, dakika } = simdi();
+  const an = dakika / 1440;
+  const cizgi = (k, ic, dis) => {
+    const nokta = (r) => `${(60 + r * Math.sin(k * 2 * Math.PI)).toFixed(2)} ${(60 - r * Math.cos(k * 2 * Math.PI)).toFixed(2)}`;
+    return `M${nokta(ic)}L${nokta(dis)}`;
+  };
+  const yol = (sinif, yerler, ic, dis) => sekil('path', { class: sinif, d: yerler.map((k) => cizgi(k, ic, dis)).join('') });
+  const cizgiler = Array.from({ length: 96 }, (_, i) => i / 96);
+  const bugun = liste.filter((h) => h.active && h.days.includes(gun)).map((h) => dakikaOf(h.time) / 1440);
+  return sekil('svg', { class: 'kadran', viewBox: '0 0 120 120', 'aria-hidden': 'true' },
+    yol('kalan', cizgiler.filter((k) => k > an), 52, 57), yol('gecen', cizgiler.filter((k) => k <= an), 52, 57),
+    yol('kurulu', bugun, 48.5, 58), yol('an', [an], 46, 59),
+    sekil('text', { x: 60, y: 22 }, '00'), sekil('text', { x: 60, y: 103.5 }, '12'));
+};
+
 const genel = async () => {
   const [veri, liste] = await Promise.all([iste('GET', '/admin/overview'), iste('GET', '/admin/reminders')]);
   const { kinds, phones, pro, workouts, active, days } = veri;
   const hafta = days.slice(-7);
-  const kutu = (ad, deger, alt) => el('div', { className: 'kart sayi' }, el('h2', {}, ad), el('strong', {}, sayi(deger)), alt && el('p', {}, alt));
+  const toplamKisi = Object.values(kinds).reduce((a, b) => a + b, 0);
+  const pay = (n) => Math.min(1, n / Math.max(1, toplamKisi));
+  const yuzde = (n) => `Toplam içinde %${sayi(Math.round(pay(n) * 100))}`;
+  const olcek = (n) => el('i', { className: 'olcek', style: `--b:${pay(n)}`, 'aria-hidden': 'true' });
+  const enCok = Math.max(1, ...hafta.map((g) => g.workouts));
+  const kutu = (ad, deger, alt, cizim) => el('section', { className: 'kart sayi' }, el('h2', {}, ad), el('strong', {}, sayi(deger)), cizim, el('p', {}, alt));
   const grafikYeri = el('div', {});
   const OLCU = { users: ['Yeni üye', 'yeni üye'], workouts: ['Antrenman', 'antrenman'] };
-  const secim = Object.entries(OLCU).map(([alan, [ad]]) => el('button', { type: 'button', onclick: () => cizGrafik(alan), 'data-alan': alan }, ad));
   const toplam = el('p', { className: 'buyuk' });
   const cizGrafik = (alan) => {
-    secim.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.alan === alan)));
     toplam.replaceChildren(el('strong', {}, sayi(topla(days, alan))), ` ${OLCU[alan][1]}`);
     grafikYeri.replaceChildren(sutunlar(days, alan, OLCU[alan][1]));
   };
   cizGrafik('users');
   const sonraki = siradaki(liste);
   return [
-    ust('Genel'),
+    ust('Genel', el('p', { className: 'bugun' }, gunAdi(Date.now()))),
     el('div', { className: 'izgara' },
-      kutu('Kullanıcı', Object.values(kinds).reduce((a, b) => a + b, 0), `Son 7 günde ${sayi(topla(hafta, 'users'))} yeni üye`),
-      kutu('Antrenman yapan', active, 'Son 7 günde'),
-      kutu('Biten antrenman', workouts, `Son 7 günde ${sayi(topla(hafta, 'workouts'))}`),
-      kutu('Pro üye', pro),
-      el('section', { className: 'kart genisk' },
-        el('div', { className: 'kartust' }, el('h2', {}, 'Son 30 gün'), el('div', { className: 'secici', role: 'group', 'aria-label': 'Ölçü' }, secim)),
-        toplam, grafikYeri),
+      el('section', { className: 'kart kahraman gece' }, el('h2', {}, 'Kullanıcı'), el('strong', {}, sayi(toplamKisi)), el('p', {}, `Son 7 günde ${sayi(topla(hafta, 'users'))} yeni üye`)),
       el('a', { className: 'kart sonraki', href: '#bildirimler' },
         el('h2', {}, 'Sıradaki hatırlatma'),
-        sonraki
-          ? [el('strong', {}, sonraki.time), el('p', {}, el('b', {}, sonraki.tr.title), sonraki.tr.body), el('small', {}, gunMetni(sonraki.days))]
-          : el('p', {}, 'Kurulu hatırlatma yok.')),
-      el('section', { className: 'kart' }, el('h2', {}, 'Hesap türleri'), cubukListe(Object.entries(TURLER).map(([k, ad]) => [ad, kinds[k] || 0]))),
-      el('section', { className: 'kart' }, el('h2', {}, 'Bildirim alan telefonlar'), cubukListe([['iPhone', phones.ios || 0], ['Android', phones.android || 0]]))),
+        el('div', { className: 'saat' }, kadran(liste), sonraki && el('p', {}, el('strong', {}, sonraki.time), el('small', {}, sureMetni(sonraki.uzak)))),
+        sonraki ? el('p', { className: 'ne' }, el('b', {}, sonraki.tr.title), el('small', {}, gunMetni(sonraki.days))) : el('p', { className: 'ne' }, 'Kurulu hatırlatma yok.')),
+      kutu('Antrenman yapan', active, `Son 7 günde. ${yuzde(active)}`, olcek(active)),
+      kutu('Biten antrenman', workouts, `Son 7 günde ${sayi(topla(hafta, 'workouts'))}`,
+        el('span', { className: 'minik', 'aria-hidden': 'true' }, hafta.map((g) => el('i', { style: `--b:${g.workouts / enCok}` })))),
+      kutu('Pro üye', pro, yuzde(pro), olcek(pro)),
+      el('section', { className: 'kart tam' },
+        el('div', { className: 'kartust' }, el('div', {}, el('h2', {}, 'Son 30 gün'), toplam), secici('Ölçü', Object.entries(OLCU).map(([alan, [ad]]) => [alan, ad]), 'users', cizGrafik)),
+        grafikYeri),
+      el('section', { className: 'kart yari' }, el('h2', {}, 'Hesap türleri'), cubukListe(Object.entries(TURLER).map(([k, ad]) => [ad, kinds[k] || 0]))),
+      el('section', { className: 'kart yari' }, el('h2', {}, 'Bildirim alan telefonlar'), cubukListe([['iPhone', phones.ios || 0], ['Android', phones.android || 0]]))),
   ];
 };
 
@@ -325,17 +383,12 @@ const kisiler = async () => {
     type: 'search', value: bulunan.search, placeholder: 'Ad, kullanıcı adı ya da e-posta', 'aria-label': 'Kullanıcı ara', maxLength: 60,
     oninput: () => { bulunan.search = ara.value.trim(); clearTimeout(bekle); bekle = setTimeout(yenile, 250); },
   });
-  const turler = Object.entries({ all: 'Hepsi', user: 'Sporcu', trainer: 'Antrenör', gym: 'Salon', pro: 'Pro' }).map(([k, ad]) =>
-    el('button', { type: 'button', 'aria-pressed': String(bulunan.kind === k), onclick: ({ currentTarget }) => {
-      bulunan.kind = k;
-      turler.forEach((d) => d.setAttribute('aria-pressed', String(d === currentTarget)));
-      yenile();
-    } }, ad));
+  const turler = secici('Hesap türü', Object.entries({ all: 'Hepsi', ...TURLER, pro: 'Pro' }), bulunan.kind, (k) => { bulunan.kind = k; yenile(); });
 
   await getir(0);
   return [
     ust('Kullanıcılar'),
-    el('div', { className: 'suzgec' }, el('label', { className: 'arama' }, simge('ara', 20), ara), el('div', { className: 'secici', role: 'group', 'aria-label': 'Hesap türü' }, turler)),
+    el('div', { className: 'suzgec' }, el('label', { className: 'arama' }, simge('ara', 20), ara), turler),
     adet,
     el('div', { className: 'kart tablo' },
       el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Kişi'), el('th', { scope: 'col' }, 'Tür'), el('th', { scope: 'col', className: 'sag' }, 'Antrenman'), el('th', { scope: 'col', className: 'sag' }, 'Katılım'))), govdeSatir), bos),
@@ -470,7 +523,7 @@ const egzersizPenceresi = ({ kayit, secenek, bitince }) => {
 
 const egzersizler = async () => {
   const { rows, ...secenek } = await iste('GET', '/admin/exercises');
-  const bitince = () => goster();
+  const bitince = () => goster(true);
   const kart = (e) => el('li', {}, el('button', { type: 'button', className: 'kart egzersiz', onclick: () => egzersizPenceresi({ kayit: e, secenek, bitince }) },
     el('span', { className: 'kare' }, e.gifUrl ? el('img', { src: e.gifUrl, alt: '', loading: 'lazy' }) : simge('resim', 30)),
     el('b', {}, e.name),
@@ -596,27 +649,31 @@ const pencere = ({ elle, kayit, bitince }) => {
   if (elle) erisimAl(); else guncelle();
 };
 
+/** Bugünün cetveli: geçen süre dolu, hatırlatmalar saatiyle. */
 const gunCizgisi = (liste) => {
   const { gun, dakika } = simdi();
-  const yer = (d) => `left:${(d / 1440) * 100}%`;
-  const bugun = liste.filter((h) => h.active && h.days.includes(gun));
-  return el('section', { className: 'kart cizgi' },
-    el('div', { className: 'kartust' }, el('h2', {}, 'Bugün'), el('p', { className: 'soluk' }, bugun.length ? `${bugun.length} hatırlatma` : 'Bugün hatırlatma yok')),
-    el('div', { className: 'gun', 'aria-hidden': 'true' },
-      el('i', { className: 'gecen', style: `width:${(dakika / 1440) * 100}%` }),
-      bugun.map((h) => el('span', { className: dakikaOf(h.time) <= dakika ? 'nokta gitti' : 'nokta', style: yer(dakikaOf(h.time)), title: `${h.time} ${h.tr.title}` })),
-      el('span', { className: 'simdi', style: yer(dakika) })),
+  const yer = (d) => `--k:${((d / 1440) * 100).toFixed(2)}%`;
+  const bugun = liste.filter((h) => h.active && h.days.includes(gun)).sort((a, b) => dakikaOf(a.time) - dakikaOf(b.time));
+  const kalan = bugun.filter((h) => dakikaOf(h.time) > dakika).length;
+  // Saatler birbirine binecek kadar yakınsa (telefonda daha erken) yalnız çizgiler kalır
+  const ara = Math.min(1440, ...bugun.slice(1).map((h, i) => dakikaOf(h.time) - dakikaOf(bugun[i].time)));
+  return el('section', { className: 'kart cetvelkart' },
+    el('div', { className: 'kartust' }, el('h2', {}, 'Bugün'), el('p', {}, !bugun.length ? 'Bugün hatırlatma yok' : kalan ? `${kalan} hatırlatma kaldı` : 'Bugünkü hatırlatmalar tamamlandı')),
+    el('div', { className: `cetvel${ara < 90 ? ' sik' : ara < 170 ? ' yakin' : ''}`, 'aria-hidden': 'true', style: yer(dakika) },
+      el('i', { className: 'cizgiler' }), el('i', { className: 'cizgiler dolu' }),
+      bugun.map((h) => el('span', { className: dakikaOf(h.time) <= dakika ? 'gitti' : '', style: yer(dakikaOf(h.time)), title: h.tr.title }, h.time)),
+      el('i', { className: 'an' })),
     el('div', { className: 'saatler', 'aria-hidden': 'true' }, ['00', '06', '12', '18', '24'].map((s) => el('span', {}, s))));
 };
 
 const bildirimler = async () => {
   const [liste, gecmis] = await Promise.all([iste('GET', '/admin/reminders'), iste('GET', '/admin/pushes')]);
-  const bitince = () => goster();
+  const bitince = () => goster(true);
   const satir = (h) => {
     const anahtar = el('button', { type: 'button', role: 'switch', className: 'anahtar', 'aria-checked': String(h.active), 'aria-label': `${h.time} ${h.tr.title}`, onclick: () => calistir(anahtar, async () => {
       const { _id, createdAt, updatedAt, ...alanlar } = h;
       await iste('PUT', `/admin/reminders/${_id}`, { ...alanlar, active: !h.active });
-      goster();
+      await goster(true);
     }) }, el('i', {}));
     return el('li', { className: h.active ? '' : 'kapali' },
       el('button', { type: 'button', className: 'hatirlatma', onclick: () => pencere({ kayit: h, bitince }) },
@@ -718,14 +775,12 @@ const sikayetler = async () => {
     bos.hidden = liste.children.length > 0;
     bos.textContent = kapali ? 'Karara bağlanan şikayetler burada listelenir.' : 'Bekleyen şikayet yok.';
   };
-  const turler = [[false, 'Bekleyen'], [true, 'Kapanan']].map(([deger, yazi]) =>
-    el('button', { type: 'button', 'aria-pressed': String(deger === kapali), onclick: ({ currentTarget }) => {
-      kapali = deger;
-      turler.forEach((d) => d.setAttribute('aria-pressed', String(d === currentTarget)));
-      void calistir(currentTarget, () => getir(0));
-    } }, yazi));
+  const turler = secici('Durum', [[false, 'Bekleyen'], [true, 'Kapanan']], kapali, (deger, dugme) => {
+    kapali = deger;
+    void calistir(dugme, () => getir(0));
+  });
   await getir(0);
-  return [ust('Şikayetler', el('div', { className: 'secici', role: 'group', 'aria-label': 'Durum' }, turler)), bos, liste, el('div', { className: 'ortala' }, daha)];
+  return [ust('Şikayetler', turler), bos, liste, el('div', { className: 'ortala' }, daha)];
 };
 
 const EKRANLAR = {
@@ -739,6 +794,14 @@ const EKRANLAR = {
 
 const tema = localStorage.getItem('tema');
 if (tema === 'acik' || tema === 'koyu') document.documentElement.dataset.tema = tema;
-addEventListener('hashchange', goster);
+addEventListener('hashchange', () => goster());
+// Kartların üstünde imleci izleyen ışık
+addEventListener('pointermove', ({ target, clientX, clientY, pointerType }) => {
+  const kart = pointerType === 'mouse' && target.closest?.('.kart');
+  if (!kart) return;
+  const { left, top } = kart.getBoundingClientRect();
+  kart.style.setProperty('--fx', `${clientX - left}px`);
+  kart.style.setProperty('--fy', `${clientY - top}px`);
+}, { passive: true });
 if (sessionStorage.getItem(OTURUM)) cerceve();
 else girisEkrani();
